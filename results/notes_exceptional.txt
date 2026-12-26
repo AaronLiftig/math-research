@@ -1,0 +1,12 @@
+range: even E, 6 <= E <= 10000000
+exceptional up to 10^6: 127401 (page 127,401)
+exceptional up to 10000000: 1334283 (page 1,334,283 for 10^7)
+exceptional E not = 2 mod 6 or with E-3 prime: 0
+Theorem 1.9 (E = 2 mod 6: exceptional iff E-3 composite) holds in range: True
++4 skip failures: 0; largest prime moved: 1489 below 10^6 (page 1,489), 2269 below 10000000 (page 2,269 for 10^7)
+exceptional E with d(E) != 1: 0
+largest smallest lower twin needed, E = 0 mod 6: 2687; E = 4 mod 6: 2999 (page: <= 2,999)
+E = 2 mod 6 up to 10000000 without an upper twin component: 0
+E = 0, 4 mod 6 up to 10000000 without a lower twin component: 0 (Statement 1.17 holds in range: True)
+time 50.9 s
+PASS

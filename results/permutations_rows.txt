@@ -1,0 +1,80 @@
+PASS  2 5 1 4 3: peak set, pinnacle set, length
+PASS  its inversions are 21, 51, 54, 53, 43
+PASS  length = fewest adjacent swaps (breadth-first search, n <= 7)
+PASS  n! for n = 4, 5, 10
+PASS  recursions = brute force, n <= 8
+PASS  two peak recursions agree, n <= 15
+PASS  rows add up to n!
+PASS  n = 4 peak rows: {(): [1, 1, 1, 2, 1, 1, 1], (3,): [0, 1, 2, 2, 2, 1, 0], (2,): [0, 1, 2, 2, 2, 1, 0]}
+PASS  n = 4 pinnacle rows
+PASS  members of pinnacle set {3}, n = 4, with lengths
+PASS  the only non-unimodal pinnacle row with n <= 4 is {3}, n = 4
+      n = 6, peak set {2} [0, 1, 2, 3, 5, 6, 7, 8, 8, 7, 6, 5, 3, 2, 1, 0]
+      n = 6, peak set {2, 5} [0, 0, 1, 3, 5, 8, 11, 12, 12, 11, 8, 5, 3, 1, 0, 0]
+      n = 6, peak set {3} [0, 1, 3, 6, 10, 14, 18, 20, 20, 18, 14, 10, 6, 3, 1, 0]
+      n = 6, peak set {2, 4} [0, 0, 1, 3, 6, 10, 13, 15, 15, 13, 10, 6, 3, 1, 0, 0]
+PASS  n = 6: K({2}) + K({2,5}) = K({3})
+PASS  n = 6: K({2,4}) is palindromic and unimodal
+PASS  row counts in the sheet, n = 3 to 10: 85 peak, 272 pinnacle
+PASS  264 non-empty pinnacle sets for n = 3 to 10
+PASS  mirror-image peak sets have the same row, n <= 15
+PASS  smallest n with two peak sets sharing a row is 4, sets {2} and {3}
+PASS  no non-mirror coincidence for n <= 8
+PASS  n = 9: exactly {2,4,7} and {2,5,7}: [((2, 4, 7), (2, 5, 7))]
+PASS  n = 10: exactly {2,4,8} and {2,6,8}: [((2, 4, 8), (2, 6, 8))]
+PASS  n = 11: {2,4,7,10} and {2,5,7,10} share a row
+      n = 1 (1, 1, 1, 0, 0)
+      n = 2 (1, 1, 1, 0, 0)
+      n = 3 (2, 2, 2, 0, 0)
+      n = 4 (3, 2, 2, 0, 0)
+PASS  table row n = 5: (5, 4, 4, 1, 1)
+PASS  table row n = 6: (8, 5, 5, 1, 1)
+PASS  table row n = 7: (13, 9, 9, 3, 3)
+PASS  table row n = 8: (21, 12, 12, 5, 5)
+PASS  table row n = 9: (34, 21, 20, 11, 9)
+PASS  table row n = 10: (55, 30, 29, 19, 17)
+PASS  table row n = 11: (89, 51, 47, 45, 31)
+PASS  table row n = 12: (144, 76, 70, 77, 51)
+PASS  table row n = 13: (233, 127, 111, 191, 87)
+PASS  table row n = 14: (377, 195, 169, 347, 156)
+PASS  table row n = 15: (610, 322, 267, 806, 254)
+PASS  different rows for n = 1 to 15
+PASS  peak sets of n letters are counted by Fibonacci numbers
+PASS  peak sets up to reversal by number of peaks, n = 4 to 12: 1, 2 and 3 peaks
+      relations explained by Proposition 2: {4: 0, 5: 1, 6: 1, 7: 2, 8: 3, 9: 5, 10: 8, 11: 13, 12: 21, 13: 34, 14: 55, 15: 89}
+PASS  n = 5 to 8: ten relations, seven of them instances of 2(c)
+      n = 5: {2} + {2, 4} = {3} 2(c)
+      n = 6: {2} + {2, 5} = {3} 2(c)
+      n = 7: {2} + {2, 6} = {3} 2(c)
+      n = 7: {2, 4} + {2, 4, 6} = {3, 5} 2(c)
+      n = 7: {2, 4, 6} + {2, 6} = {2, 5} not 2(c)
+      n = 8: {2} + {2, 7} = {3} 2(c)
+      n = 8: {2, 4} + {2, 4, 7} = {3, 5} 2(c)
+      n = 8: {2, 4, 6} + {2, 6} = {3, 6} not 2(c)
+      n = 8: {2, 4, 7} + {2, 5} = {3, 6} 2(c)
+      n = 8: {2, 4, 7} + {2, 7} = {2, 5} not 2(c)
+PASS  n = 15: 89 relations follow from Proposition 2, directly or by shifting: 89
+PASS  the general identity gives true relations, n <= 15
+PASS  all ten relations for n = 5 to 8 follow from it and Proposition 2
+      relations explained with it: {4: 0, 5: 1, 6: 1, 7: 3, 8: 5, 9: 10, 10: 17, 11: 32, 12: 48, 13: 89, 14: 136, 15: 234}
+PASS  pinnacle shapes n = 3: (2, 1, 0, 0)
+PASS  pinnacle shapes n = 4: (3, 1, 0, 1)
+PASS  pinnacle shapes n = 5: (6, 2, 1, 2)
+PASS  pinnacle shapes n = 6: (10, 2, 2, 5)
+PASS  pinnacle shapes n = 7: (20, 5, 6, 8)
+PASS  pinnacle shapes n = 8: (35, 9, 10, 15)
+PASS  pinnacle shapes n = 9: (70, 18, 22, 29)
+PASS  pinnacle shapes n = 10: (126, 36, 41, 48)
+PASS  pinnacle shapes n = 11: (252, 76, 80, 95)
+PASS  pinnacle shapes n = 12: (462, 138, 146, 177)
+PASS  pinnacle sets are counted by C(n-1, floor((n-1)/2))
+PASS  shapes named under the sheet errors: n=7 {3} not unimodal: [0, 1, 1, 0, 1, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 1, 0, 1, 1, 0]
+      n = 9 {4,6,8}: peak ; {5,6,9}: unimodal
+PASS  n = 8 totals = the paper's table
+      n = 10 peak {2,4,7,9}, {2,4,6,9}, {2,5,7,9}, first entries: [0, 0, 0, 0] [0, 0, 0, 0] [0, 0, 0, 0]
+      n = 6 pinnacle {4,6}: [0, 0, 1, 3, 6, 9, 9, 8, 8, 9, 9, 6, 3, 1, 0, 0]
+      n = 9 pinnacle {4,6,8,9}: [0, 0, 0, 0, 0, 0, 0, 1, 7, 20, 31, 29, 16, 7, 14, 28, 32, 23, 16, 23, 32, 28, 14, 7, 16, 29, 31, 20, 7, 1, 0, 0, 0, 0, 0, 0, 0]
+PASS  12,945 table cells in the 85 + 272 rows, 19 of them wrong leave 12,926: 12945
+PASS  n = 10 relation counts with the listed entry errors: 12 and 10: (12, 10)
+PASS  n = 7 {3} with the listed entry errors looks unimodal: [0, 0, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 1, 1, 1, 0, 0]
+PASS

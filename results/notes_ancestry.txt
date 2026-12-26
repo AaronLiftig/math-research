@@ -1,0 +1,42 @@
+[smallest, moves in both directions] 8 <= E <= 204: D distribution {1: 41, 2: 22, 3: 28, 4: 4, 6: 3, 7: 1}
+[smallest, moves in both directions] ties (several optimal pairs) up to 204: [10, 18, 24, 58, 60, 76, 82, 88, 90, 102, 106, 110, 112, 136, 138, 150, 168, 184, 190, 192]
+[smallest, moves in both directions] record steps back below 10000: 65 (first at 6872)
+[smallest, moves in both directions] record steps back below 20000: 89 (first at 16982)
+[smallest, moves in both directions] 8 <= E <= 1000: mean D = 2.82, share with D = 1: 0.344
+[smallest, moves in both directions] 8 <= E <= 20000: mean D = 4.35, share with D = 1: 0.279
+[smallest, moves in both directions] share with D = 1 times log E, 10000 <= E <= 20000: 2.46 (page: about 2.2)
+[smallest, moves in both directions] mean D / log E for 10000 <= E <= 20000: 0.495
+[smallest, moves in both directions] D(E) = 1 iff a component of the primary pair of E - 2 is a lower twin: True
+[balanced, moves in both directions] 8 <= E <= 204: D distribution {1: 45, 2: 20, 3: 25, 4: 2, 5: 2, 6: 3, 7: 1, 9: 1}
+[balanced, moves in both directions] ties (several optimal pairs) up to 204: [10, 18, 30, 58, 76, 82, 98, 106, 112, 118, 132, 168, 174, 180, 198]
+[balanced, moves in both directions] record steps back below 10000: 60 (first at 6194)
+[balanced, moves in both directions] record steps back below 20000: 126 (first at 10262)
+[balanced, moves in both directions] 8 <= E <= 1000: mean D = 2.99, share with D = 1: 0.358
+[balanced, moves in both directions] 8 <= E <= 20000: mean D = 4.37, share with D = 1: 0.279
+[balanced, moves in both directions] share with D = 1 times log E, 10000 <= E <= 20000: 2.36 (page: about 2.2)
+[balanced, moves in both directions] mean D / log E for 10000 <= E <= 20000: 0.492
+[balanced, moves in both directions] D(E) = 1 iff a component of the primary pair of E - 2 is a lower twin: True
+[balanced, forward moves only] 8 <= E <= 204: D distribution {1: 48, 2: 17, 3: 23, 4: 3, 5: 4, 6: 2, 7: 1, 12: 1}
+[balanced, forward moves only] ties (several optimal pairs) up to 204: [10, 18, 30, 76, 90, 102, 132, 164, 168, 174, 180]
+[balanced, forward moves only] record steps back below 10000: 73 (first at 5784)
+[balanced, forward moves only] record steps back below 20000: 105 (first at 19424)
+[balanced, forward moves only] 8 <= E <= 1000: mean D = 2.97, share with D = 1: 0.374
+[balanced, forward moves only] 8 <= E <= 20000: mean D = 4.98, share with D = 1: 0.253
+[balanced, forward moves only] share with D = 1 times log E, 10000 <= E <= 20000: 2.20 (page: about 2.2)
+[balanced, forward moves only] mean D / log E for 10000 <= E <= 20000: 0.562
+[balanced, forward moves only] D(E) = 1 iff a component of the primary pair of E - 2 is a lower twin: True
+[smallest, forward moves only] 8 <= E <= 204: D distribution {1: 38, 2: 25, 3: 27, 4: 4, 6: 3, 7: 2}
+[smallest, forward moves only] ties (several optimal pairs) up to 204: [10, 18, 24, 76, 82, 90, 102, 106, 110, 136, 148, 180]
+[smallest, forward moves only] record steps back below 10000: 101 (first at 6844)
+[smallest, forward moves only] record steps back below 100000: 209 (first at 53266)
+[smallest, forward moves only] record steps back below 200000: 258 (first at 136274)
+[smallest, forward moves only] record steps back below 1000000: 450 (first at 485528)
+[smallest, forward moves only] 8 <= E <= 1000: mean D = 3.04, share with D = 1: 0.342
+[smallest, forward moves only] 8 <= E <= 1000000: mean D = 7.49, share with D = 1: 0.181
+[smallest, forward moves only] share with D = 1 times log E, 500000 <= E <= 1000000: 2.33 (page: about 2.2)
+[smallest, forward moves only] mean D / log E for 500000 <= E <= 1000000: 0.588
+[smallest, forward moves only] D(E) = 1 iff a component of the primary pair of E - 2 is a lower twin: True
+forward moves: primary pairs differing between the two tie-breaks among the first 100 even numbers (6 to 204): 46 (page: 46)
+shortest-spread records (E, q - p) up to 1000000: [(6, 0), (8, 2), (16, 6), (44, 18), (92, 30), (242, 36), (256, 42), (272, 54), (292, 66), (476, 78), (530, 84), (572, 90), (682, 96), (688, 150), (1052, 174), (1808, 186), (2228, 234), (3382, 240), (3472, 270), (3502, 276), (3562, 336), (4952, 366), (6194, 420), (7102, 456), (10262, 600), (17008, 666), (20684, 738), (37052, 786), (45128, 906), (49552, 1050), (80144, 1242), (137414, 1440), (251806, 1620), (349826, 1692), (362534, 2172), (742856, 2562)]
+time 15.7 s
+PASS

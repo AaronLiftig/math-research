@@ -1,0 +1,572 @@
+[
+ {
+  "id": "C-0.1",
+  "publication": "Counting paper",
+  "location": "Abstract",
+  "statement": "The count is a coefficient in a product of multivariate generating functions, one for each container type, obtained from Burnside's lemma. We prove the formula, work through small cases, and discuss computation and extensions.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-T1",
+  "lean": [
+   "theorem_one",
+   "burnside"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "Summary of Theorem 1. The Lean proof goes through Burnside's lemma, as the page's does. The page does contain the proof, the cases and the discussion it announces."
+ },
+ {
+  "id": "C-1.1",
+  "publication": "Counting paper",
+  "location": "Section 1, Problem",
+  "statement": "m types of objects, n_i identical objects of type i; s_j identical containers of type j, of unlimited capacity. An object of type i may be placed in any container of type j >= i. Equivalently, a container of type j can hold objects of types 1, 2, ..., j.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "IsFilling",
+   "T",
+   "fillCount"
+  ],
+  "evidence": "Lean; three valid and two invalid fillings are tested by example blocks",
+  "corrections": "",
+  "explanation": "A filling is, for each j, a multiset of s_j content vectors supported on types at most j, whose total is n. The two wordings of the constraint are the same condition i <= j. Lean numbers the types from 0."
+ },
+ {
+  "id": "C-1.2",
+  "publication": "Counting paper",
+  "location": "Section 1, Goal",
+  "statement": "Count the number of valid distributions of all objects into containers. Containers may be empty, and two distributions are the same if they differ only by exchanging containers of the same type.",
+  "status": [
+   "Definition",
+   "Formally verified"
+  ],
+  "dependencies": "C-1.1",
+  "lean": [
+   "orbitsEquivUnlabeled",
+   "exists_perm_of_map_eq"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "The identification by exchanging containers is the orbit model; the count uses multisets. orbitsEquivUnlabeled is a bijection between the two for each container type and total, so the choice of model does not matter. The enumeration script uses the orbit model directly."
+ },
+ {
+  "id": "C-1.3",
+  "publication": "Counting paper",
+  "location": "Section 1, Example",
+  "statement": "For m=2, n_1=2, n_2=1, s_1=2, s_2=1, valid placements include: all type-1 objects in type-1 containers, type-2 in the type-2 container; one type-1 object in a type-1 container, the remaining type-1 and the type-2 in the type-2 container; all objects in the type-2 container.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-1.1",
+  "lean": [
+   "IsFilling",
+   "example_one"
+  ],
+  "evidence": "Lean, three example blocks after example_three",
+  "corrections": "",
+  "explanation": "Each listed placement satisfies IsFilling. The first bullet describes two placements (both objects together or apart); the page says only that valid placements include these. The example blocks have no names, so the named theorem is the full count, 4."
+ },
+ {
+  "id": "C-2.1",
+  "publication": "Counting paper",
+  "location": "Section 2, Notation",
+  "statement": "T(n_1, ..., n_m; s_1, ..., s_m) denotes the number of valid placements.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "C-1.1, C-1.2",
+  "lean": [
+   "T",
+   "fillCount"
+  ],
+  "evidence": "Lean definition",
+  "corrections": "",
+  "explanation": "Fixes a notation. The count is of a finite set (fillCount_eq_search), so the Lean cardinality is a true count."
+ },
+ {
+  "id": "C-2.2",
+  "publication": "Counting paper",
+  "location": "Section 2, F_j",
+  "statement": "The possible contents of one container of type j are listed by F_j(x_1, ..., x_m) = prod_{i=1..j} 1/(1 - x_i).",
+  "status": [
+   "Definition",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "F",
+   "F_eq_listing",
+   "inv_one_sub_X"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "F_eq_listing: the coefficient of each monomial in the product is the number of allowed content vectors with that monomial. The inverses are inverses of formal power series over the rationals."
+ },
+ {
+  "id": "C-2.3",
+  "publication": "Counting paper",
+  "location": "Section 2, z",
+  "statement": "For a partition lambda of s with c_r parts equal to r, let z_lambda = prod_r r^(c_r) c_r!, so that s!/z_lambda permutations of s things have cycle type lambda.",
+  "status": [
+   "Definition",
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [
+   "zee",
+   "card_cyclePartition"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Lean states it without division: (number of permutations with cycle type lambda) * z_lambda = s!. Fixed points count as parts equal to 1. A classical fact."
+ },
+ {
+  "id": "C-2.4",
+  "publication": "Counting paper",
+  "location": "Section 2, H_j",
+  "statement": "H_j^(s)(x) = sum over partitions lambda of s of (1/z_lambda) prod_{k in lambda} F_j(x_1^k, ..., x_m^k), with H_j^(0) = 1.",
+  "status": [
+   "Definition",
+   "Formally verified"
+  ],
+  "dependencies": "C-2.2, C-2.3",
+  "lean": [
+   "H",
+   "H_zero"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The definition is copied term by term, with F_j(x^k) as substitution of x_i^k for x_i. That H^(0) = 1 follows from the sum itself and is proved, so the page's convention agrees with the formula."
+ },
+ {
+  "id": "C-T1",
+  "publication": "Counting paper",
+  "location": "Section 2, Theorem 1",
+  "statement": "T(n_1, ..., n_m; s_1, ..., s_m) is the coefficient of x_1^(n_1) ... x_m^(n_m) in prod_{j=1..m} H_j^(s_j)(x_1, ..., x_m).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-1.1, C-2.1 to C-2.4",
+  "lean": [
+   "theorem_one",
+   "fillCount_eq_coeff"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "The same statement, for every m, n and s, including zero objects, zero containers and m = 0. The equality is in the rationals, because H has rational coefficients. Also equal to direct enumeration in 2479 cases with m from 1 to 4."
+ },
+ {
+  "id": "C-T1.a",
+  "publication": "Counting paper",
+  "location": "Section 2, Proof, paragraph 1",
+  "statement": "Containers of different types are filled independently, subject only to the total number of objects of each type, so the generating function is a product over j.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-1.1",
+  "lean": [
+   "prod_listing",
+   "fillCount_eq_card"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "prod_listing is the general product rule for generating functions; fillCount_eq_card reduces the count to one independent filling for each type with a prescribed total."
+ },
+ {
+  "id": "C-T1.b",
+  "publication": "Counting paper",
+  "location": "Section 2, Proof, paragraph 2",
+  "statement": "If the s containers were labeled, the fillings would be listed by F_j(x_1, ..., x_m)^s.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-2.2",
+  "lean": [
+   "F_pow_eq_listing"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Same statement."
+ },
+ {
+  "id": "C-T1.c",
+  "publication": "Counting paper",
+  "location": "Section 2, Proof, paragraph 2",
+  "statement": "By Burnside's lemma, applied to each monomial, the number of orbits is the average over S_s of the number of fillings a permutation fixes.",
+  "status": [
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "C-1.2",
+  "lean": [
+   "burnside",
+   "orbitsEquivUnlabeled"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Lean states it without division: s! times the number of fillings with a given total is the sum over permutations of the number of labeled fillings with that total that they fix. Burnside's lemma itself comes from Mathlib."
+ },
+ {
+  "id": "C-T1.d",
+  "publication": "Counting paper",
+  "location": "Section 2, Proof, paragraph 2",
+  "statement": "A permutation fixes a filling exactly when all the containers in each of its cycles have the same contents. A cycle of length k whose containers all have contents v contributes x_1^(k v_1) ... x_m^(k v_m), and summing over v gives F_j(x_1^k, ..., x_m^k).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-2.2",
+  "lean": [
+   "listing_fixed",
+   "subst_listing"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "listing_fixed replaces fixed fillings by one choice of contents for each cycle, weighted by cycle length; subst_listing says that replacing x_i by x_i^k multiplies every weight by k."
+ },
+ {
+  "id": "C-T1.e",
+  "publication": "Counting paper",
+  "location": "Section 2, Proof, paragraph 2",
+  "statement": "A permutation of cycle type lambda therefore contributes the product of these over the parts k of lambda. There are s!/z_lambda such permutations, and dividing by s! gives the stated sum.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-2.3, C-T1.c, C-T1.d",
+  "lean": [
+   "listing_fixed_eq_prod",
+   "H_eq_listing"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "H_eq_listing is the conclusion of the paragraph: H_j^(s) counts the ways to fill s identical containers of type j."
+ },
+ {
+  "id": "C-2.5",
+  "publication": "Counting paper",
+  "location": "Section 2, multiset generating function",
+  "statement": "sum_{s >= 0} H_j^(s) t^s = prod_v 1/(1 - t x_1^(v_1) ... x_j^(v_j)), where v runs over all vectors of j non-negative integers, because a filling of identical containers is a multiset of contents.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-T1.e",
+  "lean": [
+   "multiset_form",
+   "coeff_prod_multiset"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "The infinite product is the limit of its finite products, coefficient by coefficient (HasProd in the product topology). coeff_prod_multiset gives the finite form: each coefficient is already right once the product includes the vectors that fit. Lean writes t as an extra variable and v as a vector over all types that is zero outside the allowed ones. The page's remark that this form is often easier to compute with is an opinion; it is the form the method of section 4 uses."
+ },
+ {
+  "id": "C-3.1",
+  "publication": "Counting paper",
+  "location": "Section 3, Case m=1",
+  "statement": "The formula reduces to T(n_1; s_1) = p_{s_1}(n_1), the number of partitions of n_1 into at most s_1 parts.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-1.1",
+  "lean": [
+   "case_one",
+   "pAtMost"
+  ],
+  "evidence": "Lean; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "Same statement, proved from the definition of T; with theorem_one it is also the value of the formula. pAtMost counts Mathlib's partitions of n with at most s parts."
+ },
+ {
+  "id": "C-3.2",
+  "publication": "Counting paper",
+  "location": "Section 3, Case m=1",
+  "statement": "with the classical generating function G_s(x) = prod_{k=1..s} 1/(1 - x^k)",
+  "status": [
+   "Formally verified",
+   "Known result",
+   "Computationally verified"
+  ],
+  "dependencies": "C-3.1",
+  "lean": [
+   "classical_series"
+  ],
+  "evidence": "Lean; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "The series with coefficients p_s(n) equals the product, for every s. Classical."
+ },
+ {
+  "id": "C-3.3",
+  "publication": "Counting paper",
+  "location": "Section 3, Case m=2",
+  "statement": "Let d be the number of type-1 objects placed in type-1 containers, and V(a, b; s) the number of ways to put a objects of one type and b of another into s identical containers. Then T(n_1, n_2; s_1, s_2) = sum_{d=0..n_1} p_{s_1}(d) V(n_1 - d, n_2; s_2).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-1.1, C-3.1",
+  "lean": [
+   "case_two",
+   "V"
+  ],
+  "evidence": "Lean; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "Same statement."
+ },
+ {
+  "id": "C-3.4",
+  "publication": "Counting paper",
+  "location": "Section 3, Case m=2",
+  "statement": "The numbers V count partitions of the vector (a, b) into at most s parts. The two types stay distinct in the shared containers.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-3.3",
+  "lean": [
+   "V_eq_vector_partitions"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "A partition of a vector is a multiset of nonzero vectors with that sum. Empty containers account for the missing parts."
+ },
+ {
+  "id": "C-E1",
+  "publication": "Counting paper",
+  "location": "Section 3, Example 1",
+  "statement": "Let n_1=2, n_2=1, s_1=2, s_2=1. With one type-2 container, V = 1 always, so the count is p_2(0) + p_2(1) + p_2(2) = 1 + 1 + 2 = 4.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-3.3",
+  "lean": [
+   "example_one",
+   "V_one",
+   "example_two_table"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "example_one evaluates T itself by a finite search proved equal to it (fillCount_eq_search), not through the formula. V_one gives V(a, b; 1) = 1 for all a and b; the values of p_2 are in example_two_table."
+ },
+ {
+  "id": "C-E2",
+  "publication": "Counting paper",
+  "location": "Section 3, Example 2",
+  "statement": "Let n_1=2, n_2=2, s_1=2, s_2=2. Table: d=0: p_2=1, V=5, product 5; d=1: 1, 3, 3; d=2: 2, 2, 4. The total is T = 12.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-3.3",
+  "lean": [
+   "example_two",
+   "example_two_table"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "The total is evaluated from the definition of T, and each entry of the table separately. 5 + 3 + 4 = 12."
+ },
+ {
+  "id": "C-E2.a",
+  "publication": "Counting paper",
+  "location": "Section 3, Example 2",
+  "statement": "The five placements for d=0 are the partitions of the vector (2, 2) into at most two parts: (2,2); (2,1)+(0,1); (2,0)+(0,2); (1,2)+(1,0); (1,1)+(1,1).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-3.4",
+  "lean": [
+   "example_two_list"
+  ],
+  "evidence": "Lean; computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "The Lean list is the same with (2,2) written as (2,2)+(0,0), an empty second container."
+ },
+ {
+  "id": "C-E3",
+  "publication": "Counting paper",
+  "location": "Section 3, Example 3",
+  "statement": "With three types, T(1,1,1; 1,1,1) = 1*2*3 = 6: the type-3 object has one container open to it, the type-2 object has two and the type-1 object has three.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-1.1",
+  "lean": [
+   "example_three"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "The value is proved in Lean from the definition. The product argument is right because each type has one object and all three containers are of different types, so no two placements are identified; that sentence is checked by hand."
+ },
+ {
+  "id": "C-4.1",
+  "publication": "Counting paper",
+  "location": "Section 4",
+  "statement": "Let N = prod_i (n_i + 1) be the number of possible content vectors.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Direct count: v_i takes the values 0 to n_i",
+  "corrections": "",
+  "explanation": "This is the number of vectors that fit in n, which is exact for a container of type m and an upper bound for lower types."
+ },
+ {
+  "id": "C-4.2",
+  "publication": "Counting paper",
+  "location": "Section 4",
+  "statement": "Building each H_j^(s_j) by adding one content vector at a time, and tracking how many containers are used, takes O(s_j N^2) steps.",
+  "status": [
+   "Mathematically proven",
+   "Computationally verified"
+  ],
+  "dependencies": "C-2.5, C-4.1",
+  "lean": [],
+  "evidence": "By hand; operation counts in computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "The table has an entry for each number of containers used, 0 to s_j, and each of the N totals. For each of at most N content vectors v, every entry with at least one container is updated once by an addition from the entry with one container fewer and total smaller by v. That is at most s_j N additions for each v and s_j N^2 in all (for s_j >= 1). A step is one arithmetic operation; the size of the integers is not counted. The method reads off the coefficient in the multiset form, with totals above n dropped. Not formalized, by the spec's non-goals."
+ },
+ {
+  "id": "C-4.3",
+  "publication": "Counting paper",
+  "location": "Section 4",
+  "statement": "multiplying the m factors takes O(m N^2)",
+  "status": [
+   "Mathematically proven",
+   "Computationally verified"
+  ],
+  "dependencies": "C-4.1",
+  "lean": [],
+  "evidence": "By hand; operation counts in computations/counting_special_cases.py, results/counting_special_cases.txt",
+  "corrections": "",
+  "explanation": "Each of the m - 1 products of series cut off at n pairs at most N terms with at most N terms. Same meaning of step. Not formalized."
+ },
+ {
+  "id": "C-4.4",
+  "publication": "Counting paper",
+  "location": "Section 4",
+  "statement": "For a fixed number of types this is polynomial in the n_i and s_j; it grows exponentially with m, because N does. The coefficient can be found without listing placements.",
+  "status": [
+   "Formally verified",
+   "Mathematically proven"
+  ],
+  "dependencies": "C-4.2, C-4.3",
+  "lean": [
+   "two_pow_le_contents"
+  ],
+  "evidence": "Lean for N >= 2^m; the rest by hand",
+  "corrections": "",
+  "explanation": "For fixed m, N is a polynomial of degree m in the n_i. If every n_i >= 1 then N >= 2^m, which is proved in Lean. A type with n_i = 0 does not enlarge N, so the exponential growth supposes that the added types have objects, which is the evident meaning. The claim is about the bound for this method, not a lower bound for the problem."
+ },
+ {
+  "id": "C-5.1",
+  "publication": "Counting paper",
+  "location": "Section 5, Relation to integer partitions",
+  "statement": "The factors H_j^(s) count vector partitions (multipartite partitions) with a bounded number of parts.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "C-T1.e, C-3.4",
+  "lean": [
+   "H_eq_listing",
+   "pad_bijective"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "H_eq_listing: H_j^(s) counts multisets of exactly s vectors. pad_bijective: these correspond to multisets of at most s nonzero vectors with the same sum."
+ },
+ {
+  "id": "C-5.2",
+  "publication": "Counting paper",
+  "location": "Section 5, Relation to integer partitions",
+  "statement": "The tools used here, Burnside's lemma and cycle-index generating functions, are standard; the hierarchical constraint decides which variables enter each factor.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Burnside's lemma is in Mathlib; cycle-index counting (Polya theory) is textbook material",
+  "corrections": "",
+  "explanation": "A fair statement of what is and is not new: no originality is claimed for the method. The second half describes the definition of F_j."
+ },
+ {
+  "id": "C-5.3",
+  "publication": "Counting paper",
+  "location": "Section 5, Arbitrary constraints",
+  "statement": "The proof does not use the hierarchy. If a container of type j may hold the types in any set A_j, the theorem holds with F_j taken as the product over i in A_j.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "C-T1",
+  "lean": [
+   "fillCount_eq_coeff"
+  ],
+  "evidence": "Lean; computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "Lean proves this general form first and gets Theorem 1 as the case A_j = {1, ..., j}. It also allows the number of container types to differ from the number of object types. The script checks every family of sets for m = 2 and m = 3 in small ranges."
+ },
+ {
+  "id": "C-5.4",
+  "publication": "Counting paper",
+  "location": "Section 5, Applications",
+  "statement": "Resource allocation with substitution, hierarchical bin packing.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Read; no mathematical claim to check",
+  "corrections": "",
+  "explanation": "A list of suggested uses, with no result stated. Containers here have unlimited capacity, so bin packing with capacities is a related problem and not an instance of the theorem; the page does not say otherwise."
+ },
+ {
+  "id": "C-5.5",
+  "publication": "Counting paper",
+  "location": "Section 5, Open questions",
+  "statement": "Closed forms for special parameter values. Asymptotic growth of T for large n_i, s_i. Bijective proofs or combinatorial encodings.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Read",
+  "corrections": "",
+  "explanation": "Topics, not precise conjectures, so there is nothing to prove or refute and they are not stated in Lean. No literature search was made on whether parts of them are settled."
+ },
+ {
+  "id": "C-5.6",
+  "publication": "Counting paper",
+  "location": "Section 5, Provenance",
+  "statement": "The problem is the author's. The theorem and its proof were worked out with AI assistance in December 2026, and the formula was checked against direct enumeration on several hundred small cases.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "C-T1",
+  "lean": [],
+  "evidence": "computations/counting_enumeration.py, results/counting_enumeration.txt",
+  "corrections": "",
+  "explanation": "Only the last clause can be tested: the project log records 378 passing checks, and the new script, written separately, agrees in 2479 cases. The first two clauses are the author's own account and were not tested."
+ },
+ {
+  "id": "C-R",
+  "publication": "Counting paper",
+  "location": "References",
+  "statement": "[1] Stanley, Enumerative Combinatorics, Vol. 1, Cambridge University Press, 2011. [2] Flajolet and Sedgewick, Analytic Combinatorics, Cambridge University Press, 2009. [3] OEIS.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Publisher's listing for [1] seen in a web search; [2] and [3] not looked up in this pass",
+  "corrections": "",
+  "explanation": "General references; the text does not cite any of them for a particular statement. For [1] the publisher lists the second edition as December 2011, while its front matter says 2012, so 2011 is acceptable."
+ }
+]

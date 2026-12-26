@@ -1,0 +1,20 @@
+Problem 4.1, k = 3, 1 <= n < 1000000: solutions with r >= 3: []; with r = 2: n = [7, 104, 1455, 20272, 282359]
+Pell family n -> 7n + 4y + 3, y -> 12n + 7y + 6 from (7, 13): [7, 104, 1455, 20272, 282359, 3932760]
+Problem 4.1, k = 4, n < 20000: perfect powers (r >= 2): []
+Problem 4.1, k = 5, n < 20000: perfect powers (r >= 2): []
+identity 2^3 + 3^4 = 89: True
+identity (2*89^8)^3 + (3*89^6)^4 = (89^5)^5: True
+identity 5^4 + 7^3 = 11^2 * 2^3: True
+identity (5*2^3*11^12)^4 + (7*2^4*11^16)^3 = (2^3*11^10)^5: True
+identity Example 4.7: True
+identity 1250^3 + 1250^3 = 250^4: True
+identity Family A, j = 0..20: True
+identity 7^4 + 7^3 = 14^3: True
+identity 19^4 + 38^3 = 57^3: True
+identity 7^3 + 13^2 = 8^3: True
+identity Example 4.7 reduces to 1 + 2^3 = 3^2: True
+identity 1250 example has core 1 + 1 = 2: True
+Rule 1: 7245 prime-power values a^x + b^y, 1 <= a, b <= 60 coprime, 2 <= x, y <= 12, gcd(x, y) >= 2; exceptions: []
+Rule 2: 7184 of them with gcd(x, y) = 2^j >= 2 and p odd; exceptions: []
+time 12.0 s
+PASS

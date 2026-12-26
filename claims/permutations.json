@@ -1,0 +1,1228 @@
+[
+ {
+  "id": "P-1",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "Put the numbers 1 to n in some order, for example 2 5 1 4 3. That is a permutation. There are n! of them: 120 for n = 5, and more than 3.6 million for n = 10.",
+  "status": [
+   "Definition",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Standard definition and count; 5! = 120 and 10! = 3,628,800."
+ },
+ {
+  "id": "P-2",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "A peak is a position whose value is higher than both of its neighbors. The peak set is the set of those positions. The pinnacle set is the set of the values found at the peaks.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "letter",
+   "peakSet",
+   "pinnacleSet"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Lean uses the same definitions on Equiv.Perm (Fin n), with letter counting positions and values from 1. A peak must be interior; DETAILS.md says so and the page's 'both of its neighbors' implies it."
+ },
+ {
+  "id": "P-3",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "The permutation 2 5 1 4 3. Its peaks are at positions 2 and 4, so its peak set is {2, 4}. The values there are 5 and 4, so its pinnacle set is {4, 5}.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "P-2",
+  "lean": [
+   "details_example"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Evaluated by the Lean kernel."
+ },
+ {
+  "id": "P-4",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "An inversion is a pair of entries that are out of order, a bigger number sitting before a smaller one. The length of a permutation is its number of inversions.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "permLength"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Same definition in Lean."
+ },
+ {
+  "id": "P-5",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "It is also the fewest swaps of neighboring entries needed to sort it.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "P-4",
+  "lean": [
+   "permLength_isLeast_swaps",
+   "permLength_neighborSwap"
+  ],
+  "evidence": "Also breadth-first search for n <= 7: computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Lean: some list of permLength w neighbor swaps sorts w and no shorter list does. Stated for n + 1 letters; with no letters there is nothing to sort."
+ },
+ {
+  "id": "P-6",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "The sorted order 1 2 3 4 5 has length 0.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "P-4",
+  "lean": [
+   "permLength_one"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Proved for every n."
+ },
+ {
+  "id": "P-7",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "Each arc joins a pair of entries that are out of order. Five arcs, so the length is 5.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "P-4",
+  "lean": [
+   "details_example"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The length is evaluated by the Lean kernel; the five pairs 21, 51, 54, 53, 43 are listed by the script."
+ },
+ {
+  "id": "P-8",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "Count how many have length 0, how many have length 1, and so on. That list of counts is a row. The same can be done for a pinnacle set.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "peakRow",
+   "pinnacleRow",
+   "coeff_peakRow",
+   "coeff_pinnacleRow"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "In Lean a row is a polynomial; coeff_peakRow and coeff_pinnacleRow prove that its coefficients are these counts."
+ },
+ {
+  "id": "P-9",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "For n = 4 there are only 24 permutations, so the whole thing fits in one picture. (All 24 permutations of 4, grouped by peak set.)",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "P-8",
+  "lean": [
+   "peak_rows_four"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Lean proves that the three groups are the empty set, {2} and {3}, with rows 1 1 1 2 1 1 1, 0 1 2 2 2 1 0 and 0 1 2 2 2 1 0. They add to 24. The picture itself was not compared cell by cell."
+ },
+ {
+  "id": "P-10",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The idea in pictures",
+  "statement": "It is palindromic if it reads the same backwards. It is unimodal if it rises to a single high point and then falls, with no dips along the way.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "Palindromic",
+   "Unimodal"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Lean: Palindromic N compares the entries k and N - k of a row written from 0 to N = n(n-1)/2; Unimodal allows equal neighboring entries, as the page's own examples need."
+ },
+ {
+  "id": "P-11",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, What I computed",
+  "statement": "compute these rows, for every n from 3 to 10 and for every possible peak set and pinnacle set",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "There are 85 peak rows (one for each mirror pair) and 272 pinnacle rows for n = 3 to 10, as DETAILS.md says the sheet holds. That the sheet lists them was not checked: The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "P-12",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "Peak rows read the same forwards and backwards. This was a conjecture of Diaz-Lopez, Harris and Insko, proved by Gaetz and Gao in 2019.",
+  "status": [
+   "Known result",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "GaetzGao",
+   "gaetzGao_iff"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The abstract of arXiv:1912.04933 (December 2019) names the conjecture and its authors, and Corollary 10 is this statement. arXiv:2001.07325 cites the same corollary. Checked here for every peak set with n <= 20. In Lean it is only the proposition GaetzGao, never assumed silently; gaetzGao_iff shows it is equivalent to mirror-image peak sets having equal rows."
+ },
+ {
+  "id": "P-13",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "A row for a peak set: palindromic and unimodal, with the center of symmetry dashed. (Peak set {2, 4}, n = 6.)",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "peak_row_six",
+   "peak_row_six_shape"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The row 0 0 1 3 6 10 13 15 15 13 10 6 3 1 0 0 is evaluated by the Lean kernel and both properties are proved from it."
+ },
+ {
+  "id": "P-14",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "Pinnacle rows are also palindromic",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_1"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Same as Proposition 1; holds for every n and every set."
+ },
+ {
+  "id": "P-15",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "but often not unimodal. I sorted every pinnacle row up to n = 10 by shape: unimodal, or not unimodal with a peak or a valley in the middle.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "For n = 3 to 10, 74 of the 264 rows for non-empty sets are unimodal, 82 have a peak and 108 a valley in the center; every non-unimodal row falls in one of the two classes."
+ },
+ {
+  "id": "P-16",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "The smallest case is shown below. The smallest pinnacle row that is not unimodal: pinnacle set {3}, n = 4.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "not_unimodal_pinnacle_three",
+   "smallest_not_unimodal",
+   "pinnacle_rows_four"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Lean: for n <= 4 the row of {3} at n = 4 is the only pinnacle row that is not unimodal."
+ },
+ {
+  "id": "P-17",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "When these rows are unimodal is still an open question.",
+  "status": [
+   "Open conjecture"
+  ],
+  "dependencies": "P-24",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Posed as Problem 6.4 of arXiv:2001.07325. That it is still open was not established beyond that paper; no later answer was searched for in depth."
+ },
+ {
+  "id": "P-18",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "Some peak rows are the sum of two others. Most of the cases I colored now follow from a short identity",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "D-P2c",
+  "lean": [
+   "prop_2c"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The identity is Proposition 2(c), proved in Lean. The script finds exactly ten relations for n = 5 to 8, as many as DETAILS.md says are colored, and seven are instances of 2(c). That these are the colored cells was not checked in the sheet."
+ },
+ {
+  "id": "P-19",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "and the rest fit a conjecture that holds up to n = 20.",
+  "status": [
+   "Formally verified",
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "D-CA, D-12",
+  "lean": [
+   "prop_6_two",
+   "shifted_triple_eight",
+   "third_triple"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt; computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "\"and the rest fit a conjecture that holds up to n = 20.\" -> \"and the rest follow from a second identity, also proved.\"",
+  "explanation": "True as stated but weaker than what is proved: the identity holds for every n >= 7 and is a theorem in Lean (D-CA). It gives two of the three remaining triples directly, and the third through Proposition 2(a) and reversal, which uses Gaetz and Gao (D-12). So all ten relations for n = 5 to 8 are explained."
+ },
+ {
+  "id": "P-20",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "A sum relation at n = 6: the rows for {2} and {2, 5} add to the row for {3}.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "sum_relation_six",
+   "relation_rows_six"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "An instance of Proposition 2(c); the three rows are also evaluated by the Lean kernel."
+ },
+ {
+  "id": "P-21",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "Different peak sets can give identical rows. Mirror-image peak sets always do, starting with {2} and {3} at n = 4.",
+  "status": [
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "P-12",
+  "lean": [
+   "peakRow_mirror",
+   "mirror_rows_four"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt (n <= 15)",
+  "corrections": "",
+  "explanation": "For all n this is equivalent to the theorem of Gaetz and Gao, which is the hypothesis in Lean. The case n = 4 is proved without it."
+ },
+ {
+  "id": "P-22",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "The first cases that are not mirror images, at n = 9 and 10, are explained by a simple symmetry.",
+  "status": [
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "P-12",
+  "lean": [
+   "prop_3",
+   "same_row_nine",
+   "same_row_ten"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The equalities follow from Proposition 3, conditional on Gaetz and Gao. That there is no such case for n <= 8 and exactly one at each of n = 9 and 10 is computed."
+ },
+ {
+  "id": "P-23",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "The first example that is not a mirror image is {2, 4, 7} and {2, 5, 7}, at n = 9.",
+  "status": [
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "P-12",
+  "lean": [
+   "same_row_nine"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Equality is conditional on Gaetz and Gao in Lean, and also computed outright. 'First' is computed."
+ },
+ {
+  "id": "P-23b",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "The proofs and conjectures above ... were checked by computer up to n = 20.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "\"and were checked by computer up to n = 20\" -> \"and were checked by computer, up to n = 20 for peak rows and n = 10 for pinnacle rows\"",
+  "explanation": "Peak statements were checked here for all n <= 20. Pinnacle statements were checked for n <= 12 (DETAILS.md states its pinnacle bound as 10, or 12 for the counts), so the page's bound holds for peak rows only."
+ },
+ {
+  "id": "P-23c",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, The patterns",
+  "statement": "An independent recomputation also found a handful of entry errors in the 2019 sheet, which are listed there.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The 2019 sheet itself was not opened in this audit. The correct values listed and the stated consequences of the errors agree with this audit; see D-E1 and D-E2."
+ },
+ {
+  "id": "P-24",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, Related work",
+  "statement": "arXiv:2001.07325 (Diaz-Lopez, Harris, Huang, Insko and Nilsen, 2020) gives a formula for the number of permutations with a given pinnacle set. Its final section discusses these same distributions and asks, as Problem 6.4, when the pinnacle rows are unimodal.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "Read in the arXiv source of 2001.07325",
+  "corrections": "",
+  "explanation": "Title, authors, date and text checked in the arXiv source: the unimodality question is the fourth problem of section 6, the last section."
+ },
+ {
+  "id": "P-25",
+  "publication": "Permutations",
+  "location": "symmetric-groups.html, Related work",
+  "statement": "Where the paper and my tables give the same numbers, they agree.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The 35 totals of the paper's table for n = 8 equal the row sums computed here. The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-1",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Definitions",
+  "statement": "Lengths run from 0 to n(n-1)/2.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "permLength_le",
+   "permLength_one",
+   "permLength_reversal"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Upper bound proved in Lean; the sorted order and, by the reversal identity, its reverse attain the ends."
+ },
+ {
+  "id": "D-2",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Definitions",
+  "statement": "In 2 5 1 4 3 the inversions are 2 1, 5 1, 5 4, 5 3 and 4 3, so the length is 5. (Peaks at 2 and 4, pinnacle set {4, 5}.)",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "details_example"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "As P-3 and P-7."
+ },
+ {
+  "id": "D-3",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Definitions",
+  "statement": "Adding up a row gives the number of permutations with that peak or pinnacle set.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "eval_pinnacleRow",
+   "eval_peakRow"
+  ],
+  "evidence": "Lean; computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Proved for peak and pinnacle rows."
+ },
+ {
+  "id": "D-4",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Definitions",
+  "statement": "Exactly four permutations of {1, 2, 3, 4} have pinnacle set {3}: 1 3 2 4, 2 3 1 4, 4 1 3 2 and 4 2 3 1, of lengths 1, 2, 4 and 5. So Q_4({3}) = 0 1 1 0 1 1 0",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "pinnacle_rows_four"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The row is proved in Lean; the list of the four permutations is checked by script."
+ },
+ {
+  "id": "D-5",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Definitions",
+  "statement": "log-concave if each entry squared is at least the product of its two neighbours",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "LogConcave"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Zeros at the ends need no special treatment, since they make the product 0."
+ },
+ {
+  "id": "D-6",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, The Google Sheet",
+  "statement": "The rows K_n(S) ... 85 rows in all; the rows Q_n(P) ... 272 rows",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Counts of sets agree. The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-7",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, The Google Sheet",
+  "statement": "There are ten such triples, for n = 5 to 8.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Exactly ten sum relations exist for n = 5 to 8 (1, 1, 3, 5). Colors not checked. The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-8",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, The Google Sheet",
+  "statement": "A side table counts peak sets up to reversal by their number of peaks and links the OEIS sequences A001224, A102526, A140106, A194211 and A005993.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The counts for 1, 2 and 3 peaks match A140106, A194211 and A005993, and the totals match A001224, compared with the OEIS entries. The OEIS now marks A102526 as a duplicate of A001224."
+ },
+ {
+  "id": "D-9",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, The Google Sheet",
+  "statement": "Together with the empty set they add up to the binomial coefficient of n - 1 and the integer part of (n - 1)/2, which is OEIS A001405.",
+  "status": [
+   "Computationally verified",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Checked for n <= 12; the general count is due to Davis, Nelson, Petersen and Tenner. A001405 is the sequence of central binomial coefficients."
+ },
+ {
+  "id": "D-10",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, The Google Sheet",
+  "statement": "Colors, layout and copied-half formulas of the sheet",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-P1",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Palindromic rows",
+  "statement": "Proposition 1. Pinnacle rows are palindromic. Reversing a permutation keeps its pinnacle set and sends length k to n(n-1)/2 - k.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_1",
+   "pinnacleSet_reversal",
+   "permLength_reversal"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The written proof is complete. Lean proves both facts about reversal and the result for every n."
+ },
+ {
+  "id": "D-GG",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Palindromic rows",
+  "statement": "Peak rows are palindromic. Known. Reversal sends peak set S to its reverse, so palindromicity of K_n(S) itself is a real statement. ... Here it is confirmed for every peak set with n up to 20.",
+  "status": [
+   "Known result",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "peakSet_reversal",
+   "coeff_peakRow_mirror",
+   "GaetzGao"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "As P-12. Reversal of peak sets is proved in Lean."
+ },
+ {
+  "id": "D-P2a",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Proposition 2(a). If 2 is in S then K_n(S + 1) = [n] K_(n-1)(S).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_2a",
+   "permLength_ins_zero"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The written proof is complete. Lean states it with n + 1 for n and needs no assumption that S is a peak set, since otherwise both sides are 0."
+ },
+ {
+  "id": "D-P2b",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Proposition 2(b). If S is empty or its largest element is at most n - 3, then K_n(S) + K_n(S with n-1 added) = [n] K_(n-1)(S).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_2b",
+   "peakRow_last_letter"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The written proof is complete. Lean states it with n + 1 for n. peakRow_last_letter shows it is enough that n - 1 is not in S."
+ },
+ {
+  "id": "D-P2c",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Proposition 2(c). If 2 is in S and its largest element is at most n - 3, then K_n(S) + K_n(S with n-1 added) = K_n(S + 1).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "D-P2a, D-P2b",
+  "lean": [
+   "prop_2c"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Follows from (a) and (b), as written."
+ },
+ {
+  "id": "D-11",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Seven of the ten colored triples in the sheet are instances of (c), after reversing some of the sets. One example is K_5({2}) + K_5({2, 4}) = K_5({3}).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "D-7",
+  "lean": [
+   "sum_relation_five"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The example is proved in Lean; the count seven of ten is computed from all relations for n = 5 to 8."
+ },
+ {
+  "id": "D-CA",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Conjecture A. For every n of at least 7, K_n({2, n-1}) + K_n({2, 4, n-1}) = K_n({2, 5}). It holds for every n from 7 to 20.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "D-P2b, D-P4a",
+  "lean": [
+   "prop_6_two",
+   "prop_6",
+   "cut",
+   "cutRow_succ"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "DETAILS.md: relabel \"Conjecture A\" as a proposition and give this proof; the label \"I have no proof\" no longer applies to it.",
+  "explanation": "Proved in Lean for every n >= 7, with no hypothesis. Proof: cut a permutation after its first k letters. The rows with front peak set R and no peak behind position k + 1 are proportional to K_k(R) (Lean: cut). If the largest element of R is k - 1, then K_(k+1)(R) = [k+1] K_k(R), so moving the cut from k to k + 1 multiplies the row by [n] (cutRow_succ). With Proposition 2(b) this gives a relation for every non-empty peak set R with largest element r and n >= r + 5: K_n(R with n-1) + K_n(R with r+2 and n-1) = K_n(R with r+3) (prop_6). R = {2} is the statement quoted here."
+ },
+ {
+  "id": "D-12",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "Two of the remaining triples are the cases n = 7 and n = 8. The third, K_8({2, 6}) + K_8({2, 4, 6}) = K_8({3, 6}), is the n = 7 case shifted by Proposition 2(a).",
+  "status": [
+   "Formally verified",
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "D-CA, D-P2a, D-GG for the third",
+  "lean": [
+   "prop_6_two",
+   "shifted_triple_eight",
+   "third_triple"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The first two are instances of prop_6_two. The shift, K_8({3,7}) + K_8({3,5,7}) = K_8({3,6}), is proved in Lean without hypotheses. The third triple as written needs two sets reversed, so it is conditional on Gaetz and Gao in Lean (third_triple); it is also computed outright."
+ },
+ {
+  "id": "D-13",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Rows that are sums of two rows",
+  "statement": "At n = 15 there are 806 relations among the rows and only 89 follow from Proposition 2, directly or by shifting.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "D-P2a, D-P2c",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Both numbers reproduced, reading 'by shifting' as repeated use of 2(a) on relations whose three sets all contain 2, after reversals. The general relation found in this audit (D-CA) raises the number explained at n = 15 from 89 to 234 of 806."
+ },
+ {
+  "id": "D-14",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Different peak sets with the same row",
+  "statement": "For n up to 8 two peak sets that are not reverses of each other never share a row. (n = 9: {2, 4, 7} and {2, 5, 7}; n = 10: {2, 4, 8} and {2, 6, 8}.)",
+  "status": [
+   "Computationally verified",
+   "Conditionally proven"
+  ],
+  "dependencies": "",
+  "lean": [
+   "same_row_nine",
+   "same_row_ten"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The equalities are conditional on Gaetz and Gao in Lean and also computed."
+ },
+ {
+  "id": "D-P3",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Different peak sets with the same row",
+  "statement": "Proposition 3. Let M be a set with {2} U M U {n-2} a peak set of {1, ..., n}. Then K_n({2} U M U {n-2}) = K_n({2} U (n - M) U {n-2}).",
+  "status": [
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "D-GG",
+  "lean": [
+   "prop_3"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The written proof is complete given Gaetz and Gao. The Lean theorem has that theorem as the hypothesis GaetzGao and uses it once, for n - 1 letters."
+ },
+ {
+  "id": "D-15",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Different peak sets with the same row",
+  "statement": "For n = 11 the rows of {2, 4, 7, 10} and {2, 5, 7, 10} are equal too",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Computed."
+ },
+ {
+  "id": "D-16",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "This counts the permutations of n letters with peak set S whose last letter is not n, which the checks confirm by brute force for n up to 8.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "peakRow_succ_eq_add"
+  ],
+  "evidence": "Lean; computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "A last letter n adds no inversion and makes no peak at n - 1, so removing it is a bijection onto the permutations of n - 1 letters with peak set S."
+ },
+ {
+  "id": "D-P4a",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "Proposition 4, first bullet. If the largest element of S is n - 2, then K_n(S) = [n] K_(n-1)(S). ... the difference is palindromic once the leading zero is removed.",
+  "status": [
+   "Formally verified",
+   "Conditionally proven",
+   "Computationally verified"
+  ],
+  "dependencies": "D-GG for the last part",
+  "lean": [
+   "prop_4_top",
+   "prop_4_top_difference",
+   "prop_4_palindromic"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "The product formula and the form of the difference are proved in Lean without palindromicity: position n - 1 cannot be a peak next to n - 2, so the last letter is free. The palindromic difference is conditional on Gaetz and Gao. The written proof is complete but uses palindromicity where it is not needed."
+ },
+ {
+  "id": "D-P4b",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "Proposition 4, second bullet. K_n(empty set) is the product of 1 + q^k for k = 1, ..., n - 1.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_4_empty"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Written proof complete. Lean proves it for n >= 1 through Proposition 5."
+ },
+ {
+  "id": "D-P4c",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "Proposition 4, third bullet. K_n({2}) = q (1 + q + ... + q^(n-3)) times the product of 1 + q^k for k = 1, ..., n - 2.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_4_two",
+   "peakRow_first_letter"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Lean proves it for n >= 3 without palindromicity, by leaving the first letter free. The written proof is complete but uses it."
+ },
+ {
+  "id": "D-P4d",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "Proposition 4, last bullet. K_n({2}) - K_(n-1)({2}) = q^(n-2) (1 + q + ... + q^(n-2)) times the product of 1 + q^k for k = 1, ..., n - 3.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_4_two_difference"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Lean states it for n >= 3 with the subtracted row moved to the other side."
+ },
+ {
+  "id": "D-CB",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Differences between consecutive n",
+  "statement": "Conjecture B. For a non-empty peak set S of {1, ..., n-1}, the difference K_n(S) - K_(n-1)(S) is palindromic, after removing end zeros, only if the largest element of S is n - 2 or S = {2}. Checked for every n from 4 to 20",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "ConjectureB"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "No exception for n = 4 to 20; the converse also holds there, and in general by Proposition 4. Agreement with the ten marked differences was not checked: The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-17",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Counting rows and relations",
+  "statement": "Peak sets of {1, ..., n} up to reversal are counted by OEIS A001224.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The counts for n = 2 to 15 agree with the OEIS entry."
+ },
+ {
+  "id": "D-18",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Counting rows and relations",
+  "statement": "Table for n = 5 to 15: peak sets, up to reversal, different rows, relations, relations distinct",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "All 55 entries reproduced."
+ },
+ {
+  "id": "D-19",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Counting rows and relations",
+  "statement": "The numbers of different rows for n = 1 to 15 are 1, 1, 2, 2, 4, 5, 9, 12, 20, 29, 47, 70, 111, 169, 267.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Reproduced."
+ },
+ {
+  "id": "D-20",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Counting rows and relations",
+  "statement": "I searched the OEIS in December 2026 and did not find this sequence or either sequence of relation counts.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "OEIS searches, December 2026",
+  "corrections": "",
+  "explanation": "An OEIS search on the date of this audit also returned no results for the three sequences. That shows only that they were not found."
+ },
+ {
+  "id": "D-CC",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Shape of peak rows",
+  "statement": "Conjecture C. Every peak row K_n(S) is unimodal, and it is log-concave unless S is the empty set, {2} or {n-1}. Checked for all n up to 20. For n from 6 to 20 exactly those three sets fail log-concavity",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "ConjectureC"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Reproduced for every peak set with n <= 20."
+ },
+ {
+  "id": "D-21",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Shape of peak rows",
+  "statement": "Its row begins 1, 1, 1, 2, and the third entry squared is 1, which is less than 1 times 2. The same happens for {2}.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "coeff_peakRow_empty_low",
+   "not_logConcave_peakRow_empty",
+   "coeff_peakRow_two_low",
+   "not_logConcave_peakRow_two",
+   "logConcave_peakRow_empty_three",
+   "logConcave_peakRow_two_five"
+  ],
+  "evidence": "Lean; computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Proved for every n >= 4 for the empty set and every n >= 6 for {2}, where the entries begin 1, 2, 3, 5 and the failure is 9 < 2 times 5. Both ranges are sharp."
+ },
+ {
+  "id": "D-22",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "Table of shapes for n = 3 to 12: pinnacle sets, unimodal, peak in center, valley in center",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "All 40 entries reproduced by a recursion over sets of filled positions, itself checked against brute force for n <= 8."
+ },
+ {
+  "id": "D-23",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "The empty set has the row that is the product of 1 + q^k for k = 1, ..., n - 1. It is unimodal for every n",
+  "status": [
+   "Known result",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_4_empty"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "DETAILS.md: after \"It is unimodal for every n\" add a reference for this classical result.",
+  "explanation": "The product is proved in Lean. Unimodality for every n is a classical theorem (the product counts partitions into distinct parts of size at most n - 1); it is checked here for n <= 20. DETAILS.md gives neither a proof nor a reference."
+ },
+ {
+  "id": "D-24",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "The three sequences of counts are not in the OEIS as far as I found.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "OEIS searches, December 2026",
+  "corrections": "",
+  "explanation": "Searches for the three sequences returned no results on the date of this audit."
+ },
+ {
+  "id": "D-25",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "Open question. For which pinnacle sets P and which n is Q_n(P) unimodal?",
+  "status": [
+   "Open conjecture"
+  ],
+  "dependencies": "",
+  "lean": [
+   "Unimodal"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "A question, not a statement. Answered by computation for n <= 12 only."
+ },
+ {
+  "id": "D-P5",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "Proposition 5. If n is not in P, then Q_n(P) = (1 + q^(n-1)) Q_(n-1)(P). Hence, if m is the largest element of P and n is at least m, Q_n(P) is Q_m(P) times the product of 1 + q^k for k = m, ..., n - 1.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_5",
+   "prop_5_product",
+   "last_mem_pinnacleSet"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "DETAILS.md: \"If n is not in P\" -> \"If n is at least 2 and n is not in P\"",
+  "explanation": "The first sentence needs n >= 2: for n = 1 the first and last places are the same and the formula would give 2 instead of 1. With that condition the written proof is complete. The second sentence is right as stated."
+ },
+ {
+  "id": "D-26",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "Taking each of the 69 non-empty pinnacle sets with largest element at most 9 and extending it with Proposition 5 up to n = 20 shows that the shape often alternates with the parity of n.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "D-P5",
+  "lean": [],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "For 61 of the 69 sets the shape changes at every step over at least five consecutive n."
+ },
+ {
+  "id": "D-27",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "Of these 69 sets, 34 are never unimodal for any n up to 20, and {5, 8} and {6, 9} are unimodal for every n from their largest element to 20.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Reproduced; those two are the only such sets."
+ },
+ {
+  "id": "D-28",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Pinnacle rows",
+  "statement": "|Pin(P; n)| = 2^(n-m) |Pin(P; m)|",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prop_5_count"
+  ],
+  "evidence": "computations/permutations_patterns.py; results/permutations_patterns.txt",
+  "corrections": "",
+  "explanation": "Lean needs only that every element of P is at most m and 1 <= m <= n."
+ },
+ {
+  "id": "D-E1",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Known errors in the sheet",
+  "statement": "agrees with 12,926 of the 12,945 table cells. The other 19 cells are entry errors in five rows (table of cells)",
+  "status": [
+   "Computationally verified",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The total 12,945 and every value in the 'Correct' column are reproduced. The 'In the sheet' column was not checked. The 2019 sheet itself was not opened in this audit."
+ },
+ {
+  "id": "D-E2",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Known errors in the sheet",
+  "statement": "The S10 sum-relation counts read 12 and 10. They are right for the values in the sheet and become 19 and 17 once the entries above are corrected.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Putting the listed wrong entries into the n = 10 rows gives 12 and 10; the correct rows give 19 and 17."
+ },
+ {
+  "id": "D-E3",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Known errors in the sheet",
+  "statement": "The S7 label {3} ... its wrong values look unimodal. The correct row 0, 1, 1, 0, 1, 2, 2, 2, ... is not unimodal. (n = 7 counts 5, 6 and 8; n = 9 sets {4, 6, 8} and {5, 6, 9} have swapped colors.)",
+  "status": [
+   "Computationally verified",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "Reproduced from the listed entries. The correct shapes are peak for {4, 6, 8} and unimodal for {5, 6, 9}. The colors in the sheet were not checked."
+ },
+ {
+  "id": "D-29",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Quick start and Tests and checks",
+  "statement": "pinnacle sets of S_4: []: 1 1 1 2 1 1 1; [3]: 0 1 1 0 1 1 0; [4]: 0 1 3 4 3 1 0",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "pinnacle_rows_four"
+  ],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "The three rows, and that no other pinnacle set occurs."
+ },
+ {
+  "id": "D-30",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Quick start and Tests and checks",
+  "statement": "It reports 4 mismatching cells in the Peak tab, where the row with two labels counts for both sets, and 16 in the Pinnacle tab",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Consistent with the table of 19 cells (3 and 16, one counted twice). The command was not run."
+ },
+ {
+  "id": "D-31",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Quick start and Tests and checks",
+  "statement": "the 35 totals of the table for n = 8 in arXiv:2001.07325",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
+  "corrections": "",
+  "explanation": "All 35 totals agree with the table in the paper."
+ },
+ {
+  "id": "D-32",
+  "publication": "Permutations",
+  "location": "docs/DETAILS.md, Related work",
+  "statement": "Its Conjecture 1 and Problem 6.4 concern the patterns tabulated here. (Also Table 3, and the references to Davis et al., Gaetz and Gao, and Billey, Burdzy and Sagan)",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "arXiv records of 2001.07325, 1704.05494, 1912.04933, 1209.0693",
+  "corrections": "",
+  "explanation": "Conjecture 1 and Problem 6.4 were read in the arXiv source, and titles and authors of all four papers match the arXiv records. Journal volume numbers and the number of the table were not separately confirmed."
+ }
+]

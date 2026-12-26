@@ -1,0 +1,17 @@
+Theorem 1 and the multiset form against direct enumeration (hierarchical constraint)
+PASS  m=1, every n_i in 0..8, every s_j in 0..5: 54 cases, 8 of them with count 0
+PASS  m=2, every n_i in 0..4, every s_j in 0..3: 400 cases, 84 of them with count 0
+PASS  m=3, every n_i in 0..2, every s_j in 0..2: 729 cases, 182 of them with count 0
+PASS  m=4, every n_i in 0..1, every s_j in 0..2: 1296 cases, 259 of them with count 0
+cases in all: 2479
+
+Arbitrary constraints (section 5)
+PASS  m=2, every family of sets A_j, n_i in 0..3, s_j in 0..2: 2304 cases, 1212 of them with count 0
+PASS  m=3, every family of sets A_j, n_i in 0..1, s_j in 0..1: 32768 cases, 15465 of them with count 0
+
+Examples
+PASS  T(2, 1, 2, 1) = 4: enumeration, Theorem 1, multiset form give 4, 4, 4
+PASS  T(2, 2, 2, 2) = 12: enumeration, Theorem 1, multiset form give 12, 12, 12
+PASS  T(1, 1, 1, 1, 1, 1) = 6: enumeration, Theorem 1, multiset form give 6, 6, 6
+
+RESULT: PASS

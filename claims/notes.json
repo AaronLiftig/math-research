@@ -1,0 +1,2000 @@
+[
+ {
+  "id": "N-1.1",
+  "publication": "Research notes",
+  "location": "1.1, Definition 1.1",
+  "statement": "d((p, q), (r, s)) = (|r - p| + |s - q|)/2, the number of steps of 2 from a Goldbach pair of E_i < E to one of E; (r, s) is 'reached from (p, q) by adding multiples of 2 to each component'.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "twiceDist"
+  ],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "Made: State that the multiples are non-negative (r >= p, s >= q), so that d = (E - E_i)/2; the page's computations (distribution 6-204, ties, records 101, 209, 258, 450, means 3.0 and 6.4, 46 of 100) are reproduced exactly with forward moves only and not with moves in both directions.",
+  "explanation": "Lean has twice the distance. The phrase 'adding multiples of 2' is ambiguous; notes_ancestry.py shows the reported numbers come from forward moves only."
+ },
+ {
+  "id": "N-1.2",
+  "publication": "Research notes",
+  "location": "1.1, Definition 1.2",
+  "statement": "Primary representation of 6 is 3 + 3; for E >= 8 the Goldbach pair minimizing d over earlier primary representations, under a fixed tie-break; the minimum is D(E).",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "N-1.1",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "Made: Name the tie-break used for the computations: the optimal pair with the smallest lower member reproduces every reported number.",
+  "explanation": "Not well defined until the tie-break is fixed; the page says so. With 'smallest lower member' and forward moves every figure in 1.1 is reproduced. The page has been corrected accordingly."
+ },
+ {
+  "id": "N-1.3a",
+  "publication": "Research notes",
+  "location": "1.1, Proposition 1.3(a)",
+  "statement": "A single step, D(E) = 1, is possible exactly when a component of an earlier primary pair is the lower member of a twin prime pair.",
+  "status": [
+   "False",
+   "Formally disproven",
+   "Formally verified"
+  ],
+  "dependencies": "N-1.2, Goldbach.single_step_iff",
+  "lean": [
+   "stepsBackOne_iff",
+   "prop_1_3a_as_written_fails",
+   "single_step_iff",
+   "IsSelection",
+   "StepsBackOne"
+  ],
+  "evidence": "Lean; computations/notes_ancestry.py, results/notes_ancestry.txt (checked for every E <= 10^6 under both tie-breaks)",
+  "corrections": "Made: Replace with: 'A single step, D(E) = 1, happens exactly when a component of the primary pair of E - 2 is the lower member of a twin prime pair.' Proof sketch: 'd = 1 forces E_i = E - 2, with one component moved by 2 and the other unchanged; conversely a lower twin p in the primary pair (p, q) of E - 2 gives the pair (p + 2, q) of E.'",
+  "explanation": "As written the right side always holds (3 + 3 is an earlier primary pair and 3 is a lower twin), but D(40) != 1 for every tie-break because 38 is exceptional (prop_1_3a_as_written_fails). d = 1 forces E_i = E - 2; stepsBackOne_iff proves the corrected statement for every selection of primary pairs. The existing single_step_iff is a different statement (a pair leads in one step to some larger even number) and does not mention D(E)."
+ },
+ {
+  "id": "N-1.3b",
+  "publication": "Research notes",
+  "location": "1.1, Proposition 1.3(b)",
+  "statement": "Stepping back far enough makes every Goldbach pair of E reachable; every E >= 6 receives a primary representation if and only if Goldbach's conjecture holds.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [
+   "exists_primarySelection_iff_goldbach",
+   "reachedFrom_three_three",
+   "exists_isPrimaryAt"
+  ],
+  "evidence": "Lean; Proof checked: the candidates are the finitely many Goldbach pairs of E and 6 always has 3 + 3, so a minimizer exists exactly when E has a Goldbach pair.",
+  "corrections": "",
+  "explanation": "Proved for any tie-break: a primary representation is any nearest Goldbach pair reached from an earlier one. The case with the prime 2, 4 = 2 + 2, is excluded by E >= 6."
+ },
+ {
+  "id": "N-1.4",
+  "publication": "Research notes",
+  "location": "1.1, Conjecture 1.4",
+  "statement": "D(E) is unbounded, and its average grows in proportion to log E.",
+  "status": [
+   "Open conjecture",
+   "Incomplete"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "",
+  "explanation": "Depends on the tie-break (and on the move convention), which the page leaves open. Under forward moves and smallest-lower-member tie-break, mean D/log E is 0.575 on [10^5, 2*10^5] and 0.588 on [5*10^5, 10^6]."
+ },
+ {
+  "id": "N-1.4c1",
+  "publication": "Research notes",
+  "location": "1.1, computational evidence",
+  "statement": "Even numbers 6-204: steps back 1 (38), 2 (25), 3 (27), 4 (4), 6 (3), 7 (2), ties at 10, 18, 24, 76, 82, 90, 102, 106, 110, 136, 148, 180.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "",
+  "explanation": "Reproduced exactly with forward moves and the smallest-lower-member tie-break; not with moves in both directions or the balanced tie-break."
+ },
+ {
+  "id": "N-1.4c2",
+  "publication": "Research notes",
+  "location": "1.1, computational evidence",
+  "statement": "Up to 10^6 average steps back about 0.6 log E, constant rising from 0.55 to 0.59; share of one-step cases about 2.2/log E; records 101 below 10^4, 209 below 10^5, 450 below 10^6, growing faster than (log E)^2.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "",
+  "explanation": "Records 101 (6,844), 209 (53,266), 450 (485,528) reproduced; mean D/log E 0.575 to 0.588; share of D = 1 times log E is 2.33 on [5*10^5, 10^6] ('about 2.2'). (log 10^6)^2 = 191 < 450. The comparison with Cramer's model was not repeated."
+ },
+ {
+  "id": "N-1.4c3",
+  "publication": "Research notes",
+  "location": "1.1, computational evidence",
+  "statement": "Earlier run to 200,000: average from 3.0 (E <= 1,000) to 6.4; maximum 258 at E = 136,274; one-step share from 34% to 20%.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "",
+  "explanation": "Reproduced: 3.04, 6.42, 258 at 136,274, 34.2% and 20.1%."
+ },
+ {
+  "id": "N-1.4c4",
+  "publication": "Research notes",
+  "location": "1.1, status",
+  "statement": "A balanced tie-break changes 46 of the first 100 primary pairs.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.2",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "",
+  "explanation": "Reproduced (46) with 'balanced' read as the optimal pair with the largest lower member, forward moves."
+ },
+ {
+  "id": "N-1.4lit",
+  "publication": "Research notes",
+  "location": "1.1, literature",
+  "statement": "Shortest-spread representation is A047160, A066285; records A065978, values A155764/A155765; records to 6 x 10^9 reproduced A065978.",
+  "status": [
+   "Computationally verified",
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
+  "corrections": "Made: A155764 gives the record values in terms of half the spread, and A155765 the places E/2 where they occur.",
+  "explanation": "Shortest-spread records recomputed to 10^6 (listed in the results file); the comparison with A065978 and the run to 6 x 10^9 were not repeated. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-1.5",
+  "publication": "Research notes",
+  "location": "1.2, Definition 1.5",
+  "statement": "An even E >= 6 is exceptional if no Goldbach pair p + q = E has p + 2 or q + 2 prime.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "IsExceptional"
+  ],
+  "evidence": "Lean examples (6, 8, 10 not exceptional; 38 exceptional)",
+  "corrections": "",
+  "explanation": "Matches the page."
+ },
+ {
+  "id": "N-1.6",
+  "publication": "Research notes",
+  "location": "1.2, Example 1.6",
+  "statement": "38 = 7 + 31 = 19 + 19 is exceptional, since 9, 33 and 21 are composite. From 36 = 7 + 29, adding 4 to 7 gives 40 = 11 + 29.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.5",
+  "lean": [
+   "exceptional_38",
+   "goldbach_pairs_38",
+   "skip_38"
+  ],
+  "evidence": "Lean; computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "",
+  "explanation": "Matches the page."
+ },
+ {
+  "id": "N-1.7",
+  "publication": "Research notes",
+  "location": "1.2, Conjecture 1.7",
+  "statement": "For every exceptional E there is a Goldbach pair p + q = E - 2 with p + 4 prime.",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.5",
+  "lean": [
+   "SkipConjecture"
+  ],
+  "evidence": "computations/notes_exceptional.py, results/notes_exceptional.txt",
+  "corrections": "",
+  "explanation": "Stated only. Verified for every exceptional E <= 10^7 (127,401 up to 10^6, 1,334,283 up to 10^7); largest prime moved 1,489 below 10^6 and 2,269 below 10^7, as on the page."
+ },
+ {
+  "id": "N-1.8",
+  "publication": "Research notes",
+  "location": "1.2, Proposition 1.8",
+  "statement": "The exceptional numbers are exactly the terms of OEIS A343974, checked term by term up to 10^6; that entry conjectures every term is = 2 (mod 6) with E - 3 composite.",
+  "status": [
+   "Computationally verified",
+   "Known result"
+  ],
+  "dependencies": "N-1.5, N-1.9",
+  "lean": [
+   "ExceptionalModSixConjecture"
+  ],
+  "evidence": "computations/notes_exceptional.py, results/notes_exceptional.txt",
+  "corrections": "",
+  "explanation": "The exceptional set to 10^7 was recomputed and every member is = 2 (mod 6) with E - 3 composite; the term-by-term comparison with the OEIS entry was not repeated here. The open half is stated only. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-1.9",
+  "publication": "Research notes",
+  "location": "1.2, Theorem 1.9",
+  "statement": "Let E = 2 (mod 6). Then E is exceptional if and only if E - 3 is composite.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.5",
+  "lean": [
+   "exceptional_iff"
+  ],
+  "evidence": "Lean; computations/notes_exceptional.py, results/notes_exceptional.txt (direct search to 10^6)",
+  "corrections": "Made: Add the attribution: the equivalence within this class was partly conjectured on Prime Puzzles, Puzzle 1040 (2021).",
+  "explanation": "Lean statement matches (with E >= 6 from the section's convention). The proof on the page is correct. Attribution from LITERATURE.md."
+ },
+ {
+  "id": "N-1.9b",
+  "publication": "Research notes",
+  "location": "1.2, after Theorem 1.9",
+  "statement": "Theorem 1.9 proves half of the conjecture recorded in A343974; the other half, that no E = 0 or 4 (mod 6) is exceptional, is open.",
+  "status": [
+   "Formally verified",
+   "Open conjecture"
+  ],
+  "dependencies": "N-1.8, N-1.9",
+  "lean": [
+   "a343974_iff",
+   "exceptional_iff",
+   "ExceptionalModSixConjecture"
+  ],
+  "evidence": "Lean; computations/notes_exceptional.py, results/notes_exceptional.txt",
+  "corrections": "",
+  "explanation": "Proved in Lean: given Theorem 1.9, the A343974 conjecture (with its converse) is equivalent to its other half, ExceptionalModSixConjecture. That half is open, checked to 10^7."
+ },
+ {
+  "id": "N-1.7r1",
+  "publication": "Research notes",
+  "location": "1.2, remarks",
+  "statement": "The +4 move always takes a prime p = 1 (mod 6) to p + 4 = 5 (mod 6); splitting it into two +2 moves always meets a multiple of 3.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.7",
+  "lean": [
+   "skip_mod_six",
+   "skip_middle",
+   "cousin_mod_six"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Proved for every exceptional E: skip_mod_six covers p = 3 as well, which cannot occur because E would be 5 + q and 5 is a lower twin. p + 2 is then a multiple of 3 greater than 3."
+ },
+ {
+  "id": "N-1.7r2",
+  "publication": "Research notes",
+  "location": "1.2, remarks",
+  "statement": "A companion cousin rule fails only when E = 4 (mod 6) and E - 3 is composite (first failure at 28), so the twin and cousin rules have complementary blind classes.",
+  "status": [
+   "Formally verified",
+   "Computationally verified",
+   "Open conjecture"
+  ],
+  "dependencies": "",
+  "lean": [
+   "cousin_fails_iff",
+   "cousin_first_failure"
+  ],
+  "evidence": "Lean; computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "Made: Say what the cousin rule is: 'E has a Goldbach pair with a component c such that c + 4 is prime'.",
+  "explanation": "Proved in Lean: for E = 4 (mod 6) and E >= 6 the rule fails exactly when E - 3 is composite, and 28 is the first even number from 6 on where it fails. That no E = 0 or 2 (mod 6) fails is open, checked to 10^6."
+ },
+ {
+  "id": "N-1.7r3",
+  "publication": "Research notes",
+  "location": "1.2, remarks",
+  "statement": "The comparison with A343974 shows that the condition runs forward, from E to E + 2.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Not a precise mathematical statement."
+ },
+ {
+  "id": "N-1.7q",
+  "publication": "Research notes",
+  "location": "1.2, open question",
+  "statement": "Does combining the twin and cousin rules give a provable statement, for example one conditional on a prime-tuple conjecture?",
+  "status": [
+   "Open conjecture",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "An open question, not precise."
+ },
+ {
+  "id": "N-1.7lit",
+  "publication": "Research notes",
+  "location": "1.2, literature",
+  "statement": "The +4 skip was not found; it is not in A343974 or in arXiv 2608.02381.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "Made: the page now says that Pandey's preprint does not state the +4 rule; it said the preprint does not compare consecutive even numbers.",
+  "explanation": "An originality claim; only says what was searched. A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-1.10",
+  "publication": "Research notes",
+  "location": "1.3, Definition 1.10",
+  "statement": "L(c) the largest lower twin <= c; d(E) = min over components c of Goldbach pairs of E of (c - L(c))/2.",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "",
+  "lean": [
+   "ReachesTwin",
+   "backShift"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "backShift is the least k with c - 2k a lower twin, which equals min (c - L(c))/2."
+ },
+ {
+  "id": "N-1.11",
+  "publication": "Research notes",
+  "location": "1.3, Question 1.11",
+  "statement": "Is d(E) bounded?",
+  "status": [
+   "Open conjecture"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Open; by 1.12(d) a bound implies infinitely many twin primes."
+ },
+ {
+  "id": "N-1.12a",
+  "publication": "Research notes",
+  "location": "1.3, Proposition 1.12(a)",
+  "statement": "Moving both components of a pair at once never lowers d(E), so moving one component is enough.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [
+   "backShift_le_of_twoMove",
+   "sInf_twoMove_eq_backShift"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Read as: moving p down i steps and q down j steps so that at least one becomes a lower twin costs i + j >= d(E), so the least cost over such moves is d(E). Proved in this form."
+ },
+ {
+  "id": "N-1.12b",
+  "publication": "Research notes",
+  "location": "1.3, Proposition 1.12(b)",
+  "statement": "For E >= 6, d(E) is finite whenever E has a Goldbach pair (walk a component down to 5 or 3).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [
+   "backShift_finite"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-1.12c",
+  "publication": "Research notes",
+  "location": "1.3, Proposition 1.12(c)",
+  "statement": "d(E) = 1 exactly when some component is an upper twin and no component is a lower twin.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [
+   "backShift_eq_one_iff",
+   "backShift_eight"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches. E = 8 = 3 + 5 is not a counterexample: 3 is a lower twin, so d(8) = 0 and the right side fails as well (backShift_eight)."
+ },
+ {
+  "id": "N-1.12d",
+  "publication": "Research notes",
+  "location": "1.3, Proposition 1.12(d)",
+  "statement": "Any uniform bound on d(E) implies that there are infinitely many twin primes.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [
+   "infinitely_many_twins_of_bounded"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches; the hypothesis includes that each E has a pair within the bound."
+ },
+ {
+  "id": "N-1.12e",
+  "publication": "Research notes",
+  "location": "1.3, computational evidence",
+  "statement": "To 10^7 every exceptional E has d(E) = 1; for E = 0 or 4 (mod 6) the smallest lower twin needed never exceeded 2,999.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-1.10",
+  "lean": [],
+  "evidence": "computations/notes_exceptional.py, results/notes_exceptional.txt",
+  "corrections": "",
+  "explanation": "Reproduced to 10^7: the maxima are 2,687 (E = 0 mod 6) and 2,999 (E = 4 mod 6)."
+ },
+ {
+  "id": "N-1.12lit",
+  "publication": "Research notes",
+  "location": "1.3, literature",
+  "statement": "No prior statement of d(E) was found.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Originality claim. A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-1.13",
+  "publication": "Research notes",
+  "location": "1.4, Conjecture 1.13 (G1)",
+  "statement": "Every even E > 12 has at least two Goldbach pairs.",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "TwoPairsConjecture"
+  ],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "",
+  "explanation": "Stated only; checked to 2,000,000."
+ },
+ {
+  "id": "N-1.13c",
+  "publication": "Research notes",
+  "location": "1.4, status",
+  "statement": "Up to 2,000,000 only 4, 6, 8 and 12 have exactly one Goldbach pair; 68 is the last with two and 128 the last with three.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "",
+  "explanation": "Reproduced to 2,000,000."
+ },
+ {
+  "id": "N-1.13e",
+  "publication": "Research notes",
+  "location": "1.4",
+  "statement": "The sequence 2, 12, 68, 128 is A000954; its second term 12 together with Goldbach's conjecture is equivalent to G1; 12 - 3 = 9 composite removes a candidate pair.",
+  "status": [
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "N-1.13",
+  "lean": [
+   "twoPairs_iff_goldbach_and_twelve",
+   "hasExactlyOnePair_twelve"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The equivalence is proved in Lean, with 12 read as the largest even number with exactly one pair. The OEIS identification was not checked here. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-1.5r",
+  "publication": "Research notes",
+  "location": "1.5",
+  "statement": "For multiples of 3 the measured ratio of pair counts against comparable non-multiples was 1.99995, explained by the factor (r-1)/(r-2) = 2 of the singular series.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "Not made: State the range and the method behind 1.99995.",
+  "explanation": "The factor (r-1)/(r-2) is the Hardy-Littlewood singular series (heuristic). The measurement method is not given; a ratio of means over 20,000 <= E <= 40,000 (multiples of 6 against other even numbers) gives 1.9969."
+ },
+ {
+  "id": "N-1.14",
+  "publication": "Research notes",
+  "location": "1.6, Question 1.14",
+  "statement": "Can the fraction of coprime splits that are Goldbach pairs be predicted from the prime factors of n alone?",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Heuristically the Hardy-Littlewood singular series; not a precise question."
+ },
+ {
+  "id": "N-1.15",
+  "publication": "Research notes",
+  "location": "1.6, Example 1.15",
+  "statement": "210 has 24 coprime splits, 19 of them Goldbach pairs (79%); 212 has 52, 6 of them Goldbach pairs (12%).",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "",
+  "explanation": "Reproduced exactly (79.2% and 11.5%)."
+ },
+ {
+  "id": "N-1.15g",
+  "publication": "Research notes",
+  "location": "1.6, computational evidence",
+  "statement": "Box geometry added nothing measurable beyond Hardy-Littlewood (gain +0.03% +- 0.06%, fitted on n <= 100,000, tested to 200,000).",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "The features and the fitting method are not stated, so the result cannot be reproduced."
+ },
+ {
+  "id": "N-1.16",
+  "publication": "Research notes",
+  "location": "1.7, Statement 1.16",
+  "statement": "Every multiple of 6 greater than 4,206 has two Goldbach pairs one shift apart, (p, q) and (p + 2, q - 2), as 10 = 3 + 7 = 5 + 5 does.",
+  "status": [
+   "Open conjecture",
+   "Computationally verified",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [
+   "HasShiftedPairs",
+   "infinitely_many_twins_of_shifted"
+  ],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "Made: Attribute it: this is Dubner's Conjecture 3a (H. Dubner, Twin prime conjectures, checked by him to 2 x 10^10). Replace the example by one at a multiple of 6, for example 18 = 5 + 13 = 7 + 11.",
+  "explanation": "Open. Checked to 10^6: 4,206 is the largest failure (15 failures in all). The page's example 10 is not a multiple of 6. Attribution from LITERATURE.md (Dubner's paper, via A007534)."
+ },
+ {
+  "id": "N-1.16r",
+  "publication": "Research notes",
+  "location": "1.7",
+  "statement": "The statement implies infinitely many twin primes. Such pairs can occur only at multiples of 6 (for p > 3); about two-thirds of even numbers can therefore never have them.",
+  "status": [
+   "Formally verified",
+   "False",
+   "Formally disproven"
+  ],
+  "dependencies": "N-1.16",
+  "lean": [
+   "infinitely_many_twins_of_shifted",
+   "shifted_pairs_mod_six",
+   "shifted_pairs_not_mod_six",
+   "shifted_pairs_three_iff"
+  ],
+  "evidence": "Lean; computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
+  "corrections": "Made: 'With p = 3 they occur when E > 8 and E - 5 and E - 3 are twin primes, as at 10, 16 and 22.' At E = 8 the two pairs would be the same pair 3 + 5.",
+  "explanation": "The implication and the mod 6 restriction for p > 3 are proved. 'Two-thirds can never have them' ignores p = 3: 10, 16 and 22 have shifted pairs (shifted_pairs_not_mod_six; also 34, 46, 64, 76 below 100). The corrected statement for p = 3, E > 8 with E - 5 and E - 3 twin primes, is proved in both directions."
+ },
+ {
+  "id": "N-1.16lit",
+  "publication": "Research notes",
+  "location": "1.7, literature",
+  "statement": "Already recorded: A187797; A339625 counts the ways to write 6n as a lesser twin plus a greater twin.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Attribution not checked in this workstream; see LITERATURE.md."
+ },
+ {
+  "id": "N-1.17",
+  "publication": "Research notes",
+  "location": "1.8, Statement 1.17",
+  "statement": "Every even E >= 6 has a Goldbach pair containing a member of a twin prime pair: a lower member when E = 0 or 4 (mod 6), an upper member when E = 2 (mod 6).",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "TwinMemberConjecture"
+  ],
+  "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt; computations/notes_exceptional.py, results/notes_exceptional.txt",
+  "corrections": "",
+  "explanation": "Stated only. Both halves were searched directly for every even E up to 10^7, with no failure."
+ },
+ {
+  "id": "N-1.17e",
+  "publication": "Research notes",
+  "location": "1.8, literature",
+  "statement": "Statement 1.17 conjectures the lower-member half for E = 0 (mod 6); together with Pandey's statement, which by the orientation result forces a lower member when E = 4 (mod 6), this is equivalent to the open half of the A343974 conjecture.",
+  "status": [
+   "False",
+   "Formally verified"
+  ],
+  "dependencies": "N-1.17, N-1.9b",
+  "lean": [
+   "lower_part_iff_modSix",
+   "lower_of_twin_member",
+   "zero_part_iff_modSix_of_pandey"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: Replace by: 'The lower-member part of Statement 1.17 (E = 0 or 4 mod 6) is exactly the open half of the A343974 conjecture. If Pandey's statement holds, its orientation result supplies the case E = 4 (mod 6), and the case E = 0 (mod 6) alone is then equivalent to that open half.'",
+  "explanation": "Read as '(1.17 for E = 0) and Pandey's statement together are equivalent to the open half' the claim fails in one direction: the open half says nothing about E = 2 (mod 6), which Pandey's statement covers. What is true: the lower-member part of 1.17 is literally the open half; assuming Pandey's statement, 1.17 for E = 0 is equivalent to it. Pandey's statement is itself a conjecture. The page has been corrected accordingly. The corrected statement on the page is proved in Lean, with Pandey's statement as a hypothesis where the page assumes it."
+ },
+ {
+  "id": "N-1.17lit",
+  "publication": "Research notes",
+  "location": "1.8, literature",
+  "statement": "Sahu (2024), Naser and Ahmed, Pandey (arXiv 2608.02381, verified to 10^14, orientation result), Dubner (A007534).",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "Made: Zwillinger (1979) is credited as the earlier source.",
+  "explanation": "Attribution not checked in this workstream; see LITERATURE.md."
+ },
+ {
+  "id": "N-2.1",
+  "publication": "Research notes",
+  "location": "2.1, Conjecture 2.1",
+  "statement": "For all consecutive primes 3 <= p < q there is a twin prime pair (t, t + 2) with p# + 1 < t and t + 2 < q# + 1.",
+  "status": [
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "TwinBetweenEuclidConjecture"
+  ],
+  "evidence": "computations/notes_euclid.py, results/notes_euclid.txt",
+  "corrections": "",
+  "explanation": "Stated only; checked for every interval up to 23# + 1 = 223,092,871."
+ },
+ {
+  "id": "N-2.1t",
+  "publication": "Research notes",
+  "location": "2.1, table",
+  "statement": "Twin pair counts 2, 10, 54, 398, 4,168, 52,817, 838,609 in the intervals from 7 to 223,092,871; the interval 3 to 7 is excluded because (5, 7) touches the endpoint.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-2.1",
+  "lean": [],
+  "evidence": "computations/notes_euclid.py, results/notes_euclid.txt",
+  "corrections": "",
+  "explanation": "All seven counts reproduced exactly; the interval 3 to 7 has no pair strictly inside."
+ },
+ {
+  "id": "N-2.1r",
+  "publication": "Research notes",
+  "location": "2.1, remarks",
+  "statement": "Conjecture 2.1 implies infinitely many twin primes; it is much weaker than twin primes between (p_n - 2)^2 and p_n^2; no one can show a twin pair between N and N^2 for every N.",
+  "status": [
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "N-2.1",
+  "lean": [
+   "infinitely_many_twins_of_between_euclid",
+   "between_euclid_of_short_interval"
+  ],
+  "evidence": "Lean; Argument checked",
+  "corrections": "Made: 'published' short-interval conjectures are now 'proposed'.",
+  "explanation": "Both comparisons are proved in Lean: Conjecture 2.1 implies infinitely many twin primes, and the short-interval conjecture (for primes from 5 on) implies Conjecture 2.1 by Bertrand's postulate. 'Much weaker' is informal; Lean shows only the implication. The last sentence describes the state of the art. Citation (arXiv 2210.15487): see LITERATURE.md."
+ },
+ {
+  "id": "N-2.1lit",
+  "publication": "Research notes",
+  "location": "2.1, literature",
+  "statement": "No prior statement found.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Originality claim. A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-2.2",
+  "publication": "Research notes",
+  "location": "2.2",
+  "statement": "Compare the twin-pair count in each interval of 2.1 with the Hardy-Littlewood prediction and ask whether the ratio converges.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Labeled not yet precise on the page; correct label."
+ },
+ {
+  "id": "N-2.3ctx",
+  "publication": "Research notes",
+  "location": "2.3, context",
+  "statement": "Whether the Euclid-Mullin sequence contains every prime was asked by Mullin (1963) and is open; Booker (2016) proved some generalized Euclid sequences contain every prime; the signed squarefree class is A075430.",
+  "status": [
+   "Open conjecture",
+   "Definition",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [
+   "euclidMullin",
+   "euclidMullin_prime",
+   "euclidMullin_injective",
+   "MullinConjecture"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The Euclid-Mullin sequence is defined in Lean (each term the smallest prime factor of the product of all earlier terms plus 1), with its terms proved prime and distinct; Mullin's question is stated only. It is distinct from Euclid numbers p# + 1 (primorials), from Euclid's argument (any finite set of primes) and from the signed configurations of the notes. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-2.3a",
+  "publication": "Research notes",
+  "location": "2.3, question 1",
+  "statement": "Do Euclid-type constructions reach every prime? Answered yes, trivially, with multiplicities: p = (p - 1) + 1.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "euclid_with_multiplicity"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches; 2 is the empty product plus 1."
+ },
+ {
+  "id": "N-2.3b",
+  "publication": "Research notes",
+  "location": "2.3, question 2",
+  "statement": "The signed multiplicity-1 construction misses infinitely many primes, the first being 17; a prime is produced only if p - 1 or p + 1 is squarefree; infinitely many in the class p = 17 (mod 36); the missed primes match A075432.",
+  "status": [
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [
+   "signedProduced_iff",
+   "SignedProduced",
+   "NearSquarefree",
+   "infinitely_many_missed",
+   "first_missed"
+  ],
+  "evidence": "Lean; computations/notes_euclid.py, results/notes_euclid.txt",
+  "corrections": "",
+  "explanation": "signedProduced_iff proves 'produced if and only if p - 1 or p + 1 is squarefree' for the construction (products of distinct smaller primes, plus or minus 1), which with infinitely_many_missed and first_missed proves the claim. The match with A075432 was not checked. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-2.3c",
+  "publication": "Research notes",
+  "location": "2.3, question 3",
+  "statement": "Feeding composite outputs back in: the numbers not reachable from {2} under a*b +- 1 are exactly 1 and the twin-prime averages (2006 note on A014574).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "reach_iff",
+   "IsTwinAverage"
+  ],
+  "evidence": "Lean; computations/notes_euclid.py, results/notes_euclid.txt (to 10^6)",
+  "corrections": "Made: Give the definition and the proof: 'The smallest set containing 2 and closed under (a, b) -> a*b + 1 and a*b - 1 contains every integer n >= 2 except the twin-prime averages. A number a*b +- 1 has the composite neighbour a*b, so no twin average is reached; conversely an odd n >= 5 is 2k + 1 or 2(k + 1) - 1 with k or k + 1 odd, and an even n that is not a twin average has an odd composite neighbour a*b with a, b odd, so induction reaches every such n.'",
+  "explanation": "True. The OEIS note gives no proof; reach_iff proves it with the definition stated (a = b allowed)."
+ },
+ {
+  "id": "N-2.3d",
+  "publication": "Research notes",
+  "location": "2.3, question 4",
+  "statement": "Listing configurations; direct primes versus prime factors; representations 1 + p: enumeration to a fixed bound (391); the 1 + p question fails at 10.",
+  "status": [
+   "Incomplete",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "one_plus_first_failure"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The enumeration to 391 is not defined well enough to repeat. The failure at 10 (9 not prime) is proved for the split class."
+ },
+ {
+  "id": "N-2.3e",
+  "publication": "Research notes",
+  "location": "2.3, Euclid numbers",
+  "statement": "Each later Euclid number leaves remainder 1 on division by every earlier primorial; a prime r divides no p# + 1 with p >= r, so no fixed prime divides infinitely many; infinitely many prime or composite Euclid numbers both remain open.",
+  "status": [
+   "Formally verified",
+   "Open conjecture"
+  ],
+  "dependencies": "",
+  "lean": [
+   "euclid_mod",
+   "prime_not_dvd_euclid"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The two facts are proved; the remark on open problems is accurate (known open problems)."
+ },
+ {
+  "id": "N-2.3f",
+  "publication": "Research notes",
+  "location": "2.3, primes up to a Euclid number",
+  "statement": "R_n = pi(E_n) - n is the number of primes in (p_n, E_n]; R_n ~ E_n / log E_n by the prime number theorem.",
+  "status": [
+   "Formally verified",
+   "Conditionally proven"
+  ],
+  "dependencies": "",
+  "lean": [
+   "primeCounting_euclid_sub",
+   "tendsto_primes_after_euclid"
+  ],
+  "evidence": "Lean; Argument checked",
+  "corrections": "",
+  "explanation": "The count is proved for n >= 1. The growth is proved with the prime number theorem as a hypothesis; that theorem is a known result."
+ },
+ {
+  "id": "N-2.3g",
+  "publication": "Research notes",
+  "location": "2.3, superprime Euclid numbers",
+  "statement": "Sequence 1, 2, 3, 7, 13, 29, 37, 53, ... (primes at prime positions, 1 at position 1); for prime p the product of the first p terms after 1, plus 1, is prime for p = 2, 3 (7, 43) and composite for p = 5 to 23; new factors come mostly from skipped primes such as 5.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "IsSuperprime"
+  ],
+  "evidence": "computations/notes_euclid.py, results/notes_euclid.txt",
+  "corrections": "Made: the sequence that counts 1 as a position is identified as OEIS A175248.",
+  "explanation": "Reproduced; compositeness for p = 17 rests on a Miller-Rabin witness (a proof of compositeness), no factor below 10^6 being found."
+ },
+ {
+  "id": "N-2.3h",
+  "publication": "Research notes",
+  "location": "2.3, open follow-up",
+  "statement": "Is the smallest new factor always a skipped prime?",
+  "status": [
+   "False",
+   "Formally disproven",
+   "Computationally verified"
+  ],
+  "dependencies": "N-2.3g",
+  "lean": [
+   "superprime_euclid_two",
+   "prime_factor_not_mem"
+  ],
+  "evidence": "Lean; computations/notes_euclid.py, results/notes_euclid.txt",
+  "corrections": "Made: Replace by: 'Answered no. A prime dividing the product cannot divide the product plus 1, so every factor differs from the terms used, but it can be a later term: for p = 2 the value 7 is itself the third term. Among all n <= 80 the smallest factor is a later term also at n = 16 (541), 36 (1291), 42 and 60; for prime p from 3 to 80 it is a skipped prime wherever a factor below 10^6 was found (no factor below 10^6 for p = 17, 43, 47, 71, 73).'",
+  "explanation": "The elementary fact (prime_factor_not_mem) shows only that the factor is not among the first p terms; it does not decide whether it is skipped. Counterexample at p = 2 in Lean."
+ },
+ {
+  "id": "N-2.4",
+  "publication": "Research notes",
+  "location": "2.4",
+  "statement": "For a twin pair (t, t + 2) with t > 3, the middle number t + 1 is a multiple of 6.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "twin_middle"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-3.1",
+  "publication": "Research notes",
+  "location": "3.1, Definition 3.1",
+  "statement": "S_k(d) = d + P_k/d for d | P_k; C_B = {q prime : q = S_k(d) for some k >= 1, d | P_k}; d and P_k/d give the same split; at most 2^(k-1) distinct splits; every split >= 3, so 2 is not in C_B.",
+  "status": [
+   "Definition",
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "split",
+   "InSplitClass",
+   "split_symm",
+   "three_le_split",
+   "not_inSplitClass_two",
+   "card_splits_le"
+  ],
+  "evidence": "Lean; computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "",
+  "explanation": "The bound 2^(k-1) is proved for every k >= 1. Exactly 2^(k-1) distinct splits for k <= 12 by computation (the empty subset d = 1 included; P_k is not a square, so d != P_k/d)."
+ },
+ {
+  "id": "N-3.1c",
+  "publication": "Research notes",
+  "location": "3.1",
+  "statement": "C_B has 425 primes below 10^6, beginning 3, 5, 7, 11, 13, 17, 29, 31, 37, 41, 47, 73, 97, 101, 103, 107.",
+  "status": [
+   "Computationally verified",
+   "Formally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "inSplitClass_iff_of_lt"
+  ],
+  "evidence": "Lean (terms below 56); computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "",
+  "explanation": "425 reproduced (k <= 11 suffices by the AM-GM bound); the terms below 56 are proved in Lean."
+ },
+ {
+  "id": "N-3.2",
+  "publication": "Research notes",
+  "location": "3.2, Questions 3.2",
+  "statement": "(a) Is every even integer > 2 a sum of two primes in C_B? (b) If not, is every even integer > 2 equal to 1 + q, q in C_B? (c) What is the smallest even integer that is not such a sum?",
+  "status": [
+   "Definition"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "SplitCovered"
+  ],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Questions; answered by Theorem 3.3."
+ },
+ {
+  "id": "N-3.3a",
+  "publication": "Research notes",
+  "location": "3.2, Theorem 3.3(a)",
+  "statement": "No: 4 fails because 2 is not in C_B; every even number from 6 to 54 is covered and 56 is the first failure from 6 on.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "not_splitCovered_four",
+   "splitCovered_six_to_fifty_four",
+   "not_splitCovered_fifty_six",
+   "four_mul_le_split_sq",
+   "lt_eleven_of_split_lt"
+  ],
+  "evidence": "Lean; computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "",
+  "explanation": "Proved with the class defined in full; the AM-GM bound 4P <= S^2 makes membership below 56 a finite check."
+ },
+ {
+  "id": "N-3.3b",
+  "publication": "Research notes",
+  "location": "3.2, Theorem 3.3(a), count",
+  "statement": "Up to 10^6, 433,450 of the 499,999 even numbers (87%) are not covered.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [],
+  "evidence": "computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "",
+  "explanation": "Reproduced (even numbers 4 to 10^6)."
+ },
+ {
+  "id": "N-3.3c",
+  "publication": "Research notes",
+  "location": "3.2, Theorem 3.3(b), (c)",
+  "statement": "(b) No; the first failure is 10, because 9 is not prime. (c) The smallest uncovered even number is 4; from 6 upward, 56.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "one_plus_first_failure",
+   "not_splitCovered_four",
+   "not_splitCovered_fifty_six"
+  ],
+  "evidence": "Lean; computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-3.3d",
+  "publication": "Research notes",
+  "location": "3.2, Theorem 3.3, density",
+  "statement": "The uncovered even numbers have density 1: S_k(d) >= 2 sqrt(P_k), so members below N come from k with P_k <= N^2/4, k <~ 2 log N / log log N, each k gives at most 2^(k-1) splits, so C_B has N^o(1) members below N.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "uncovered_density_one",
+   "card_splitClass_le_rpow",
+   "card_splitClass_isBigO",
+   "card_splitClass_le_rpow_log_log",
+   "card_splitClass_pow_six_le",
+   "card_covered_pow_three_le",
+   "tendsto_covered_zero",
+   "four_mul_le_split_sq",
+   "card_splits_le",
+   "index_le_of_primorialK_le"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "uncovered_density_one: (uncovered even numbers up to N) / (even numbers up to N) tends to 1. Its proof uses the page's argument with a cruder growth bound. The page's steps are also proved as stated: at most 2^(k-1) splits for each k, k at most (2 + e) log N / log log N for every e > 0 and large N, N^o(1) members, and N^(O(1/log log N)) members, with the constant 9."
+ },
+ {
+  "id": "N-3.3s",
+  "publication": "Research notes",
+  "location": "3.2, status and provenance",
+  "statement": "Answered negatively by an elementary counting argument, so not an open conjecture.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-3.3d",
+  "lean": [
+   "uncovered_density_one"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Accurate."
+ },
+ {
+  "id": "N-3.2q",
+  "publication": "Research notes",
+  "location": "3.2, question on class 2",
+  "statement": "Does every prime above 3 divide some composite split? No: 5, 7 and 11 never do; a prime of P_k divides exactly one of d, P_k/d; 13 divides 169 and 221 at k = 5; q can divide a split only if -P_k is a square mod q.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [
+   "not_dvd_split",
+   "five_seven_eleven",
+   "thirteen_divides",
+   "neg_isSquare_of_dvd_split"
+  ],
+  "evidence": "Lean; computations/notes_splits.py, results/notes_splits.txt",
+  "corrections": "Made: Optional: '13 divides 169, 221 and 1157 at k = 5'.",
+  "explanation": "Matches. 13 also divides 1157 = 2 + 1155 = 13 * 89 at k = 5."
+ },
+ {
+  "id": "N-3.4",
+  "publication": "Research notes",
+  "location": "3.3, Problem 3.4",
+  "statement": "For each k count the prime values among S_k(d) over d <= sqrt(P_k), and compare with a prediction accounting for which primes can divide a split.",
+  "status": [
+   "Definition",
+   "Incomplete"
+  ],
+  "dependencies": "N-3.1",
+  "lean": [],
+  "evidence": "computations/notes_split_primes.py, results/notes_split_primes.txt",
+  "corrections": "",
+  "explanation": "The prediction formula is not stated on the page."
+ },
+ {
+  "id": "N-3.4c",
+  "publication": "Research notes",
+  "location": "3.3, computational evidence",
+  "statement": "All 1,048,575 splits up to k = 20 (524,288 at k = 20) tested; Mertens-style ratio between 0.91 and 1.15; with the quadratic correction within about 1% of 1 for every k from 8 to 20, e.g. 0.995 at k = 10 and 0.992 at k = 20.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "N-3.4",
+  "lean": [],
+  "evidence": "computations/notes_split_primes.py, results/notes_split_primes.txt",
+  "corrections": "Made: Either state the prediction formula or write 'within about 2.5% of 1 for every k from 8 to 20'.",
+  "explanation": "Counts 1,048,575 and 524,288 are exact (2^20 - 1, 2^19). With a natural reading of the prediction (1/log S times the Mertens factor for q | P_k, times prod (1 - w(q)/q)/(1 - 1/q) over q up to 2*10^5) the plain ratio ranges 0.913 to 1.149 and the corrected ratio is 0.995 at k = 10 and 0.992 at k = 20, as on the page, but 0.984 at k = 9 and 1.025 at k = 12. Primality for k >= 19 partly probable-prime (beyond the deterministic Miller-Rabin bound 3.3*10^24). The page has been corrected accordingly."
+ },
+ {
+  "id": "N-3.4lit",
+  "publication": "Research notes",
+  "location": "3.3, literature and open questions",
+  "statement": "The correcting mechanism gives the Hardy-Littlewood constants for primes x^2 + N; the family of splits was not found in the literature; does every k have a prime split?",
+  "status": [
+   "Incomplete",
+   "Open conjecture",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_split_primes.py, results/notes_split_primes.txt",
+  "corrections": "",
+  "explanation": "Every k <= 20 has a prime split (computation). A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-4.0",
+  "publication": "Research notes",
+  "location": "4, Beal's conjecture",
+  "statement": "If A^x + B^y = C^z with positive integers and x, y, z >= 3, then A, B, C have a common prime factor. Open; posed by Beal; a counterexample must be pairwise coprime.",
+  "status": [
+   "Known result",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "BealConjecture",
+   "prime_dvd_third"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: the page no longer calls the problem open and cites the published Lean proof and its independent check.",
+  "explanation": "Stated only. A Lean proof was published in December 2026 and replayed independently by A. Sutherland (MIT); the papers are not refereed and the Lean files were not rerun in this audit. Not used here. 'A counterexample must be pairwise coprime' follows from T1 (prime_dvd_third)."
+ },
+ {
+  "id": "N-4.1",
+  "publication": "Research notes",
+  "location": "4.1, Problem 4.1",
+  "statement": "Determine the solutions of (n + 1)^k - n^k = y^r, k >= 2, r >= 3, n, y >= 1.",
+  "status": [
+   "Conditionally proven"
+  ],
+  "dependencies": "",
+  "lean": [
+   "consecutive_powers_of_beal"
+  ],
+  "evidence": "computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: the page says that k = 3 and k = 4 are known and that Beal's conjecture settles every k >= 3.",
+  "explanation": "For k = 2 every odd r-th power greater than 1 occurs. For every k >= 3 there are no solutions if Beal's conjecture holds (consecutive_powers_of_beal); its Lean proof of December 2026 was not rerun here. The cases k = 3, k = 4 and r = k rest on older published theorems instead; see the entries below."
+ },
+ {
+  "id": "N-4.1a",
+  "publication": "Research notes",
+  "location": "4.1, known cases",
+  "statement": "For k = 2 the left side is 2n + 1, so every odd r-th power occurs.",
+  "status": [
+   "Formally verified",
+   "False"
+  ],
+  "dependencies": "N-4.1",
+  "lean": [
+   "k_two_every_odd_power",
+   "k_two_odd",
+   "k_two_one_missing"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: 'so every odd r-th power greater than 1 occurs' (n >= 1 excludes 1).",
+  "explanation": "Proved for odd y >= 3; the power 1 needs n = 0 (k_two_one_missing)."
+ },
+ {
+  "id": "N-4.1b",
+  "publication": "Research notes",
+  "location": "4.1, known cases",
+  "statement": "For r = k there are no solutions, by Fermat's Last Theorem.",
+  "status": [
+   "Conditionally proven",
+   "Formally verified"
+  ],
+  "dependencies": "N-4.1",
+  "lean": [
+   "r_eq_k_no_solution",
+   "r_eq_k_three",
+   "r_eq_k_four"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Proved from FermatLastTheoremFor k as a hypothesis; unconditional for k = 3 and 4 from Mathlib. FLT itself (Wiles) is a known result not in Mathlib."
+ },
+ {
+  "id": "N-4.1c",
+  "publication": "Research notes",
+  "location": "4.1, known cases",
+  "statement": "For k = 3 the equation becomes 3(2n + 1)^2 + 1 = 4y^r, of the type x^2 + C = Dy^n, so this case may already be solved.",
+  "status": [
+   "Formally verified",
+   "Known result",
+   "Conditionally proven"
+  ],
+  "dependencies": "N-4.1",
+  "lean": [
+   "k_three_form",
+   "k_three_no_solution",
+   "LjunggrenStatement"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: Replace 'so this case may already be solved' by: 'By Ljunggren's theorem, 3x^2 + 1 = 4y^n with n >= 3 has only x = y = 1, so for k = 3 there are no solutions (x = 2n + 1 >= 3).' Similarly k = 4 follows from Darmon and Merel (see N-4.1e).",
+  "explanation": "The identity is proved. Ljunggren's result (as cited in arXiv 2001.04736; from LITERATURE.md) covers every n >= 3, prime or not, and x = 2n + 1 >= 3, so no solution; k_three_no_solution takes the theorem as a hypothesis. Computation: none for n < 10^6."
+ },
+ {
+  "id": "N-4.1d",
+  "publication": "Research notes",
+  "location": "4.1, computational evidence",
+  "statement": "For k = 3 and n < 10^6 no solutions with r >= 3; with r = 2 infinitely many from a Pell equation, starting n = 7, 104, 1455 (3*7^2 + 3*7 + 1 = 13^2).",
+  "status": [
+   "Computationally verified",
+   "Formally verified"
+  ],
+  "dependencies": "N-4.1c",
+  "lean": [
+   "pell_step",
+   "k_three_squares_infinite"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "Reproduced; the r = 2 family (n, y) -> (7n + 4y + 3, 12n + 7y + 6) is proved infinite in Lean (n = 7, 104, 1455, 20272, 282359 below 10^6)."
+ },
+ {
+  "id": "N-4.1e",
+  "publication": "Research notes",
+  "location": "4.1 (not on the page)",
+  "statement": "k = 4: (n + 1)^4 - n^4 = (2n + 1)(2n^2 + 2n + 1) with coprime factors, so both are r-th powers u^r, v^r and (u^2)^r + 1 = 2v^r; by Darmon-Merel u = 1, n = 0.",
+  "status": [
+   "Conditionally proven"
+  ],
+  "dependencies": "N-4.1",
+  "lean": [
+   "k_four_no_solution",
+   "succ_four_sub_four",
+   "DarmonMerelStatement"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt (none for n < 20,000, r >= 2)",
+  "corrections": "Made: Optional addition: 'For k = 4 there are no solutions with r >= 3, by the theorem of Darmon and Merel on x^n + y^n = 2z^n.'",
+  "explanation": "The deduction suggested in the literature review checks out; proved in Lean with the Darmon-Merel case y = 1 as a hypothesis."
+ },
+ {
+  "id": "N-4.1lit",
+  "publication": "Research notes",
+  "location": "4.1, neighbouring results",
+  "statement": "Bennett, Patel and Siksek on sums of consecutive cubes; the 2023 survey of power values of power sums.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Attribution not checked in this workstream; see LITERATURE.md."
+ },
+ {
+  "id": "N-4.2",
+  "publication": "Research notes",
+  "location": "4.2, Definition 4.2",
+  "statement": "L_k(i) = (i + 1)^k - i^k; sum of the first n layers = n^k; G_k(a, b) = b^k - a^k; d consecutive layers from dr form d^k L_k(r).",
+  "status": [
+   "Definition",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "layer",
+   "gnomon_block",
+   "layer_sum",
+   "scaled_layer"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches (k >= 1 for n^k)."
+ },
+ {
+  "id": "N-4.2T1",
+  "publication": "Research notes",
+  "location": "4.2, T1",
+  "statement": "If a prime divides two of A, B, C in a Beal-form equation, it divides the third.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "prime_dvd_third"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-4.2T2",
+  "publication": "Research notes",
+  "location": "4.2, T2",
+  "statement": "If p divides A and A + t, then p divides t, so a single-layer gap admits no shared prime.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "pivot",
+   "no_shared_prime"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-4.2T3",
+  "publication": "Research notes",
+  "location": "4.2, T3",
+  "statement": "A + B >= 2^n, the only bound in the framework that grows with the dimension.",
+  "status": [
+   "False",
+   "Formally disproven",
+   "Conditionally proven"
+  ],
+  "dependencies": "",
+  "lean": [
+   "corner_bound_as_written_fails",
+   "corner_bound"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: Withdraw T3 from the list of proved results, or state it as: 'In a solution of A^n + B^n = C^n in positive integers, A + B >= 2^n; for n >= 3 there are no solutions, so the bound has content only for n <= 2.'",
+  "explanation": "No hypotheses are stated; as written it fails at A = B = 1, n = 2. The only natural true reading found (Fermat equation) is vacuous for n >= 3; corner_bound proves it with FLT for n as a hypothesis (unconditional for n <= 2)."
+ },
+ {
+  "id": "N-4.2T5",
+  "publication": "Research notes",
+  "location": "4.2, T5",
+  "statement": "Any argument that ignores the exponents would also exclude the true identity 7^3 + 13^2 = 8^3.",
+  "status": [
+   "Incomplete",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "falsification_suite"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "A remark about methods; the identity is proved."
+ },
+ {
+  "id": "N-4.2fl",
+  "publication": "Research notes",
+  "location": "4.2, flip construction",
+  "statement": "For odd n the layers of a^n and b^n join into one stretch of length a + b, giving a visual proof that a + b divides a^n + b^n; the picture fails for even or mixed exponents.",
+  "status": [
+   "Formally verified",
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [
+   "flip"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The divisibility is classical and proved; the picture is expository."
+ },
+ {
+  "id": "N-4.2sd",
+  "publication": "Research notes",
+  "location": "4.2, scaffolding dichotomy",
+  "statement": "For signature (z, y, z), a coprime gnomon block can be scaled into a Beal-form solution exactly when gcd(z, y) divides every depth of its remnant.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.2",
+  "lean": [
+   "scaffolding_iff",
+   "exists_pow_mul_eq_pow_iff"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: Define 'depth': 'exactly when gcd(z, y) divides the exponent of every prime in the block'.",
+  "explanation": "With 'scaled' read as (la)^z + B^y = (lb)^z, l >= 1, and 'depth' as the exponent of a prime in b^z - a^z, scaffolding_iff proves it; coprimality is not needed. The page does not define 'depth' or 'remnant' here. The page has been corrected accordingly."
+ },
+ {
+  "id": "N-4.2A",
+  "publication": "Research notes",
+  "location": "4.2, Family A",
+  "statement": "B^y = v^a(v^m - 1) with coprime factors is pinned, for m >= 2, by Mihailescu's theorem to 3^(3j) + (2*3^j)^3 = 3^(3j+2).",
+  "status": [
+   "Conditionally proven",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "family_A",
+   "CatalanStatement"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: described as a standard family.",
+  "explanation": "Proved with Mihailescu's theorem as a hypothesis (CatalanStatement), for y >= 2, B >= 1; the identity itself holds for all j."
+ },
+ {
+  "id": "N-4.2B",
+  "publication": "Research notes",
+  "location": "4.2, Family B",
+  "statement": "d^(n+1) + (di)^n = (d(i + 1))^n with d = (i + 1)^n - i^n; 7^4 + 7^3 = 14^3, 19^4 + 38^3 = 57^3.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "family_B"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: described as a standard family.",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-4.3",
+  "publication": "Research notes",
+  "location": "4.2, Proposition 4.3",
+  "statement": "For signatures (z, y, z) with gcd(z, y) = 1, Beal's conjecture is equivalent to the statement that no coprime gnomon block G_z(a, b) with a >= 1 is a perfect y-th power. Problem 4.1 is the case of a block of length 1.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.0, N-4.2T1",
+  "lean": [
+   "bealFor_iff_no_block",
+   "BealFor",
+   "bealConjecture_iff",
+   "block_length_one"
+  ],
+  "evidence": "Lean",
+  "corrections": "Made: 'For a signature (z, y, z) with y, z >= 3, Beal's conjecture for that signature is equivalent to ...' (drop 'with gcd(z, y) = 1', which is not needed, and say 'for that signature').",
+  "explanation": "bealFor_iff_no_block proves the equivalence for each signature, without gcd(z, y) = 1; a >= 1 is needed (a = 0, b = 1 gives the block 1). It is Beal for that signature, not the full conjecture; bealConjecture_iff gives the full one as the conjunction over all signatures."
+ },
+ {
+  "id": "N-4.2op",
+  "publication": "Research notes",
+  "location": "4.2, open problems",
+  "statement": "(ii) Does the layer invariant beta_3 grow where beta_2 is bounded (beta_2(3, 5) = 3)? (iii) Bound the defect delta on a fixed slice.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "Made: the heading 'Open problems' is now 'Problems', and (i) points to the status in 4.1.",
+  "explanation": "beta_k and delta are not defined on the page."
+ },
+ {
+  "id": "N-4.2fs",
+  "publication": "Research notes",
+  "location": "4.2, falsification suite",
+  "statement": "1 + 2^3 = 3^2, 2^5 + 7^2 = 3^4, 7^3 + 13^2 = 8^3, 17^3 + 2^7 = 71^2, 3^5 + 11^4 = 122^2, 104^3 + 181^2 = 105^3.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "falsification_suite"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "All six identities proved; each has an exponent 2, so none contradicts Beal."
+ },
+ {
+  "id": "N-4.2ctx",
+  "publication": "Research notes",
+  "location": "4.2, context",
+  "statement": "Square gnomons go back to Pythagoras; 3^2 + 4^2 = 5^2 is classical.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Attribution not checked in this workstream; see LITERATURE.md."
+ },
+ {
+  "id": "N-4.4",
+  "publication": "Research notes",
+  "location": "4.3, Theorem 4.4",
+  "statement": "Write the remnant of a coprime sum a^x + b^y as e^h c^z, h the gcd of the remnant's prime exponents, g = gcd(lcm(x, y), z). A common factor can absorb the remnant exactly when g divides h.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "absorption_criterion",
+   "exists_pow_mul_eq_pow_iff",
+   "exists_pow_of_dvd_factorization"
+  ],
+  "evidence": "Lean",
+  "corrections": "Optional, not made: Optional: say what 'absorb' means: 'multiplying the equation by a factor F so that F a^x, F b^y and F(a^x + b^y) are an x-th, y-th and z-th power'.",
+  "explanation": "Proved with 'absorb' read as multiplying through by one common factor F (so A = ua, B = vb); the condition is stated as g dividing every prime exponent of a^x + b^y, which is the page's g | h since g | z. Coprimality is not needed."
+ },
+ {
+  "id": "N-4.4e",
+  "publication": "Research notes",
+  "location": "4.3, examples",
+  "statement": "2^3 + 3^4 = 89 lifts to (2*89^8)^3 + (3*89^6)^4 = (89^5)^5; 5^4 + 7^3 = 11^2*2^3 has h = 1, cannot be lifted when gcd(12, z) > 1, lifts for z = 5: (5*2^3*11^12)^4 + (7*2^4*11^16)^3 = (2^3*11^10)^5; when g = 1 every coprime pair gives infinitely many common-factor solutions.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.4",
+  "lean": [
+   "lift_eighty_nine",
+   "lift_nine_six_eight",
+   "no_lift_nine_six_eight",
+   "factorization_968",
+   "infinitely_many_lifts"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "All identities and the impossibility for gcd(12, z) > 1 proved. 'Infinitely many' is proved too: the common factor F can be as large as we like, and the solutions share a prime."
+ },
+ {
+  "id": "N-4.5",
+  "publication": "Research notes",
+  "location": "4.3, Theorem 4.5",
+  "statement": "Dividing by gcd(A^x, B^y, C^z) maps every solution of signature (x, y, z) onto a primitive solution of the reduced signature (g1, g2, g3), g1 = gcd(x, lcm(y, z)) and similarly.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "descent",
+   "descent_aux"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Proved: the three quotients are g1-th, g2-th, g3-th powers of pairwise coprime u, v, w."
+ },
+ {
+  "id": "N-4.5c",
+  "publication": "Research notes",
+  "location": "4.3, Theorem 4.5, consequences",
+  "statement": "The signatures (3, 3, 6) and (6, 4, 4) have no solutions of any kind, and nor does C^4 - A^4 = B^6.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.5",
+  "lean": [
+   "no_solution_three_three_six",
+   "no_solution_six_four_four",
+   "no_solution_four_six_four",
+   "fermat_right_triangle"
+  ],
+  "evidence": "Lean",
+  "corrections": "Optional, not made: Optional: cite Fermat's theorem that x^4 - y^4 = z^2 has no solutions, on which (6, 4, 4) rests; note that C^4 - A^4 = B^6 is (6, 4, 4) with the terms swapped.",
+  "explanation": "All unconditional in Lean. (3, 3, 6) uses Mathlib's exponent-3 case of Fermat, since C^6 = (C^2)^3. (6, 4, 4) and C^4 - A^4 = B^6 use Fermat's theorem that x^4 - y^4 = z^2 has no solution in positive integers, which is proved here by descent (fermat_right_triangle), as Mathlib does not have it."
+ },
+ {
+  "id": "N-4.3g",
+  "publication": "Research notes",
+  "location": "4.3, geometric meaning",
+  "statement": "A remnant p^m leaves the box of C lopsided; a common factor p^k repairs it only if k is a multiple of x and y while k = -m (mod z).",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.4",
+  "lean": [
+   "repair_condition",
+   "prime_pow_mul_eq_pow_iff"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The divisibility condition is proved in both directions, for a, b, c not divisible by p. The box language is expository."
+ },
+ {
+  "id": "N-4.3h",
+  "publication": "Research notes",
+  "location": "4.3, degrees of freedom",
+  "statement": "A remnant lowers the effective exponent from z to gcd(m, z) (heuristic); a^4 + b^4 = p^2 c^4 has effective chi = 0 yet no solutions.",
+  "status": [
+   "Incomplete",
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "no_solution_four_four_square"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "The heuristic is not a theorem. 'a^4 + b^4 = p^2 c^4 has no solutions' (a, b nonzero) is proved from Mathlib's not_fermat_42, since p^2 c^4 = (p c^2)^2."
+ },
+ {
+  "id": "N-4.3r1",
+  "publication": "Research notes",
+  "location": "4.3, Rule 1, prime value",
+  "statement": "If a^x + b^y is a prime, then gcd(x, y) is a power of 2, apart from 1 + 1 = 2.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "rule_one_prime"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: Optional: 'proved by the divisibility a + b | a^n + b^n for odd n (and, for prime-power cores, the lifting-the-exponent lemma)' instead of 'using Zsigmondy-type results'.",
+  "explanation": "rule_one_prime proves it elementarily."
+ },
+ {
+  "id": "N-4.3r1pp",
+  "publication": "Research notes",
+  "location": "4.3, Rule 1, prime powers",
+  "statement": "If a^x + b^y is a prime power with a, b coprime, then gcd(x, y) is a power of 2, apart from 1 + 1 = 2 and 1 + 8 = 3^2; consistent with 9,904 prime cores.",
+  "status": [
+   "Formally verified",
+   "Computationally verified",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [
+   "rule_one_prime_pow",
+   "rule_one_gcd",
+   "rule_one_gcd_of_sum"
+  ],
+  "evidence": "Lean; Proof on paper; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "Made: Optional: 'proved by the divisibility a + b | a^n + b^n for odd n (and, for prime-power cores, the lifting-the-exponent lemma)' instead of 'using Zsigmondy-type results'.",
+  "explanation": "The rule is proved in Lean, with exactly the two exceptions named. Checked on 7,245 prime-power values (a, b <= 60, x, y <= 12). Incomplete only because the page's count 9,904 has no stated range and was not reproduced."
+ },
+ {
+  "id": "N-4.3r2",
+  "publication": "Research notes",
+  "location": "4.3, Rule 2, prime value",
+  "statement": "If a^x + b^y is a prime p and gcd(x, y) = 2^j >= 2, then p = 1 (mod 2^(j+1)), apart from 1 + 1 = 2.",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "rule_two_prime"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "rule_two_prime proves it; only 2^j | x, y is needed."
+ },
+ {
+  "id": "N-4.3r2pp",
+  "publication": "Research notes",
+  "location": "4.3, Rule 2, prime powers",
+  "statement": "The same for powers of an odd prime p with a, b coprime; consistent with 3,429 cases.",
+  "status": [
+   "Formally verified",
+   "Computationally verified",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [
+   "rule_two_prime_pow",
+   "rule_two_two_pow",
+   "rule_two_gcd"
+  ],
+  "evidence": "Lean; Proof on paper; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "The rule is proved in Lean, including that 1 + 1 = 2 is the only exception. Checked on 7,184 cases. Incomplete only because the count 3,429 has no stated range and was not reproduced."
+ },
+ {
+  "id": "N-4.3t1",
+  "publication": "Research notes",
+  "location": "4.3, Theorem 1",
+  "statement": "Conditional on Beal's conjecture: if C is a power of one prime, the core is p or p^2. The converse fails: 1250^3 + 1250^3 = 250^4 has core 2, but 250 = 2*5^3.",
+  "status": [
+   "Conditionally proven",
+   "Formally verified"
+  ],
+  "dependencies": "N-4.0, N-4.5",
+  "lean": [
+   "theorem_one_prime_beal",
+   "converse_example"
+  ],
+  "evidence": "Lean, from Beal's conjecture as a hypothesis; Lean for the example",
+  "corrections": "Not made: Define 'core': 'the value C^z / gcd(A^x, B^y, C^z)'.",
+  "explanation": "Proved in Lean with Beal's conjecture as a hypothesis, where the core is C^z divided by the gcd of the three terms. The example is proved without it."
+ },
+ {
+  "id": "N-4.3oq",
+  "publication": "Research notes",
+  "location": "4.3, open questions and status",
+  "statement": "Liftable reduced forms with mixed exponents; cyclotomic factors of a^3 + b^3 and a^5 + b^5; whether the criterion, the descent theorem and Rule 1 are in the literature. Status: Established (Theorems 4.4, 4.5, Rule 1).",
+  "status": [
+   "Open conjecture",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Open questions; the 'Established' label is now supported by Lean for 4.4, 4.5 and Rule 1, prime powers included. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-4.6",
+  "publication": "Research notes",
+  "location": "4.4, Statement 4.6",
+  "statement": "Remove the common factor of A^x + B^y = C^z completely; if what is left is a single factor p^m in exactly one term, with a, b, c and p sharing no prime, then p^m != 1 and m is not a multiple of that term's exponent.",
+  "status": [
+   "Open conjecture",
+   "Definition"
+  ],
+  "dependencies": "N-4.0",
+  "lean": [
+   "LonePrimeStatement"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Stated only (equivalent to Beal). 'Sharing no prime' read as pairwise coprime; p any positive integer, as the page allows composite p."
+ },
+ {
+  "id": "N-4.6e",
+  "publication": "Research notes",
+  "location": "4.4, equivalence",
+  "statement": "Statement 4.6 is mathematically equivalent to Beal's conjecture: a case with m a multiple of the exponent, or p^m = 1, is exactly a coprime solution. The single-term condition is an assumption.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "N-4.6",
+  "lean": [
+   "lonePrime_iff_beal",
+   "lone_absorb"
+  ],
+  "evidence": "Lean",
+  "corrections": "",
+  "explanation": "Proved under the reading of N-4.6."
+ },
+ {
+  "id": "N-4.7",
+  "publication": "Research notes",
+  "location": "4.4, Example 4.7",
+  "statement": "(2^28*3^10)^4 + (2^23*3^8)^5 = (2^16*3^6)^7 reduces to the core 1 + 2^3 = 3^2, with leftovers 2^3 in the second term and 3^2 in the third.",
+  "status": [
+   "Formally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "example_4_7"
+  ],
+  "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
+  "corrections": "",
+  "explanation": "Matches."
+ },
+ {
+  "id": "N-4.6c",
+  "publication": "Research notes",
+  "location": "4.4, computational observation",
+  "statement": "The lone factor p is usually composite (88% of single-class blocks for z = 3, y = 4).",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "'Single-class block' and 'depth class' are not defined; not reproducible."
+ },
+ {
+  "id": "N-5.0",
+  "publication": "Research notes",
+  "location": "5.1, idea",
+  "statement": "Composites as boxes and common factors as shared sides; primes are the configurations with only one-sided boxes.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Unique factorization (standard); the configuration language is not formal."
+ },
+ {
+  "id": "N-5.1",
+  "publication": "Research notes",
+  "location": "5.1, Proposition 5.1",
+  "statement": "On the Goldbach path for 2m, d can work only if d != 0 (mod r) for r | m, d != +-m (mod r) for r not dividing m, and d has the right parity, except when one of m +- d is r or 2 (3 + 5 = 8, m = 4, d = 1, r = 3).",
+  "status": [
+   "Formally verified",
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [
+   "admissible_of_dvd",
+   "admissible_of_modEq",
+   "admissible_parity"
+  ],
+  "evidence": "Lean; computations/notes_center_spread.py, results/notes_center_spread.txt",
+  "corrections": "",
+  "explanation": "Matches, including the example."
+ },
+ {
+  "id": "N-5.1h",
+  "publication": "Research notes",
+  "location": "5.1, minimal-distance heuristic",
+  "statement": "The smallest Goldbach distance satisfies d ~ 0.9 (ln m)^2 / S(m); on 20,000 values of m near 10^5 and 10^6 the average ratio d S / (ln m)^2 was between 0.80 and 0.94; single values from 0 to above 8.",
+  "status": [
+   "Computationally verified"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "computations/notes_center_spread.py, results/notes_center_spread.txt",
+  "corrections": "Made: the constant is about 0.8, the normalization of S(m) is stated, and the sample is 10,000 consecutive m from 10^5 and from 10^6.",
+  "explanation": "A heuristic. With S = 2 C_2 prod (p-1)/(p-2) and 10,000 consecutive m from 10^5 and from 10^6 the averages are 0.823 and 0.788 (maxima 7.3, 7.7); without 2 C_2, 0.62 and 0.60. The page's range is not reproduced exactly. The page has been corrected accordingly."
+ },
+ {
+  "id": "N-5.1f",
+  "publication": "Research notes",
+  "location": "5.1, prime-box factoring and mirror images",
+  "statement": "Factoring pipeline of standard algorithms; Goldbach and Beal as mirror images in the language of flat splits; geometry test negative up to 200,000.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Descriptions, not claims to verify; the restatements of Goldbach (distinct primes, from 8) and Beal (coprime splits) are accurate informal readings."
+ },
+ {
+  "id": "N-5.1oq",
+  "publication": "Research notes",
+  "location": "5.1, open question and context",
+  "statement": "Under which equivalence is every composite configuration a product? The abc conjecture is the precise form of how addition and factorization constrain each other.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "Made: the page cites the published Lean proof of the abc conjecture and its independent check.",
+  "explanation": "The question is not precise enough to state formally, hence Incomplete; the remark on abc is accurate. A Lean proof of the abc conjecture was published in December 2026 and replayed independently by A. Sutherland (MIT); the paper is not refereed and the Lean files were not rerun in this audit. Not used here."
+ },
+ {
+  "id": "N-5.2",
+  "publication": "Research notes",
+  "location": "5.2",
+  "statement": "The 'global addition law' turned out to be the abc conjecture, whose polynomial analogue Mason-Stothers is proved; Beal has real and p-adic solutions everywhere, Goldbach and twin primes meet the parity barrier, the Collatz map is conjugate to a shift on the 2-adic integers.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Accurate descriptions of known results (Mason-Stothers is in Mathlib); 'local solutions everywhere' is informal. Standard named results; sources not opened, see LITERATURE.md."
+ },
+ {
+  "id": "N-5.3",
+  "publication": "Research notes",
+  "location": "5.3",
+  "statement": "The reverse Collatz process as binary coverage; equivalent to the Collatz conjecture; the inverse tree has been studied (Lagarias).",
+  "status": [
+   "Open conjecture",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "",
+  "explanation": "Not precise; Collatz is open. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-6",
+  "publication": "Research notes",
+  "location": "6, summary table",
+  "statement": "Rows for 1.1 to 5.1 restating the computations above.",
+  "status": [
+   "Computationally verified",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "All notes_*.py results",
+  "corrections": "Made: Row 4.1: 'No solution with r >= 3 for k = 3' is now a known result (Ljunggren), not only a computation. Row 3.3: see N-3.4c.",
+  "explanation": "Each row agrees with its section. Not reproduced: the shortest-spread records to 6 x 10^9, the comparisons with OEIS, the geometry test, and the counts 9,904 and 3,429."
+ },
+ {
+  "id": "N-7",
+  "publication": "Research notes",
+  "location": "7, problems already in the literature",
+  "statement": "Table of problems posed by others with the distinctive approach and status of each.",
+  "status": [
+   "Known result"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "",
+  "corrections": "Made: Row 'Feeding composite outputs back in': the result is now proved here (N-2.3c). Row 'Shifted Goldbach pairs': add Dubner's Conjecture 3a.",
+  "explanation": "Each row repeats a claim registered above. References read: see LITERATURE.md."
+ },
+ {
+  "id": "N-0.o",
+  "publication": "Research notes",
+  "location": "Abstract",
+  "statement": "Three items are the strongest candidates for original open conjectures: the ancestry of 1.1, the +4 skip of 1.2, and the twin prime pair between consecutive Euclid numbers of 2.1.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "LITERATURE.md",
+  "corrections": "",
+  "explanation": "A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md. The page says candidates, which is what the evidence supports."
+ },
+ {
+  "id": "N-4.1o",
+  "publication": "Research notes",
+  "location": "4.1, status",
+  "statement": "The exact family of Problem 4.1 was not found in the literature.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "LITERATURE.md",
+  "corrections": "Made: the call for a specialist review is replaced by the known cases k = 3 and k = 4.",
+  "explanation": "A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-4.3lit",
+  "publication": "Research notes",
+  "location": "4.3, context",
+  "statement": "The AMS Beal Prize page states the conjecture; families of non-primitive solutions are well known; the precise absorption criterion was not found written out.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "LITERATURE.md",
+  "corrections": "Made: added 'including the construction for pairwise coprime exponents', which a 1997 lecture by Darmon notes.",
+  "explanation": "The first two parts are known results. For the last part: A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-4.6lit",
+  "publication": "Research notes",
+  "location": "4.4, equivalence and status",
+  "statement": "Statement 4.6 is an original formulation; the formulation is new.",
+  "status": [
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "LITERATURE.md",
+  "corrections": "Made: 'original formulation' is now 'the author's formulation', and 'the formulation is new' is now 'no prior statement of this formulation was found'.",
+  "explanation": "A search cannot show that a formulation is new. A web and OEIS search found nothing earlier, which does not show that it is new; see LITERATURE.md."
+ },
+ {
+  "id": "N-ref",
+  "publication": "Research notes",
+  "location": "References",
+  "statement": "The reference list: OEIS entries (A039787 among them), arXiv preprints, Zwillinger, Dubner, Prime Puzzles 1040, Booker, Mullin, Ljunggren, Darmon and Merel, Bennett, Patel and Siksek, Coppola and others, Tafula, Morpurgo, Lagarias, the 2026 Lean proofs and their independent check.",
+  "status": [
+   "Known result",
+   "Incomplete"
+  ],
+  "dependencies": "",
+  "lean": [],
+  "evidence": "LITERATURE.md",
+  "corrections": "Made: Zwillinger, Prime Puzzles 1040, Ljunggren, Darmon and Merel, A175248, the 2026 Lean proofs and their check were added, and missing authors were supplied.",
+  "explanation": "LITERATURE.md lists each with what was read. Some were seen only as a search result or through another paper, and a few standard works were not opened."
+ }
+]

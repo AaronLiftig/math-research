@@ -1,0 +1,24 @@
+PASS  Gaetz-Gao: peak rows palindromic about n(n-1)/4, n <= 20
+PASS  Proposition 1, n <= 12
+PASS  Proposition 2 (a), (b), (c), n <= 20: 4180, 6764, 2583 cases
+PASS  Proposition 3, n <= 20: 1596 sets
+PASS  Proposition 4, largest element n - 2: 4180 sets
+PASS  Proposition 4, empty set and {2}, n <= 20
+PASS  Proposition 5, 2 <= n <= 12
+      at n = 1 Proposition 5 would give 1 + q^0 = 2 times the row of n = 0; the true row is 1
+PASS  Conjecture A, 7 <= n <= 20
+PASS  general identity: r = max R, r + 5 <= n, K(R,n-1) + K(R,r+2,n-1) = K(R,r+3), n <= 20
+PASS  each row in Conjecture A over (1+q)...(1+q^(n-5)) has degree <= 4 in q^n (at q = 3 mod 2^127 - 1)
+PASS  Conjecture B, 4 <= n <= 20 (and its converse): []
+PASS  Conjecture C: all unimodal, n <= 20
+PASS  Conjecture C: log-concave except possibly {}, {2}, {n-1}: {1: [], 2: [], 3: [], 4: [()], 5: [()], 6: [(), (2,), (5,)]}
+PASS  for 6 <= n <= 20 exactly those three fail
+PASS  empty row begins 1, 1, 1, 2 for 4 <= n <= 20
+PASS  empty row unimodal for n <= 20
+      row of {2} begins [0, 1, 2, 3, 5, 7, 10] at n = 8, [0, 1, 2, 3, 5, 7, 10] at n = 20
+PASS  K_n(S) - K_(n-1)(S) counts permutations not ending in n, n <= 8
+PASS  69 non-empty pinnacle sets with largest element <= 9
+PASS  34 of them are never unimodal for n <= 20: 34
+PASS  only {5,8} and {6,9} are always unimodal: [(5, 8), (6, 9)]
+      sets whose shape (unimodal, peak, valley) changes at every step over at least 5 consecutive n: 61 of 69
+PASS

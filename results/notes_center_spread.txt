@@ -1,0 +1,6 @@
+Proposition 5.1, 2 <= m <= 3000, primes r <= 50: violations 0
+m from 100000: mean ratio with 2C_2: 0.823 (max 7.28); without 2C_2: 0.623 (max 5.51); min 0.00
+m from 1000000: mean ratio with 2C_2: 0.788 (max 7.65); without 2C_2: 0.597 (max 5.79); min 0.00
+twin prime constant C_2 = 0.660162
+time 1.0 s
+PASS

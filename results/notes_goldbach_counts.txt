@@ -1,0 +1,11 @@
+Example 1.6: pairs of 38 = [(7, 31), (19, 19)]; exceptional and 36 = 7 + 29 -> 40 = 11 + 29: True
+cousin rule, E <= 1000000: first failure 28 (page 28); every failure has E = 4 mod 6 and E - 3 composite: True; failures 127435; E = 4 mod 6 with E - 3 composite always fails (E <= 20000): True
+G1, 4 <= E <= 2000000: no pair: []; one pair: [4, 6, 8, 12]; last with two: 68; last with three: 128
+Example 1.15: 210 has 24 coprime splits, 19 Goldbach (79.2%); page 24, 19
+Example 1.15: 212 has 52 coprime splits, 6 Goldbach (11.5%); page 52, 6
+section 1.5: mean pairs, multiples of 6 / other even, 20000 <= E <= 40000: 1.9969 (page 1.99995, method not stated)
+Statement 1.16: multiples of 6 up to 1000000 without shifted pairs: largest 4206 (page 4,206); count 15
+10 = 3 + 7 = 5 + 5 has shifted pairs: True; E = 4 mod 6 with shifted pairs up to 100: [10, 16, 22, 34, 46, 64, 76]
+Statement 1.17, 6 <= E <= 1000000: failures []
+time 4.0 s
+PASS

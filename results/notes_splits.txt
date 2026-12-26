@@ -1,0 +1,11 @@
+distinct splits per k = 2^(k-1) and AM-GM bound hold for k <= 12: True
+P_12 = 7420738134810: smallest split 5448239 (> 10^6, so k <= 11 suffices)
+C_B below 10^6: 425 primes (page 425); first: [3, 5, 7, 11, 13, 17, 29, 31, 37, 41, 47, 73, 97, 101, 103, 107]
+even 4 <= E <= 10^6 not covered: 433450 of 499999 (page 433,450 of 499,999); first: [4, 56, 92, 96, 98, 122]
+(b) first even E > 2 with E - 1 not in C_B: 10 (page 10)
+splits divisible by 5, k <= 12: [(2, 5)]
+splits divisible by 7, k <= 12: [(2, 7)]
+splits divisible by 11, k <= 12: [(3, 11)]
+splits divisible by 13, k <= 12: [(3, 13), (5, 169), (5, 221), (5, 1157)]
+time 0.0 s
+PASS
