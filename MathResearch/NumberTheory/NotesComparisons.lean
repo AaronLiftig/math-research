@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.Bertrand
-import MathResearch.Euclid
+import MathResearch.NumberTheory.Euclid
 
 /-!
 # How the open conjectures of the notes are related

@@ -1,25 +1,38 @@
 # Math research
 
-Lean 4 proofs, computations and an audit of claims for my notes on open problems in number theory:
-Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture.
+Lean 4 proofs of my results in number theory and combinatorics, with the computations behind them and an audit of
+every claim.
 
-The notes state open conjectures. They are written down precisely here, not proved. In particular, nothing here proves
-Goldbach's or Beal's conjecture.
+| Topic | What is proved | Belongs to |
+|---|---|---|
+| `NumberTheory` | Results on Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture | My number theory notes, described below |
+| `Counting` | The formula of *Constrained Hierarchical Selection*, the count of piece combinations, and how the two are related | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 1 of the README |
+| `Chess` | The number of arrangements that satisfy the three rules, for any board and army, and its exact value for standard chess | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 2 of the README |
+| `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups), `docs/DETAILS.md` |
+
+ChessUpperBound and SymmetricGroups still have their own copies of these proofs, in `lean/`.
+
+## What is not proved
+
+- The open conjectures are written down precisely, not proved. In particular, nothing here proves Goldbach's or Beal's
+  conjecture.
+- That every legal chess position satisfies the three rules is argued in the ChessUpperBound README, not in Lean.
+- The theorem of Gaetz and Gao that peak rows are palindromic is a visible hypothesis of the results that use it.
+
+## The number theory notes
+
+The notes will be published at https://aaronliftig.github.io/maths/research-notes.html. That page is not online yet.
+`AUDIT.md` lists what the audit corrected in them.
+
+## Contents
 
 | Path | What it holds |
 |---|---|
-| `MathResearch/` | The Lean proofs |
-| `CLAIMS.md` | Every claim, its status, its Lean names and its evidence. Generated from `claims/*.json` |
+| `MathResearch/` | The Lean proofs, with a folder for each topic |
+| `CLAIMS.md` | Every claim in the notes, the counting paper and the permutation page, its status, its Lean names and its evidence. Generated from `claims/*.json` |
 | `AUDIT.md` | What was verified, disproven, corrected and left unresolved, and why |
 | `LITERATURE.md` | References and attributions, with what was read for each |
 | `computations/`, `results/` | Scripts that reproduce the computed figures, and their saved output |
-
-The audit also covers two other pieces of work, whose proofs are kept with their projects:
-
-- *Constrained Hierarchical Selection*, a counting formula: `lean/` in
-  [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound)
-- Peak sets, pinnacle sets and permutation length: `lean/` in
-  [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups)
 
 ## Repeat the checks
 
@@ -34,12 +47,12 @@ You need [elan](https://github.com/leanprover/elan), which installs the pinned L
 - `lake exe cache get` downloads a prebuilt Mathlib.
 - `check.py` fails if a proof is unfinished, if a theorem depends on more than Lean's three standard axioms
   (`propext`, `Classical.choice`, `Quot.sound`), or if the register is incomplete. It then rewrites `CLAIMS.md`.
-  Add `--chess DIR` and `--symmetric DIR` to look up the names proved in the other two repositories, and
-  `--pages DIR` to compare the register with the web pages.
+  Add `--pages DIR` to compare the register with the web pages.
 - `compute.py` runs every script in `computations/` and saves the output in `results/`.
 
-With 16 GB of memory or less, close other programs first. To check one file, use
-`bash scripts/lean.sh MathResearch/Goldbach.lean`.
+With 16 GB of memory or less, close other programs first. If `lake build` still runs out of memory, run it again with
+`LEAN_NUM_THREADS=2 lake build`. Files that are already built are kept. To check one file, use
+`bash scripts/lean.sh MathResearch/NumberTheory/Goldbach.lean`.
 
 ## What a verified claim means
 

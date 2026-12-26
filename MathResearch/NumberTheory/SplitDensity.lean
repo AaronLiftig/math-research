@@ -1,7 +1,7 @@
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.NumberTheory.PrimeCounting
 import Mathlib.Topology.Algebra.Order.LiminfLimsup
-import MathResearch.PrimorialSplits
+import MathResearch.NumberTheory.PrimorialSplits
 
 /-!
 # Density 1 in Theorem 3.3 (research notes, section 3.2)

@@ -3,8 +3,8 @@ import Mathlib.NumberTheory.FLT.Four
 import Mathlib.Data.Nat.Factorization.Basic
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.Algebra.GCDMonoid.Nat
-import MathResearch.FourthPowers
-import MathResearch.Gnomons
+import MathResearch.NumberTheory.FourthPowers
+import MathResearch.NumberTheory.Gnomons
 
 /-!
 # Consecutive powers and the remnant framework (research notes, sections 4.1 to 4.4)

@@ -2,9 +2,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.NumberTheory.PrimeCounting
-import MathResearch.Counterexamples
-import MathResearch.Euclid
-import MathResearch.SplitDensity
+import MathResearch.NumberTheory.Counterexamples
+import MathResearch.NumberTheory.Euclid
+import MathResearch.NumberTheory.SplitDensity
 
 /-!
 # The remaining results of the research notes

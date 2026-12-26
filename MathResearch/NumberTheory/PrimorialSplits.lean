@@ -1,4 +1,4 @@
-import MathResearch.Euclid
+import MathResearch.NumberTheory.Euclid
 
 /-!
 # The split class and Theorem 3.3 (research notes, section 3.2)

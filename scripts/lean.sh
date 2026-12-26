@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Check one Lean file without building the whole project: scripts/lean.sh MathResearch/Goldbach.lean
+# Check one Lean file without building the whole project: scripts/lean.sh MathResearch/NumberTheory/Goldbach.lean
 # Only one check runs at a time, because each one loads a large part of Mathlib into memory.
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$PATH"

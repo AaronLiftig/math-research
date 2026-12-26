@@ -1,7 +1,7 @@
 import Mathlib.Data.Nat.Squarefree
 import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.NumberTheory.Primorial
-import MathResearch.Goldbach
+import MathResearch.NumberTheory.Goldbach
 
 /-!
 # Euclid numbers, primorial splits and the center-spread plane

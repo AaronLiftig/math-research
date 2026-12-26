@@ -18,10 +18,9 @@ claim; this report gives the outcome. Page texts quoted in the register are the 
 
 ## Where the proofs are
 
-- **Research notes:** in this repository, in `MathResearch/`.
-- **Counting paper:** in ChessUpperBound, `lean/ChessUpperBound/HierarchicalSelection.lean`. One side remark,
-  `two_pow_le_contents`, is here in `ProofSteps.lean`.
-- **Permutation notes:** in SymmetricGroups, `lean/SymmetricGroups/`. Conjecture A is Proposition 6 there.
+- **Research notes:** `MathResearch/NumberTheory/`.
+- **Counting paper:** `MathResearch/Counting/HierarchicalSelection.lean`.
+- **Permutation notes:** `MathResearch/Permutations/`. Conjecture A is Proposition 6 there.
 
 ## New results
 
@@ -105,11 +104,9 @@ claim; this report gives the outcome. Page texts quoted in the register are the 
 
 | Command | Exit | Output |
 |---|---|---|
-| `lake build` | 0 | Build completed successfully (8617 jobs) |
-| `python scripts/check.py --pages ... --chess ... --symmetric ...` | 0 | 13 files, 179 theorems, 179 axiom reports, 230 claims, OK |
+| `lake build` | 0 | Build completed successfully (8723 jobs) |
+| `python scripts/check.py --pages ...` | 0 | 23 files, 398 theorems, 398 axiom reports, 230 claims, OK |
 | `python scripts/compute.py` | 0 | 12 PASS, 0 FAIL |
-
-The proofs in ChessUpperBound and SymmetricGroups are built and checked in those repositories.
 
 A separate reviewer who wrote none of the proofs compared the Lean statements with the pages, and its
 findings were fixed.

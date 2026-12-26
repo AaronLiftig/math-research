@@ -1,4 +1,4 @@
-import MathResearch.Goldbach
+import MathResearch.NumberTheory.Goldbach
 
 /-!
 # Counterexamples and corrected statements (research notes)

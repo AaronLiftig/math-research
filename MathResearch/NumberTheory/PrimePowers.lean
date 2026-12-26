@@ -1,5 +1,5 @@
 import Mathlib.NumberTheory.Multiplicity
-import MathResearch.Beal
+import MathResearch.NumberTheory.Beal
 
 /-!
 # Prime powers and Beal's conjecture (research notes, section 4.3)

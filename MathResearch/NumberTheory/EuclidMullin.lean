@@ -1,4 +1,4 @@
-import MathResearch.Euclid
+import MathResearch.NumberTheory.Euclid
 
 /-!
 # Euclid configurations and the Euclid–Mullin sequence (research notes, section 2.3)

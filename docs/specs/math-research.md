@@ -1,36 +1,41 @@
 # Spec: one home for each proof
 
 ## Goal
-Keep the website repository free of proofs, and keep each Lean proof in one repository.
+Keep all my Lean proofs together, in one project with one build and one claim register, and say which repository each
+topic belongs to.
+
+This replaces the first version of 2026-12-26, which kept the counting and permutation proofs in their own repositories.
 
 ## Decisions
-- The research notes proofs, all computations, the audit and the claim register live here.
-- The counting paper's proofs stay in ChessUpperBound and the permutation proofs in SymmetricGroups. They are not copied here.
-- The register still covers all three. Names proved elsewhere are looked up in a checkout, not imported.
-- No proof changes: only the project name, imports and the removed duplicates differ from the source.
-- Source: `formal-verification/` at commit 331f539 of the website repository.
+- One folder per topic: `NumberTheory`, `Counting`, `Chess` and `Permutations`, all in the namespace `MathResearch`.
+- The README says which repository each topic belongs to.
+- ChessUpperBound and SymmetricGroups keep their `lean/` folders until this repository is public, so that no public link
+  breaks. Until then neither copy is edited.
+- The notes page stays in the website repository and is linked, not copied.
+- No proof changes: only the project name, imports and one line naming the source document differ from the source.
+- Sources: this repository's first commit, 0c82d6c, with one lemma moved to `Counting`, ChessUpperBound at 34855b08 and SymmetricGroups at 64e4f820.
 
 ## Requirements
 | # | Requirement | Verified by |
 |---|---|---|
-| M1 | The project builds | system: `lake build` |
-| M2 | Every theorem here uses only the three standard axioms | system: `scripts/check.py` |
-| M3 | No registered claim is lost and every Lean name exists in its repository | system: `check.py --chess --symmetric --pages`; 230 claims |
-| M4 | The moved proofs are unchanged | system: diff with the source after undoing the rename |
+| M1 | The project builds, all topics together | system: `lake build` |
+| M2 | Every theorem uses only the three standard axioms, in all topics | system: `scripts/check.py`; 398 theorems |
+| M3 | No registered claim is lost and every Lean name exists here | system: `check.py --pages`; 230 claims |
+| M4 | The moved proofs are unchanged | system: compare every file with its source |
 | M5 | The computations reproduce their saved results | system: `scripts/compute.py`, results differ only in times |
-| M6 | `check.py` fails on a missing name, and says when names were not checked | system: run it on a broken register and without checkouts |
+| M6 | `check.py` fails on a missing name | system: run it on a broken register |
 
 ## Non-goals
-No new mathematics, no public release, and no change to the website pages.
+No new mathematics, no public release, no change to the website, ChessUpperBound or SymmetricGroups.
 
 ## Traceability
-Checked on 2026-12-26, Windows.
+Checked on 2026-12-26, Windows, 16 GB of memory.
 
 | # | Status | Evidence |
 |---|---|---|
-| M1 | verified | "Build completed successfully (8617 jobs)", exit 0. Limit: it used Mathlib packages already on the machine |
-| M2 | verified | "13 files, 179 theorems, 179 axiom reports, 230 claims", "OK", exit 0 |
-| M3 | verified | Same run, with `--pages`, `--chess` and `--symmetric`. SymmetricGroups was a local checkout of its `lean-proofs` branch |
-| M4 | verified | 12 of 13 files identical after undoing the rename. `ProofSteps.lean` differs only by `eval_peakRow` and its import, which are in SymmetricGroups |
-| M5 | verified | 12 of 12 PASS; all 12 result files identical apart from times |
-| M6 | verified | With `theorem_one` misspelled in the register: two FAIL lines, exit 1. Without checkouts: "NOT CHECKED" for both repositories |
+| M1 | verified | From an empty build folder, 22 of 23 files built, then the last ran out of memory. `LEAN_NUM_THREADS=2 lake build` finished it: "Build completed successfully (8723 jobs)", exit 0. Limit: Mathlib was already on the machine |
+| M2 | verified | "23 files, 398 theorems, 398 axiom reports, 230 claims", "OK", exit 0 |
+| M3 | verified | Same run, with `--pages` |
+| M4 | verified | 15 of 23 files identical apart from project name and imports. 7 gained the line naming their source document, and `StandardChess.lean` has one updated reference in a comment |
+| M5 | verified | 12 of 12 PASS; results identical apart from times |
+| M6 | verified | With `prop_6` misspelled in the register: "FAIL D-CA: no Lean declaration prop_X", exit 1 |

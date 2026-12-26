@@ -1,5 +1,5 @@
-import MathResearch.Beal
-import MathResearch.NotesRemarks
+import MathResearch.NumberTheory.Beal
+import MathResearch.NumberTheory.NotesRemarks
 
 /-!
 # Steps and side remarks that the pages prove or use in passing
@@ -163,14 +163,5 @@ theorem infinitely_many_lifts {a b x y z : ℕ} (ha : 0 < a) (hb : 0 < b) (hx : 
   calc M < t := by omega
     _ ≤ t ^ (x * y * z) := Nat.le_self_pow (Nat.mul_pos (Nat.mul_pos hx hy) hz).ne' _
     _ ≤ t ^ (x * y * z) * F := Nat.le_mul_of_pos_right _ hF
-
-/-! ### Counting paper, section 4: the size of `N` -/
-
-/-- Counting paper, section 4: `N = ∏ (n_i + 1)` is at least `2^m` when every type has an object,
-so it grows exponentially with the number `m` of types. -/
-theorem two_pow_le_contents {m : ℕ} (n : Fin m → ℕ) (hn : ∀ i, 1 ≤ n i) :
-    2 ^ m ≤ ∏ i, (n i + 1) := by
-  calc 2 ^ m = ∏ _i : Fin m, 2 := by simp
-    _ ≤ ∏ i, (n i + 1) := prod_le_prod fun i _ => by have := hn i; omega
 
 end MathResearch
