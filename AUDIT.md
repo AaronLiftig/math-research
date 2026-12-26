@@ -85,11 +85,11 @@ claim; this report gives the outcome. Page texts quoted in the register are the 
 - **Problem 4.1** follows from Beal's conjecture for every k from 3 on (`consecutive_powers_of_beal`), because n and
   n + 1 have no common factor.
 
-## Points raised in the handover
+## Specific points checked
 
 | Point | Finding |
 |---|---|
-| The counting theorem gives 9 where direct counting gives 12 | True of the original PDF for n = (2, 2), s = (2, 2). The page already had the corrected theorem; 12 is confirmed by enumeration and in Lean |
+| The counting theorem gives 9 where direct counting gives 12 | True of the paper's original version for n = (2, 2), s = (2, 2). The page already had the corrected theorem; 12 is confirmed by enumeration and in Lean |
 | Proposition 1.3(a) and E - 2 | Correct observation; see above |
 | Conjecture 1.4 needs a tie-break | Correct; now stated |
 | Example 1.6 treats composites as primes | It does not: 9, 33 and 21 are named as composite. Proved in Lean |

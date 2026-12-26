@@ -2,7 +2,8 @@
 
 Checked 26 December 2026. Pages of my website: `research-notes.html`, `constrained-hierarchical-selection.html`, `symmetric-groups.html`, `maths.html`. "Read" means the record or text at the link was opened. "Search result" means only a search summary or a secondary citation was seen. No computations were run.
 
-Correction numbers (C1 and so on) refer to the list at the end.
+The findings describe the pages as they were when checked. Those with a number (C1 and so on) have since been corrected; the
+list at the end says how.
 
 ## Research notes
 
@@ -28,7 +29,7 @@ Correction numbers (C1 and so on) refer to the list at the end.
 | "2023 survey of power values of power sums" | [arXiv 2306.05168](https://arxiv.org/abs/2306.05168) (search result) | Coppola, Curco-Iranzo, Khawaja, Patel, Ulkem. Exists. Authors missing on the page | C8 |
 | "An elementary heuristic for Hardy-Littlewood extended Goldbach's conjecture" | [arXiv 1508.05702](https://arxiv.org/abs/1508.05702) (search result) | C. Tafula. Exists; author missing on the page | C8 |
 | Problem 4.1 "may already be solved" (k = 3) | [arXiv 2001.04736](https://arxiv.org/abs/2001.04736), [arXiv 2102.07977](https://arxiv.org/abs/2102.07977) | It is solved. Both cite Ljunggren (1943) on 1 + Dx^2 = 4y^n; the first states that 3x^2 + 1 = 4y^n, n at least 3, has only (1, 1) in positive integers. With x = 2n+1 this is the k = 3 case. Ljunggren's original not read | C9 |
-| Problem 4.1, k = 4 | Own deduction, not from a source | (2n+1)(2n^2+2n+1) has coprime factors, so both are r-th powers u^r, v^r with u^(2r) + 1 = 2v^r, excluded for r at least 3 by Darmon and Merel (1997) on x^n + y^n = 2z^n. The deduction is proved in Lean as `k_four_no_solution`, with the Darmon–Merel theorem as a hypothesis | C9 (optional part) |
+| Problem 4.1, k = 4 | Own deduction, not from a source | (2n+1)(2n^2+2n+1) has coprime factors, so both are r-th powers u^r, v^r with u^(2r) + 1 = 2v^r, excluded for r at least 3 by Darmon and Merel (1997) on x^n + y^n = 2z^n. The deduction is proved in Lean as `k_four_no_solution`, with the Darmon–Merel theorem as a hypothesis | C9 |
 | Beal's conjecture, "open"; AMS Beal Prize | [Wikipedia](https://en.wikipedia.org/wiki/Beal_conjecture), [OpenAI repository](https://github.com/openai/math/blob/main/lean/docs/385.md), AMS page (search result) | Attribution and statement correct. New: a preprint of 14 December 2026 with a Lean proof claims to prove Beal's conjecture. It is not refereed and the prize has not been awarded. A. Sutherland (MIT) [replayed the Lean files](https://math.mit.edu/~drew/beal/) and every check passed. Not rerun by this audit | C10 |
 | abc conjecture described as open | [Wikipedia](https://en.wikipedia.org/wiki/Abc_conjecture), [verification status page](https://math.mit.edu/~drew/abc/) | Lean proofs were released in December 2026; not refereed. A. Sutherland (MIT) replayed them and every check passed. Not rerun by this audit | C10 |
 | Family A and Family B | [Wikipedia, Beal conjecture](https://en.wikipedia.org/wiki/Beal_conjecture) | Both are listed there as standard non-primitive families (Family B is the case k = 1 of the a^n - b^n family) | C11 |
@@ -37,7 +38,7 @@ Correction numbers (C1 and so on) refer to the list at the end.
 | Lagarias bibliography | [arXiv math/0309224](https://arxiv.org/abs/math/0309224) (search result) | Exists | none |
 | Gnomon (figure), Euclid-Mullin, abc (Wikipedia) | Pages opened | Exist | none |
 | Hardy and Wright; Mihailescu; Zsigmondy; Frey-Ribet-Wiles; Fermat's Last Theorem; Cramer model; parity barrier; 2-adic shift conjugacy; Pythagorean gnomons | Not opened | Standard named results, used in their usual sense; not checked against sources | none |
-| Research summary of 26 October 2026; working sessions | Not available | Not checked | none |
+| Author's unpublished working notes, including the summary of 26 October 2026 | Not available | Not checked | none |
 
 ## Counting paper
 
@@ -56,7 +57,7 @@ Correction numbers (C1 and so on) refer to the list at the end.
 | Problem 6.4 | same | Asks for which pinnacle sets and n the sets are unimodal. Correct | none |
 | Who conjectured palindromicity | same (Conjecture 1); [arXiv 1912.04933](https://arxiv.org/abs/1912.04933) | Gaetz and Gao attribute it to Diaz-Lopez, Harris and Insko; the 2020 paper presents it as a conjecture given in talks. Page is right | none |
 | Gaetz and Gao, 2019 | [abstract and text](https://arxiv.org/abs/1912.04933) | Corollary 10 proves the q-peak polynomial palindromic. Unimodality is not proved. Published in European J. Combin. 97 (2021). The page claims only palindromicity | none |
-| "In 2019 I helped with a research project with the authors" | Not checkable from the paper | Owner's statement | none |
+| "In 2019 I helped with a research project with the authors" | Not checkable from the paper | Author's statement | none |
 | `maths.html` descriptions | page | Match the three pages | none |
 
 ## Originality
@@ -66,44 +67,34 @@ Searches were web searches and OEIS queries with several phrasings. Finding noth
 | Item | Search result | Wording on the page |
 |---|---|---|
 | Goldbach ancestry by distance | No prior statement found | "No prior statement ... was found": supported |
-| The +4 skip | Not in A343974, Puzzle 1040, Pandey, Sahu or OEIS text queries | "The +4 skip itself was not found": supported. Fix the description of Pandey (C6) |
-| Theorem 1.9 | Characterization and converse already posted on Puzzle 1040 (2021) | Needs credit (C1) |
+| The +4 skip | Not in A343974, Puzzle 1040, Pandey, Sahu or OEIS text queries | "The +4 skip itself was not found": supported. The description of Pandey was corrected (C6) |
+| Theorem 1.9 | Characterization and converse already posted on Puzzle 1040 (2021) | Credit added (C1) |
 | d(E) of section 1.3 | No prior statement found | Supported |
-| Statement 1.16 | Dubner's Conjecture 3a | Attribution missing (C3) |
+| Statement 1.16 | Dubner's Conjecture 3a | Attribution added (C3) |
 | Twin primes between consecutive Euclid numbers | Nothing found (web, MathWorld, OEIS) | "No prior statement found": supported |
 | Primorial splits d + P/d | No OEIS sequence found for the class or its terms; no paper found | "was not found in the literature": supported as a statement about the search |
-| Absorption criterion | The g = 1 construction is in Darmon's lecture and standard folklore; the general form with g dividing h not found | "not found written out": supported; cite the g = 1 case (C12) |
+| Absorption criterion | The g = 1 construction is in Darmon's lecture and standard folklore; the general form with g dividing h not found | "not found written out": supported; the g = 1 case is now mentioned (C12) |
 | Descent theorem | Not found stated in this form; the reduction is elementary | Page says "likely known in some form": appropriate |
-| Lone-prime formulation | No prior statement found, but it is an elementary restatement | "the formulation is new" and "an original formulation" say more than a search can support, and contradict the page's own rule on originality (C13) |
+| Lone-prime formulation | No prior statement found, but it is an elementary restatement | "the formulation is new" and "an original formulation" said more than a search can support, and were replaced (C13) |
 | Counting theorem | No statement of this exact hierarchical version found; it is a direct case of vector partitions with bounded parts and restricted types | The page claims no novelty: appropriate |
 | Sum relations and coinciding peak rows | No prior statement found | The page claims no novelty: appropriate |
 
 ## Corrections
 
-C1 to C13 were all made on the page, some in different words; `AUDIT.md` gives the final wording. C9 and C10 went further: the page also settles k = 4, and it cites the Lean proofs of Beal and abc with their independent check.
+All of these are made in the notes. `AUDIT.md` has more on the main ones.
 
-C1. Section 1.2, after Theorem 1.9. Current: "Theorem 1.9 proves half of the conjecture recorded in A343974." Proposed: "G. Kalogeropoulos stated on Prime Puzzles 1040 (2021), with a mod 6 argument, that every E ≡ 2 (mod 6) with E − 3 composite belongs to the sequence; Theorem 1.9 proves this and its converse within that residue class, which settles part of the conjecture recorded in A343974." Source: Puzzle 1040. Also add the puzzle to the references and to the Literature line.
-
-C2. Section 1.1. Current: "are A065978, with values in A155764/A155765." Proposed: "are A065978; in terms of half the spread, the record values are A155764 and they occur at n = E/2 in A155765." Source: the three entries.
-
-C3. Section 1.7. Current: "Already recorded. OEIS A187797 lists the numbers with such a pair of partitions." Proposed: "Already posed. This is Conjecture 3a of H. Dubner, Twin prime conjectures (1999–2000): every multiple of 6 greater than 4,206 is a sum of two middle numbers of twin pairs, which he checked to 2 × 10^10. OEIS A187797 lists the numbers with such a pair of partitions." Also: Status "checked to 1,000,000; the threshold 4,206 came from computation" should add "and agrees with Dubner's"; add Dubner to the Section 7 row and to the section 6 row if it cites sources. Source: Dubner; A243956 (6 x 701 = 4206).
-
-C4. Section 2.3. Current: "counting 1 as a position gives a variant." Proposed: "counting 1 as a position gives OEIS A175248." Source: A175248.
-
-C5. Section 1.8 and the Section 7 row. Current: "was posed by Dubner (see A007534)" and "Open; posed by Dubner and in a 2026 preprint". Proposed: "goes back to Zwillinger (1979) and Dubner (1999–2000; see A007534)" and "Open; posed by Zwillinger (1979) and Dubner". Source: Dubner's introduction; Zwillinger, Math. Comp. 33, p. 1071.
-
-C6. Section 1.2, Literature. Current: "which does not compare partitions of consecutive even numbers or use cousin primes." Proposed: "which does not state this rule or use cousin primes." Source: Pandey v2, Section 4.
-
-C7. Section 2.1. Current: "published short-interval conjectures". Proposed: "proposed short-interval conjectures". Reference current: "On a stricter twin primes conjecture, arXiv 2210.15487." Proposed: "G. Morpurgo, On a stricter twin primes conjecture, and on the Polignac's conjecture in general, arXiv 2210.15487 (2022)." Source: arXiv.
-
-C8. References (completeness). "Power values of power sums: a survey (2023)." to "N. Coppola, M. Curcó-Iranzo, M. Khawaja, V. Patel, Ö. Ülkem, Power values of power sums: a survey (2023)." "An elementary heuristic ..." to "C. Táfula, An elementary heuristic ...". Booker: add "J. Integer Seq. 19 (2016)".
-
-C9. Section 4.1. Current: "of the heavily studied type x2 + C = Dyn, so this case may already be solved." Proposed: "and Ljunggren's results on 1 + Dx² = 4yⁿ (1943) show there is no solution with r ≥ 3." Current Status: "Open as far as checked; the exact family was not found, and a specialist literature review is needed before any claim." Proposed: "Known for k = 3 (Ljunggren); open as far as checked for general k." The computational line, section 6 and Proposition 4.3 wording then describe a known result. If the k = 4 deduction is confirmed, add "k = 4 follows from Darmon and Merel (1997)". Source: arXiv 2001.04736, 2102.07977.
-
-C10. Section 4 (and 5.1, 5.2 on abc). Current: "The conjecture is open; it was posed by Beal". Proposed, for the owner to decide: "It was posed by Beal. A December 2026 preprint claims a proof; it has not been refereed." The same applies to "the abc conjecture" passages that call the area open. Nothing on the page should rely on either claim. Source: links above.
-
-C11. Section 4.2. Add after Family A and Family B: "Both are standard families of solutions with a common factor." Source: Wikipedia, Beal conjecture.
-
-C12. Section 4.3, Context. Current: "Families of non-primitive solutions are well known;" Proposed: "Families of non-primitive solutions are well known, including the construction for pairwise coprime exponents (noted by Darmon, 1997);". Source: Darmon.
-
-C13. Section 4.4. Current: "Statement 4.6 is an original formulation but mathematically equivalent to Beal's conjecture" and "Known problem (equivalent to Beal's conjecture); the formulation is new." Proposed: "Statement 4.6 is the author's formulation, mathematically equivalent to Beal's conjecture" and "Known problem (equivalent to Beal's conjecture); no prior statement of this formulation was found."
+| # | Section | Correction | Source |
+|---|---|---|---|
+| C1 | 1.2 | Theorem 1.9 credits G. Kalogeropoulos, who gave the rule and a similar argument | Prime Puzzles 1040 (2021) |
+| C2 | 1.1 | The record values of half the spread are A155764, and they occur at E/2 in A155765 | A065978, A155764, A155765 |
+| C3 | 1.7 | Statement 1.16 is credited as Conjecture 3a of H. Dubner, with the same threshold 4,206 | Dubner, Twin prime conjectures; A243956 |
+| C4 | 2.3 | Counting 1 as a position gives OEIS A175248 | A175248 |
+| C5 | 1.8, 7 | Goldbach with twin primes goes back to Zwillinger (1979) and Dubner | Dubner's introduction; Zwillinger, Math. Comp. 33, p. 1071 |
+| C6 | 1.2 | Pandey's preprint "does not state this rule or use cousin primes"; the earlier description was wrong | Pandey v2, Section 4 |
+| C7 | 2.1 | The short-interval conjectures are "proposed", not "published"; G. Morpurgo and the full title were added to the reference | arXiv 2210.15487 |
+| C8 | References | Authors added to two references, and the journal to the Booker reference | The papers' records |
+| C9 | 4.1 | Problem 4.1 has no solution for k = 3 (Ljunggren) or k = 4 (Darmon and Merel) | arXiv 2001.04736, 2102.07977 |
+| C10 | 4, 5.1, 5.2 | Beal and abc are no longer called open: the notes cite the Lean proofs of December 2026 and their independent check, and say that the papers are not refereed | Links in the table above |
+| C11 | 4.2 | Families A and B are described as standard | Wikipedia, Beal conjecture |
+| C12 | 4.3 | The well-known families include the construction for pairwise coprime exponents | Darmon (1997) |
+| C13 | 4.4 | "The author's formulation" and "no prior statement of this formulation was found" replace two claims that it is new | The searches above |
