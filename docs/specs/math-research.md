@@ -9,8 +9,8 @@ This replaces the first version of 2026-12-26, which kept the counting and permu
 ## Decisions
 - One folder per topic: `NumberTheory`, `Counting`, `Chess` and `Permutations`, all in the namespace `MathResearch`.
 - The README says which repository each topic belongs to.
-- ChessUpperBound and SymmetricGroups keep their `lean/` folders until this repository is public, so that no public link
-  breaks. Until then neither copy is edited.
+- This is the only copy. The `lean/` folders are removed from ChessUpperBound and SymmetricGroups, whose documents name this
+  repository and say that it is not public yet.
 - The notes page stays in the website repository and is linked, not copied.
 - No proof changes: only the project name, imports and one line naming the source document differ from the source.
 - Sources: this repository's first commit, 0c82d6c, with one lemma moved to `Counting`, ChessUpperBound at 34855b08 and SymmetricGroups at 64e4f820.
@@ -26,7 +26,7 @@ This replaces the first version of 2026-12-26, which kept the counting and permu
 | M6 | `check.py` fails on a missing name | system: run it on a broken register |
 
 ## Non-goals
-No new mathematics, no public release, no change to the website, ChessUpperBound or SymmetricGroups.
+No new mathematics, no public release, no change to the website.
 
 ## Traceability
 Checked on 2026-12-26, Windows, 16 GB of memory.

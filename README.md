@@ -10,7 +10,8 @@ every claim.
 | `Chess` | The number of arrangements that satisfy the three rules, for any board and army, and its exact value for standard chess | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 2 of the README |
 | `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups), `docs/DETAILS.md` |
 
-ChessUpperBound and SymmetricGroups still have their own copies of these proofs, in `lean/`.
+This is the only maintained copy of the proofs. Earlier versions are in the git history of ChessUpperBound and
+SymmetricGroups.
 
 ## What is not proved
 
