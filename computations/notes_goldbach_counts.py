@@ -7,7 +7,7 @@
     two and 128 the last with three;
   - Example 1.15 (210 and 212);
   - section 1.5: ratio of mean pair counts, multiples of 6 against other even numbers, E <= N3;
-  - Statement 1.16: largest multiple of 6 up to N1 without shifted pairs (page: 4,206);
+  - Statement 1.16: largest multiple of 6 up to N1 without two distinct shifted pairs (4,206);
   - Statement 1.17 for every even E with 6 <= E <= N1.
 """
 import sys, time
@@ -93,7 +93,7 @@ for i, p in enumerate(pl):
 a = [cnt[E] for E in range(N3 // 2, N3 + 1, 2) if E % 6 == 0]
 b = [cnt[E] for E in range(N3 // 2, N3 + 1, 2) if E % 6 != 0]
 print(f"section 1.5: mean pairs, multiples of 6 / other even, {N3 // 2} <= E <= {N3}: "
-      f"{(sum(a) / len(a)) / (sum(b) / len(b)):.4f} (page 1.99995, method not stated)")
+      f"{(sum(a) / len(a)) / (sum(b) / len(b)):.4f}")
 
 # Statement 1.16
 lower = [t for t in primes if t + 2 < M and s[t + 2]]
@@ -106,8 +106,10 @@ def shifted(E):
             return True
     return False
 f16 = [E for E in range(6, N1 + 1, 6) if not shifted(E)]
-print(f"Statement 1.16: multiples of 6 up to {N1} without shifted pairs: largest {f16[-1]} (page 4,206); count {len(f16)}")
-ok &= f16[-1] == 4206
+same_twin_only = not shifted(12) and s[5] and s[7]
+print(f"Statement 1.16: multiples of 6 up to {N1} without distinct shifted pairs: largest {f16[-1]} (page 4,206); count {len(f16)}")
+print(f"12 = 6 + 6 is a repeated twin midpoint and has no distinct shifted pair: {same_twin_only}")
+ok &= f16[-1] == 4206 and same_twin_only
 ex10 = shifted(10)
 print(f"10 = 3 + 7 = 5 + 5 has shifted pairs: {ex10}; E = 4 mod 6 with shifted pairs up to 100: "
       f"{[E for E in range(10, 101, 6) if shifted(E)]}")

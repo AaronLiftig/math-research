@@ -437,7 +437,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
-  "corrections": "",
+  "corrections": "The article now identifies the 35 matched pinnacle row sums at n = 8 and cites Table 3.",
   "explanation": "The 35 totals of the paper's table for n = 8 equal the row sums computed here. The 2019 sheet itself was not opened in this audit."
  },
  {
@@ -1135,7 +1135,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "computations/permutations_rows.py; results/permutations_rows.txt",
-  "corrections": "",
+  "corrections": "The repository identifies 19 distinct physical errors and explains the 20 comparisons reported for a shared peak row.",
   "explanation": "The total 12,945 and every value in the 'Correct' column are reproduced. The 'In the sheet' column was not checked. The 2019 sheet itself was not opened in this audit."
  },
  {

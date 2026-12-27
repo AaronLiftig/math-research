@@ -5,10 +5,10 @@ every claim.
 
 | Topic | What is proved | Belongs to |
 |---|---|---|
-| `NumberTheory` | Results on Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture | My number theory notes, described below |
-| `Counting` | The formula of *Constrained Hierarchical Selection*, the count of piece combinations, and how the two are related | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 1 of the README |
+| `NumberTheory` | Results on Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture | [Number theory notes](https://aaronliftig.github.io/maths/research-notes.html) |
+| `Counting` | The formula of *Constrained Hierarchical Selection*, the count of piece combinations, and how the two are related | [Counting paper](https://aaronliftig.github.io/maths/constrained-hierarchical-selection.html) and [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound) |
 | `Chess` | The number of arrangements that satisfy the three rules, for any board and army, and its exact value for standard chess | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 2 of the README |
-| `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups), `docs/DETAILS.md` |
+| `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [Permutation notes](https://aaronliftig.github.io/maths/symmetric-groups.html) and [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups) |
 
 This is the only maintained copy of the proofs. Earlier versions are in the git history of ChessUpperBound and
 SymmetricGroups.
@@ -20,10 +20,10 @@ SymmetricGroups.
 - That every legal chess position satisfies the three rules is argued in the ChessUpperBound README, not in Lean.
 - The theorem of Gaetz and Gao that peak rows are palindromic is a visible hypothesis of the results that use it.
 
-## The number theory notes
+## Reading the evidence
 
-The notes will be published at https://aaronliftig.github.io/maths/research-notes.html. That page is not online yet.
-`AUDIT.md` lists what the audit corrected in them.
+[The claim register](CLAIMS.md) records the original statements, corrections, and the evidence for each claim.
+[The audit](AUDIT.md) summarizes which results have proofs and which ones have finite computational support.
 
 ## Contents
 

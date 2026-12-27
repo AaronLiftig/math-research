@@ -14,7 +14,7 @@ list at the end says how.
 | A045917 | [entry](https://oeis.org/A045917) | Number of Goldbach decompositions of 2n. Correct | none |
 | A047160, A066285 | [A047160](https://oeis.org/A047160), [A066285](https://oeis.org/A066285) | Minimal half-difference and minimal difference. Correct | none |
 | A065978, A155764, A155765 | [A065978](https://oeis.org/A065978), [A155764](https://oeis.org/A155764), [A155765](https://oeis.org/A155765) | A065978 lists the record positions E; A155765 lists E/2; A155764 the record half-differences. "with values in A155764/A155765" blurs this | C2 |
-| A187797, A339625; Statement 1.16 is "already recorded" | [A187797](https://oeis.org/A187797), [A339625](https://oeis.org/A339625), [A243956](https://oeis.org/A243956), [Dubner's paper](https://oeis.org/A007534/a007534.pdf) | Both entries exist and state the same condition. But the statement itself, with the threshold 4,206, is Dubner's Conjecture 3a ("greater than 4206" is a sum of two middle numbers), which he reports checking to 2 x 10^10. A sum m1 + m2 of two twin middles is exactly the shifted pair (m1-1, m2+1), (m1+1, m2-1). The page credits neither Dubner nor this bound | C3 |
+| Shifted Goldbach pairs, Statement 1.16 | [A187797](https://oeis.org/A187797), [A339625](https://oeis.org/A339625), [Dubner's paper](https://oeis.org/A007534/a007534.pdf) | Dubner's Conjecture 3a also uses the threshold 4,206. It permits equal twin midpoints, in which case the shifted partitions differ only by exchanging their summands. Dubner reports checking his version to 2 × 10^10. A339625 likewise permits two members of the same twin pair. | C3 |
 | A014574, "a 2006 note" | [entry](https://oeis.org/A014574) | Comment by F. T. Adams-Watters, 11 January 2006, says what the page says. The entry gives no proof. The page reports it as "Answered", so it needs a proof or a check elsewhere in the audit | math check |
 | A075430, A075432, A049097, A039787 | [A075430](https://oeis.org/A075430), [A075432](https://oeis.org/A075432), [A049097](https://oeis.org/A049097), [A039787](https://oeis.org/A039787) | All correct. A075432 also records the Dirichlet argument mod 36. A039787 appears only in the reference list | none |
 | A006450, superprimes "a variant" | [A006450](https://oeis.org/A006450), [A175248](https://oeis.org/A175248) | A006450 correct. The author's sequence 1, 2, 3, 7, 13, 29, 37, 53 matches A175248 | C4 |
@@ -70,7 +70,7 @@ Searches were web searches and OEIS queries with several phrasings. Finding noth
 | The +4 skip | Not in A343974, Puzzle 1040, Pandey, Sahu or OEIS text queries | "The +4 skip itself was not found": supported. The description of Pandey was corrected (C6) |
 | Theorem 1.9 | Characterization and converse already posted on Puzzle 1040 (2021) | Credit added (C1) |
 | d(E) of section 1.3 | No prior statement found | Supported |
-| Statement 1.16 | Dubner's Conjecture 3a | Attribution added (C3) |
+| Statement 1.16 | Distinct-pair variant of Dubner's Conjecture 3a | Attribution and distinctness clarified (C3) |
 | Twin primes between consecutive Euclid numbers | Nothing found (web, MathWorld, OEIS) | "No prior statement found": supported |
 | Primorial splits d + P/d | No OEIS sequence found for the class or its terms; no paper found | "was not found in the literature": supported as a statement about the search |
 | Absorption criterion | The g = 1 construction is in Darmon's lecture and standard folklore; the general form with g dividing h not found | "not found written out": supported; the g = 1 case is now mentioned (C12) |
@@ -87,7 +87,7 @@ All of these are made in the notes. `AUDIT.md` has more on the main ones.
 |---|---|---|---|
 | C1 | 1.2 | Theorem 1.9 credits G. Kalogeropoulos, who gave the rule and a similar argument | Prime Puzzles 1040 (2021) |
 | C2 | 1.1 | The record values of half the spread are A155764, and they occur at E/2 in A155765 | A065978, A155764, A155765 |
-| C3 | 1.7 | Statement 1.16 is credited as Conjecture 3a of H. Dubner, with the same threshold 4,206 | Dubner, Twin prime conjectures; A243956 |
+| C3 | 1.7 | Statement 1.16 uses distinct shifted pairs. Dubner's related Conjecture 3a allows equal twin midpoints and uses the same threshold 4,206. | Dubner, Twin prime conjectures, §3 |
 | C4 | 2.3 | Counting 1 as a position gives OEIS A175248 | A175248 |
 | C5 | 1.8, 7 | Goldbach with twin primes goes back to Zwillinger (1979) and Dubner | Dubner's introduction; Zwillinger, Math. Comp. 33, p. 1071 |
 | C6 | 1.2 | Pandey's preprint "does not state this rule or use cousin primes"; the earlier description was wrong | Pandey v2, Section 4 |

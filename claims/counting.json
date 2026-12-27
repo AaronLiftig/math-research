@@ -430,7 +430,7 @@
   "dependencies": "C-2.5, C-4.1",
   "lean": [],
   "evidence": "By hand; operation counts in computations/counting_special_cases.py, results/counting_special_cases.txt",
-  "corrections": "",
+  "corrections": "The time bound counts coefficient operations and allows s_j = 0 via the factor (s_j + 1).",
   "explanation": "The table has an entry for each number of containers used, 0 to s_j, and each of the N totals. For each of at most N content vectors v, every entry with at least one container is updated once by an addition from the entry with one container fewer and total smaller by v. That is at most s_j N additions for each v and s_j N^2 in all (for s_j >= 1). A step is one arithmetic operation; the size of the integers is not counted. The method reads off the coefficient in the multiset form, with totals above n dropped. Not formalized, by the spec's non-goals."
  },
  {
@@ -462,7 +462,7 @@
    "two_pow_le_contents"
   ],
   "evidence": "Lean for N >= 2^m; the rest by hand",
-  "corrections": "",
+  "corrections": "The article calls the fixed-m bound pseudo-polynomial in binary input and qualifies exponential dense-table growth by positive inventories.",
   "explanation": "For fixed m, N is a polynomial of degree m in the n_i. If every n_i >= 1 then N >= 2^m, which is proved in Lean. A type with n_i = 0 does not enlarge N, so the exponential growth supposes that the added types have objects, which is the evident meaning. The claim is about the bound for this method, not a lower bound for the problem."
  },
  {
@@ -566,7 +566,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "Publisher's listing for [1] seen in a web search; [2] and [3] not looked up in this pass",
-  "corrections": "",
+  "corrections": "The article links the relevant sections of Stanley and Flajolet–Sedgewick, and removes the generic OEIS reference.",
   "explanation": "General references; the text does not cite any of them for a particular statement. For [1] the publisher lists the second edition as December 2011, while its front matter says 2012, so 2011 is acceptable."
  }
 ]

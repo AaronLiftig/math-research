@@ -81,7 +81,7 @@
   "dependencies": "N-1.2",
   "lean": [],
   "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
-  "corrections": "",
+  "corrections": "The page now states a mean over even E from 8 to X, fixes the tie-break, and makes the Goldbach assumption explicit.",
   "explanation": "Depends on the tie-break (and on the move convention), which the page leaves open. Under forward moves and smallest-lower-member tie-break, mean D/log E is 0.575 on [10^5, 2*10^5] and 0.588 on [5*10^5, 10^6]."
  },
  {
@@ -95,7 +95,7 @@
   "dependencies": "N-1.2",
   "lean": [],
   "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
-  "corrections": "",
+  "corrections": "The histogram starts at E = 8, with E = 6 as the separate base case.",
   "explanation": "Reproduced exactly with forward moves and the smallest-lower-member tie-break; not with moves in both directions or the balanced tie-break."
  },
  {
@@ -109,7 +109,7 @@
   "dependencies": "N-1.2",
   "lean": [],
   "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
-  "corrections": "",
+  "corrections": "The page now reports the observed overall mean and the two upper-window statistics separately.",
   "explanation": "Records 101 (6,844), 209 (53,266), 450 (485,528) reproduced; mean D/log E 0.575 to 0.588; share of D = 1 times log E is 2.33 on [5*10^5, 10^6] ('about 2.2'). (log 10^6)^2 = 191 < 450. The comparison with Cramer's model was not repeated."
  },
  {
@@ -123,7 +123,7 @@
   "dependencies": "N-1.2",
   "lean": [],
   "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
-  "corrections": "",
+  "corrections": "The three reported records are a finite comparison with cutoff logs. The page makes no asymptotic claim from them.",
   "explanation": "Reproduced: 3.04, 6.42, 258 at 136,274, 34.2% and 20.1%."
  },
  {
@@ -153,7 +153,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "computations/notes_ancestry.py, results/notes_ancestry.txt",
-  "corrections": "Made: A155764 gives the record values in terms of half the spread, and A155765 the places E/2 where they occur.",
+  "corrections": "The companion script compares the prefix through 10^6 against A065978, including E = 4. The 6 × 10^9 session result was removed from the article.",
   "explanation": "Shortest-spread records recomputed to 10^6 (listed in the results file); the comparison with A065978 and the run to 6 x 10^9 were not repeated. References read: see LITERATURE.md."
  },
  {
@@ -221,7 +221,7 @@
    "ExceptionalModSixConjecture"
   ],
   "evidence": "computations/notes_exceptional.py, results/notes_exceptional.txt",
-  "corrections": "",
+  "corrections": "The page now proves equivalence to the definition of A343974 directly. The older term-by-term comparison is no longer claimed.",
   "explanation": "The exceptional set to 10^7 was recomputed and every member is = 2 (mod 6) with E - 3 composite; the term-by-term comparison with the OEIS entry was not repeated here. The open half is stated only. References read: see LITERATURE.md."
  },
  {
@@ -275,7 +275,7 @@
    "cousin_mod_six"
   ],
   "evidence": "Lean",
-  "corrections": "",
+  "corrections": "The residue argument for the +4 move explicitly assumes p > 3.",
   "explanation": "Proved for every exceptional E: skip_mod_six covers p = 3 as well, which cannot occur because E would be 5 + q and 5 is a lower twin. p + 2 is then a multiple of 3 greater than 3."
  },
  {
@@ -526,7 +526,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
-  "corrections": "Not made: State the range and the method behind 1.99995.",
+  "corrections": "The page replaces the unreproducible ratio of 1.99995 with 1.9969 and states the range and comparison groups.",
   "explanation": "The factor (r-1)/(r-2) is the Hardy-Littlewood singular series (heuristic). The measurement method is not given; a ratio of means over 20,000 <= E <= 40,000 (multiples of 6 against other even numbers) gives 1.9969."
  },
  {
@@ -541,7 +541,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The page divides the heuristic unordered pair count by φ(n)/2 for even n > 2.",
   "explanation": "Heuristically the Hardy-Littlewood singular series; not a precise question."
  },
  {
@@ -569,7 +569,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The article labels the geometry result as exploratory and drops the unsupported precision and general conclusion.",
   "explanation": "The features and the fitting method are not stated, so the result cannot be reproduced."
  },
  {
@@ -588,7 +588,7 @@
    "infinitely_many_twins_of_shifted"
   ],
   "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt",
-  "corrections": "Made: Attribute it: this is Dubner's Conjecture 3a (H. Dubner, Twin prime conjectures, checked by him to 2 x 10^10). Replace the example by one at a multiple of 6, for example 18 = 5 + 13 = 7 + 11.",
+  "corrections": "The article requires p + 2 ≤ q − 2 and identifies the local check of distinct pairs through 10^6.",
   "explanation": "Open. Checked to 10^6: 4,206 is the largest failure (15 failures in all). The page's example 10 is not a multiple of 6. Attribution from LITERATURE.md (Dubner's paper, via A007534)."
  },
  {
@@ -623,7 +623,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The page distinguishes Dubner’s related conjecture, which allows equal midpoints, and attaches his 2 × 10^10 bound to his version.",
   "explanation": "Attribution not checked separately here; see LITERATURE.md."
  },
  {
@@ -640,7 +640,7 @@
    "TwinMemberConjecture"
   ],
   "evidence": "computations/notes_goldbach_counts.py, results/notes_goldbach_counts.txt; computations/notes_exceptional.py, results/notes_exceptional.txt",
-  "corrections": "",
+  "corrections": "The page distinguishes the locally checked orientation through 10^7 from Pandey’s general prime-plus-twin check through 10^14.",
   "explanation": "Stated only. Both halves were searched directly for every even E up to 10^7, with no failure."
  },
  {
@@ -722,7 +722,7 @@
    "between_euclid_of_short_interval"
   ],
   "evidence": "Lean; Argument checked",
-  "corrections": "Made: 'published' short-interval conjectures are now 'proposed'.",
+  "corrections": "Both pairs in the closed interval [3,7] touch an endpoint. The strict interval contains neither.",
   "explanation": "Both comparisons are proved in Lean: Conjecture 2.1 implies infinitely many twin primes, and the short-interval conjecture (for primes from 5 on) implies Conjecture 2.1 by Bertrand's postulate. 'Much weaker' is informal; Lean shows only the implication. The last sentence describes the state of the art. Citation (arXiv 2210.15487): see LITERATURE.md."
  },
  {
@@ -750,7 +750,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The finite primorial comparison is illustrative. Convergence is posed as a question.",
   "explanation": "Labeled not yet precise on the page; correct label."
  },
  {
@@ -930,7 +930,7 @@
    "twin_middle"
   ],
   "evidence": "Lean",
-  "corrections": "",
+  "corrections": "The article identifies the necessary mod-6 condition on twin midpoints. The distribution of gaps is a separate question.",
   "explanation": "Matches."
  },
  {
@@ -1063,7 +1063,7 @@
    "index_le_of_primorialK_le"
   ],
   "evidence": "Lean",
-  "corrections": "",
+  "corrections": "The article specifies relative density among even integers and includes the pair-counting step.",
   "explanation": "uncovered_density_one: (uncovered even numbers up to N) / (even numbers up to N) tends to 1. Its proof uses the page's argument with a cruder growth bound. The page's steps are also proved as stated: at most 2^(k-1) splits for each k, k at most (2 + e) log N / log log N for every e > 0 and large N, N^o(1) members, and N^(O(1/log log N)) members, with the constant 9."
  },
  {
@@ -1128,7 +1128,7 @@
   "dependencies": "N-3.4",
   "lean": [],
   "evidence": "computations/notes_split_primes.py, results/notes_split_primes.txt",
-  "corrections": "Made: Either state the prediction formula or write 'within about 2.5% of 1 for every k from 8 to 20'.",
+  "corrections": "The article states the exact predictor used in the code, the product cutoff, and the probable-prime limitation. The saved run reports exact and probable counts in separate columns.",
   "explanation": "Counts 1,048,575 and 524,288 are exact (2^20 - 1, 2^19). With a natural reading of the prediction (1/log S times the Mertens factor for q | P_k, times prod (1 - w(q)/q)/(1 - 1/q) over q up to 2*10^5) the plain ratio ranges 0.913 to 1.149 and the corrected ratio is 0.995 at k = 10 and 0.992 at k = 20, as on the page, but 0.984 at k = 9 and 1.025 at k = 12. Primality for k >= 19 partly probable-prime (beyond the deterministic Miller-Rabin bound 3.3*10^24). The page has been corrected accordingly."
  },
  {
@@ -1476,7 +1476,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "Made: the heading 'Open problems' is now 'Problems', and (i) points to the status in 4.1.",
+  "corrections": "The article describes the follow-ups as requiring definitions and omits the undefined β and δ claims.",
   "explanation": "beta_k and delta are not defined on the page."
  },
  {
@@ -1632,7 +1632,7 @@
    "rule_one_prime"
   ],
   "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
-  "corrections": "Made: Optional: 'proved by the divisibility a + b | a^n + b^n for odd n (and, for prime-power cores, the lifting-the-exponent lemma)' instead of 'using Zsigmondy-type results'.",
+  "corrections": "The article states the more general prime-power rule for positive coprime bases with positive exponents.",
   "explanation": "rule_one_prime proves it elementarily."
  },
  {
@@ -1652,7 +1652,7 @@
    "rule_one_gcd_of_sum"
   ],
   "evidence": "Lean; Proof on paper; computations/notes_beal.py, results/notes_beal.txt",
-  "corrections": "Made: Optional: 'proved by the divisibility a + b | a^n + b^n for odd n (and, for prime-power cores, the lifting-the-exponent lemma)' instead of 'using Zsigmondy-type results'.",
+  "corrections": "The article retains the proved rule and the exceptions at 2 and 9. The session count is omitted.",
   "explanation": "The rule is proved in Lean, with exactly the two exceptions named. Checked on 7,245 prime-power values (a, b <= 60, x, y <= 12). Incomplete only because the page's count 9,904 has no stated range and was not reproduced."
  },
  {
@@ -1669,7 +1669,7 @@
    "rule_two_prime"
   ],
   "evidence": "Lean; computations/notes_beal.py, results/notes_beal.txt",
-  "corrections": "",
+  "corrections": "The article specifies the underlying prime in a prime-power sum of positive coprime bases.",
   "explanation": "rule_two_prime proves it; only 2^j | x, y is needed."
  },
  {
@@ -1689,7 +1689,7 @@
    "rule_two_gcd"
   ],
   "evidence": "Lean; Proof on paper; computations/notes_beal.py, results/notes_beal.txt",
-  "corrections": "",
+  "corrections": "The article retains the proved prime-power rule and its exception at 2. The session count is omitted.",
   "explanation": "The rule is proved in Lean, including that 1 + 1 = 2 is the only exception. Checked on 7,184 cases. Incomplete only because the count 3,429 has no stated range and was not reproduced."
  },
  {
@@ -1756,7 +1756,7 @@
    "lone_absorb"
   ],
   "evidence": "Lean",
-  "corrections": "",
+  "corrections": "The article states pairwise coprimality, permits composite p, explains absorption as sufficient and gives the p = 1 encoding.",
   "explanation": "Proved under the reading of N-4.6."
  },
  {
@@ -1786,7 +1786,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The unreproduced percentage was removed from the article.",
   "explanation": "'Single-class block' and 'depth class' are not defined; not reproducible."
  },
  {
@@ -1834,7 +1834,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "computations/notes_center_spread.py, results/notes_center_spread.txt",
-  "corrections": "Made: the constant is about 0.8, the normalization of S(m) is stated, and the sample is 10,000 consecutive m from 10^5 and from 10^6.",
+  "corrections": "The values 0.82 and 0.79 are described as means on the two specified windows.",
   "explanation": "A heuristic. With S = 2 C_2 prod (p-1)/(p-2) and 10,000 consecutive m from 10^5 and from 10^6 the averages are 0.823 and 0.788 (maxima 7.3, 7.7); without 2 C_2, 0.62 and 0.60. The page's range is not reproduced exactly. The page has been corrected accordingly."
  },
  {
@@ -1848,7 +1848,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The article distinguishes Goldbach with distinct primes from ordinary Goldbach.",
   "explanation": "Descriptions, not claims to verify; the restatements of Goldbach (distinct primes, from 8) and Beal (coprime splits) are accurate informal readings."
  },
  {
@@ -1863,7 +1863,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "Made: the page cites the published Lean proof of the abc conjecture and its independent check.",
+  "corrections": "The abc inequality is described as a related constraint on addition and valuations.",
   "explanation": "The question is not precise enough to state formally, hence Incomplete; the remark on abc is accurate. A Lean proof of the abc conjecture was published in December 2026 and replayed independently by A. Sutherland (MIT); the paper is not refereed and the Lean files were not rerun in this audit. Not used here."
  },
  {
@@ -1878,7 +1878,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The discussion is framed as motivation. The accelerated Collatz map and its source are explicit.",
   "explanation": "Accurate descriptions of known results (Mason-Stothers is in Mathlib); 'local solutions everywhere' is informal. Standard named results; sources not opened, see LITERATURE.md."
  },
  {
@@ -1893,7 +1893,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "",
+  "corrections": "The equivalence is now stated for coverage of the positive integers by the inverse orbit of 1 under the accelerated map.",
   "explanation": "Not precise; Collatz is open. References read: see LITERATURE.md."
  },
  {
@@ -1908,7 +1908,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "All notes_*.py results",
-  "corrections": "Made: Row 4.1: 'No solution with r >= 3 for k = 3' is now a known result (Ljunggren), not only a computation. Row 3.3: see N-3.4c.",
+  "corrections": "The table now carries the reproducible ranges and the limitations of the experiments, and omits unsupported counts.",
   "explanation": "Each row agrees with its section. Not reproduced: the shortest-spread records to 6 x 10^9, the comparisons with OEIS, the geometry test, and the counts 9,904 and 3,429."
  },
  {
@@ -1922,7 +1922,7 @@
   "dependencies": "",
   "lean": [],
   "evidence": "",
-  "corrections": "Made: Row 'Feeding composite outputs back in': the result is now proved here (N-2.3c). Row 'Shifted Goldbach pairs': add Dubner's Conjecture 3a.",
+  "corrections": "The literature table separates the predicates and their respective bounds and links to their sources.",
   "explanation": "Each row repeats a claim registered above. References read: see LITERATURE.md."
  },
  {

@@ -6,9 +6,9 @@ claim; this report gives the outcome. Page texts quoted in the register are the 
 
 ## Outcome
 
-- **Counting paper.** Correct as it stands. Theorem 1 is proved in Lean for any number of types, objects
-  and containers, with the multiset form, both special cases and all three examples. No correction was
-  needed.
+- **Counting paper.** The corrected Theorem 1 is proved in Lean for any number of types, objects
+  and containers, with the multiset form, both special cases and all three examples. The website discusses
+  coefficient operations and pseudo-polynomial complexity separately from the theorem.
 - **Permutation notes.** The results hold. Propositions 1, 2, 4 and 5 are proved in Lean; the parts that
   need the published theorem of Gaetz and Gao take it as a visible hypothesis. Conjecture A of the public
   repository is true, and is now proved in Lean together with a more general rule.
@@ -70,7 +70,8 @@ claim; this report gives the outcome. Page texts quoted in the register are the 
 
 ## Attributions
 
-- **Statement 1.16** is Dubner's Conjecture 3a, with the same threshold 4,206.
+- **Statement 1.16** is a distinct-pair variant of Dubner's Conjecture 3a. The two statements have the same threshold of
+  4,206, but Dubner allowed the same twin midpoint twice. The local test of distinct pairs reaches 10^6.
 - **Theorem 1.9:** the rule and a similar argument were given by Kalogeropoulos on Prime Puzzles 1040 (2021).
 - **Problem 4.1 for k = 3** is settled by a theorem of Ljunggren.
 - **Goldbach with twin primes** goes back to Zwillinger (1979).
@@ -119,11 +120,12 @@ findings were fixed.
 - **Published theorems used as hypotheses:** Gaetz and Gao, Fermat's Last Theorem for general exponents,
   Ljunggren, Darmon and Merel, Mihailescu, and the prime number theorem.
 - **Theorem 1 on prime Beal numbers** is proved in Lean from Beal's conjecture, which is its stated assumption.
-- **Not reproduced**, because the method or range is not recorded or is too large: the ratio 1.99995 in 1.5, the
-  geometry test in 1.6, the shortest-spread records to 6 x 10^9, the counts 9,904 and 3,429 and the 88% in section 4,
-  and the term-by-term OEIS comparisons. Each is marked in the register.
+- **Session results.** The page now uses the reproducible §1.5 ratio of 1.9969 and the A065978 prefix checked through 10^6.
+  The earlier 6 × 10^9 run, the precision and uncertainty of the geometry test, and the three §4 numerical claims
+  lacked reproducible artifacts. The exceptional-number equivalence to A343974 follows from the definitions.
 - **Primality** of splits above 3.3 x 10^24 rests on a probable-prime test.
 - **Running times** in section 4 of the counting paper were checked by hand only, because a Lean proof needs a
   model of computation. That N grows exponentially with the number of types is proved in Lean.
-- **The 2019 spreadsheet** was not opened, so claims about its colors are not verified.
+- **The 2019 spreadsheet.** The follow-up review ran the SymmetricGroups workbook fixture on the archived workbook.
+  It confirmed 19 distinct erroneous main-table cells and one disagreeing main Pinnacle color label.
 - **Literature:** items marked "not checked" in `LITERATURE.md`.

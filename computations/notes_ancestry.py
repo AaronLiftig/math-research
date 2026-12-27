@@ -1,13 +1,13 @@
 """Research notes, section 1.1: primary representations and steps back D(E).
 
-Definitions 1.1 and 1.2 with two explicit tie-break rules (the page fixes none):
+Definitions 1.1 and 1.2 with the page's tie-break and an alternative:
   'smallest' chooses the optimal pair with the smallest lower member, 'balanced' the largest.
 Reports the distribution of D(E) for 8 <= E <= 204, the even numbers with ties there, record
 steps back below 10^4 and 10^5 (and up to N), and the average of D(E) / log E. Also computes
 shortest-spread records (min q - p over Goldbach pairs of E) up to N2, for comparison with A065978.
 Page values: distribution 1 (38), 2 (25), 3 (27), 4 (4), 6 (3), 7 (2); ties at 10, 18, 24, 76, 82,
 90, 102, 106, 110, 136, 148, 180; records 101 below 10^4, 209 below 10^5; maximum 258 at 136,274
-in an earlier run to 200,000; record 450 below 10^6; mean D about 0.6 log E. These depend on the tie-break; the script reports what it finds.
+in an earlier run to 200,000; record 450 below 10^6. These are finite observations for the stated rule.
 """
 import sys, time
 from math import log
@@ -104,9 +104,14 @@ a, b = prims[(True, "smallest")], prims[(True, "balanced")]
 first100 = list(range(6, 206, 2))
 print(f"forward moves: primary pairs differing between the two tie-breaks among the first 100 even numbers "
       f"(6 to 204): {sum(1 for E in first100 if a[E] != b[E])} (page: 46)")
-# shortest spread records
+# OEIS A065978, https://oeis.org/A065978, entries through 1,000,000.
+oeis_records = [
+    4, 8, 16, 44, 92, 242, 256, 272, 292, 476, 530, 572, 682, 688, 1052,
+    1808, 2228, 3382, 3472, 3502, 3562, 4952, 6194, 7102, 10262, 17008,
+    20684, 37052, 45128, 49552, 80144, 137414, 251806, 349826, 362534, 742856,
+]
 rec, best = [], -1
-for E in range(6, N2 + 1, 2):
+for E in range(4, N2 + 1, 2):
     h = E // 2
     d = 0
     while not (s[h - d] and s[h + d]):
@@ -115,6 +120,9 @@ for E in range(6, N2 + 1, 2):
         best = 2 * d
         rec.append((E, 2 * d))
 print(f"shortest-spread records (E, q - p) up to {N2}: {rec}")
+matches_oeis = [E for E, _ in rec] == oeis_records
+print(f"shortest-spread record positions agree with OEIS A065978 through {N2}: {matches_oeis}")
+ok &= matches_oeis
 print(f"time {time.time() - t0:.1f} s")
 print("PASS" if ok else "FAIL")
 sys.exit(0 if ok else 1)
