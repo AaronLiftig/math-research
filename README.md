@@ -5,10 +5,10 @@ every claim.
 
 | Topic | What is proved | Belongs to |
 |---|---|---|
-| `NumberTheory` | Results on Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture | [Number theory notes](https://aaronliftig.github.io/maths/research-notes.html) |
-| `Counting` | The formula of *Constrained Hierarchical Selection*, the count of piece combinations, and how the two are related | [Counting paper](https://aaronliftig.github.io/maths/constrained-hierarchical-selection.html) and [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound) |
+| `NumberTheory` | Results on Goldbach pairs, Euclid numbers, primorial splits, and sums of powers around Beal's conjecture | [Number theory notes](https://aaronliftig.com/maths/research-notes.html) |
+| `Counting` | The formula of *Constrained Hierarchical Selection*, the count of piece combinations, and how the two are related | [Counting paper](https://aaronliftig.com/maths/constrained-hierarchical-selection.html) and [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound) |
 | `Chess` | The number of arrangements that satisfy the three rules, for any board and army, and its exact value for standard chess | [ChessUpperBound](https://github.com/AaronLiftig/ChessUpperBound), Part 2 of the README |
-| `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [Permutation notes](https://aaronliftig.github.io/maths/symmetric-groups.html) and [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups) |
+| `Permutations` | Propositions 1 to 6 on peak sets, pinnacle sets and permutation length | [Permutation notes](https://aaronliftig.com/maths/symmetric-groups.html) and [SymmetricGroups](https://github.com/AaronLiftig/SymmetricGroups) |
 
 This is the only maintained copy of the proofs. Earlier versions are in the git history of ChessUpperBound and
 SymmetricGroups.
