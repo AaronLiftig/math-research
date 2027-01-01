@@ -7,7 +7,7 @@ import MathResearch.NumberTheory.FourthPowers
 import MathResearch.NumberTheory.Gnomons
 
 /-!
-# Consecutive powers and the remnant framework (research notes, sections 4.1 to 4.4)
+# Consecutive powers and the remnant framework (research notes, sections 4.1 to 4.3)
 
 Deep theorems that Mathlib does not have (Ljunggren's theorem, the theorem of Darmon and Merel,
 Mihăilescu's theorem) appear as named `Prop` definitions and enter a result only as a visible
@@ -517,10 +517,10 @@ theorem rule_two_prime {a b x y p j : ℕ} (ha : 0 < a) (hb : 0 < b) (hp : p.Pri
 theorem converse_example : 1250 ^ 3 + 1250 ^ 3 = 250 ^ 4 ∧ 250 = 2 * 5 ^ 3 ∧
     1250 ^ 3 = 2 ^ 3 * 5 ^ 12 * 1 ∧ 250 ^ 4 = 2 ^ 3 * 5 ^ 12 * 2 := by norm_num
 
-/-! ### Section 4.4: the lone-prime formulation -/
+/-! ### Section 4.3: the single-factor form -/
 
 /-- Statement 4.6, read with "sharing no prime" as pairwise coprimality of `a`, `b`, `c` and `p`,
-and with `p ≥ 1` any number (the page allows `p^m = 1` and reports that `p` is often composite).
+and with `p ≥ 1` any number (the page allows `p^m = 1` and composite `p`).
 Whichever term holds `p^m`, `p^m ≠ 1` and `m` is not a multiple of that term's exponent. -/
 def LonePrimeStatement : Prop :=
   ∀ a b c p m x y z : ℕ, 3 ≤ x → 3 ≤ y → 3 ≤ z → 0 < a → 0 < b → 0 < c → 0 < p →
@@ -536,7 +536,7 @@ theorem lone_absorb {p m e t : ℕ} (h : p ^ m = 1 ∨ e ∣ m) : ∃ T, 0 < t �
   · exact ⟨t, fun ht _ => ⟨ht, by rw [h, one_mul]⟩⟩
   · exact ⟨p ^ k * t, fun ht hp => ⟨by positivity, by rw [mul_pow, ← pow_mul, mul_comm k]⟩⟩
 
-/-- Section 4.4: Statement 4.6 is equivalent to Beal's conjecture. -/
+/-- Section 4.3: Statement 4.6 is equivalent to Beal's conjecture. -/
 theorem lonePrime_iff_beal : LonePrimeStatement ↔ BealConjecture := by
   constructor
   · intro h A B C x y z hA hB hC hx hy hz e

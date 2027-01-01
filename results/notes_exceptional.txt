@@ -7,6 +7,6 @@ Theorem 1.9 (E = 2 mod 6: exceptional iff E-3 composite) holds in range: True
 exceptional E with d(E) != 1: 0
 largest smallest lower twin needed, E = 0 mod 6: 2687; E = 4 mod 6: 2999 (page: <= 2,999)
 E = 2 mod 6 up to 10000000 without an upper twin component: 0
-E = 0, 4 mod 6 up to 10000000 without a lower twin component: 0 (Statement 1.17 holds in range: True)
-time 50.9 s
+E = 0, 4 mod 6 up to 10000000 without a lower twin component: 0 (the twin-member statement holds in range: True)
+time 163.0 s
 PASS

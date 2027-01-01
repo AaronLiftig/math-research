@@ -9,10 +9,10 @@ namespace MathResearch
 
 open Finset Filter Topology
 
-/-! ### Section 1.7: shifted pairs with `p = 3` -/
+/-! ### Shifted pairs with `p = 3` (not on the page) -/
 
-/-- Section 1.7: with `p = 3`, shifted pairs occur exactly when `E > 8` and `E - 5` and `E - 3` are
-twin primes. -/
+/-- Not on the page: with `p = 3`, shifted pairs occur exactly when `E > 8` and `E - 5` and
+`E - 3` are twin primes. -/
 theorem shifted_pairs_three_iff {E : ℕ} :
     (∃ q, IsGoldbachPair E 3 q ∧ IsGoldbachPair E (3 + 2) (q - 2)) ↔
       8 < E ∧ IsLowerTwin (E - 5) := by

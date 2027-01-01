@@ -82,11 +82,11 @@ theorem backShift_eight : backShift 8 = 0 := by
   apply Nat.sInf_le
   exact ⟨3, 5, by norm_num, by norm_num, rfl, by norm_num, by simpa using isLowerTwin_three⟩
 
-/-! ### Section 1.7 -/
+/-! ### Section 1.2: shifted pairs -/
 
-/-- Section 1.7: "such pairs can occur only at multiples of 6 (for `p > 3`) ... about two-thirds
-of even numbers can therefore never have them" overlooks `p = 3`: 10 (the page's own example),
-16 and 22 have shifted pairs and are not multiples of 6. -/
+/-- Section 1.2, an earlier version of the page: "such pairs can occur only at multiples of 6 (for
+`p > 3`) ... about two-thirds of even numbers can therefore never have them" overlooks `p = 3`: 10
+(that version's own example), 16 and 22 have shifted pairs and are not multiples of 6. -/
 theorem shifted_pairs_not_mod_six :
     HasShiftedPairs 10 ∧ HasShiftedPairs 16 ∧ HasShiftedPairs 22 ∧ ¬ 6 ∣ 10 ∧ ¬ 6 ∣ 16 ∧
       ¬ 6 ∣ 22 := by

@@ -5,7 +5,7 @@ import MathResearch.NumberTheory.Goldbach
 
 /-!
 # Euclid numbers, primorial splits and the center-spread plane
-(research notes, sections 2, 3 and 5.1)
+(research notes, sections 2, 3 and 5)
 -/
 
 open Finset
@@ -20,7 +20,7 @@ def TwinBetweenEuclidConjecture : Prop :=
   ∀ p q, 3 ≤ p → p.Prime → q.Prime → p < q → (∀ r, r.Prime → ¬ (p < r ∧ r < q)) →
     ∃ t, IsLowerTwin t ∧ primorial p + 1 < t ∧ t + 2 < primorial q + 1
 
-/-- Section 2.4: for a twin pair `(t, t + 2)` with `t > 3`, the middle number is a multiple
+/-- Not on the page: for a twin pair `(t, t + 2)` with `t > 3`, the middle number is a multiple
 of 6. -/
 theorem twin_middle {t : ℕ} (ht : IsLowerTwin t) (h : 3 < t) : 6 ∣ t + 1 := by
   have := lowerTwin_mod_six ht h
@@ -37,18 +37,18 @@ theorem prime_dvd_primorial {r n : ℕ} (hr : r.Prime) (h : r ≤ n) : r ∣ pri
   unfold primorial
   exact dvd_prod_of_mem (fun p => p) (by simp only [mem_filter, mem_range]; exact ⟨by omega, hr⟩)
 
-/-- Section 2.3: a Euclid number leaves remainder 1 on division by every earlier primorial. -/
+/-- Not on the page: a Euclid number leaves remainder 1 on division by every earlier primorial. -/
 theorem euclid_mod {m n : ℕ} (hm : 2 ≤ m) (h : m ≤ n) : (primorial n + 1) % primorial m = 1 := by
   obtain ⟨k, hk⟩ := primorial_dvd h
   have h2 : 2 ≤ primorial m :=
     Nat.le_of_dvd (primorial_pos m) (prime_dvd_primorial Nat.prime_two hm)
   rw [hk, Nat.mul_add_mod, Nat.mod_eq_of_lt (by omega)]
 
-/-- Section 2.3: a prime `r` divides no Euclid number `p# + 1` with `p ≥ r`. -/
+/-- Not on the page: a prime `r` divides no Euclid number `p# + 1` with `p ≥ r`. -/
 theorem prime_not_dvd_euclid {r p : ℕ} (hr : r.Prime) (h : r ≤ p) : ¬ r ∣ primorial p + 1 :=
   fun hd => hr.one_lt.ne' (Nat.dvd_one.1 ((Nat.dvd_add_right (prime_dvd_primorial hr h)).1 hd))
 
-/-- Section 2.3: with multiplicities, every prime `p` is a product of smaller primes plus 1. -/
+/-- Not on the page: with multiplicities, every prime `p` is a product of smaller primes plus 1. -/
 theorem euclid_with_multiplicity {p : ℕ} (hp : p.Prime) :
     ∃ s : Multiset ℕ, (∀ q ∈ s, q.Prime ∧ q < p) ∧ s.prod + 1 = p := by
   have h2 := hp.two_le
@@ -62,7 +62,7 @@ theorem euclid_with_multiplicity {p : ℕ} (hp : p.Prime) :
 /-- `p` is one more or one less than a squarefree number. -/
 def NearSquarefree (p : ℕ) : Prop := Squarefree (p - 1) ∨ Squarefree (p + 1)
 
-/-- Section 2.3: infinitely many primes are missed by the signed construction with
+/-- Section 2.2: infinitely many primes are missed by the signed construction with
 multiplicity 1. -/
 theorem infinitely_many_missed (N : ℕ) : ∃ p, N < p ∧ p.Prime ∧ ¬ NearSquarefree p := by
   obtain ⟨p, hN, hp, hmod⟩ :=
@@ -77,7 +77,7 @@ theorem infinitely_many_missed (N : ℕ) : ∃ p, N < p ∧ p.Prime ∧ ¬ NearS
   · have := h 3 (show 3 * 3 ∣ p + 1 by omega)
     simp at this
 
-/-- Section 2.3: 17 is the first missed prime. -/
+/-- Section 2.2: 17 is the first missed prime. -/
 theorem first_missed : ¬ NearSquarefree 17 ∧ ∀ p < 17, p.Prime → NearSquarefree p := by
   constructor
   · rintro (h | h)
@@ -177,7 +177,7 @@ theorem thirteen_divides : primorial 11 = 2310 ∧ 15 ∣ 2310 ∧ 11 ∣ 2310 �
     split 2310 15 = 169 ∧ split 2310 11 = 221 ∧ 169 = 13 * 13 ∧ 221 = 13 * 17 := by
   decide +kernel
 
-/-! ### Section 5.1: admissible distances -/
+/-! ### Section 5: admissible distances -/
 
 /-- Proposition 5.1, first case: if a prime `r` divides both `m` and `d`, then `m - d` and `m + d`
 are both prime only when `d = 0` and `m = r`. -/

@@ -10,7 +10,7 @@ Checks, for even E with 6 <= E <= N (N = 10^7):
   - every E = 0 or 4 (mod 6) is checked by direct search; E = 2 (mod 6) directly up to 10^6
     and by Theorem 1.9 (proved in Lean, exceptional_iff) above 10^6;
   - for E = 0 or 4 (mod 6), the largest "smallest lower twin needed" (page: never above 2,999).
-  - Statement 1.17 for every even E in range, both halves by direct search.
+  - the twin-member statement (sections 1.2 and 1.3) for every even E in range, both halves by direct search.
 Usage: python notes_exceptional.py [N]
 """
 import sys, time
@@ -97,7 +97,7 @@ print(f"+4 skip failures: {skip_fail}; largest prime moved: {max_p6} below 10^6 
       f"{max_p} below {N} (page 2,269 for 10^7)")
 print(f"exceptional E with d(E) != 1: {d1_fail}")
 print(f"largest smallest lower twin needed, E = 0 mod 6: {max_lt[0]}; E = 4 mod 6: {max_lt[4]} (page: <= 2,999)")
-# Statement 1.17, upper-member half: every E = 2 (mod 6), searched directly over the whole range
+# The twin-member statement, upper-member half: every E = 2 (mod 6), searched directly over the whole range
 bad17 = 0
 for E in range(8, N + 1, 6):
     for c in upper:
@@ -110,7 +110,7 @@ for E in range(8, N + 1, 6):
         bad17 += 1
 print(f"E = 2 mod 6 up to {N} without an upper twin component: {bad17}")
 lower_missing = sum(1 for e in exc if e % 6 != 2)
-print(f"E = 0, 4 mod 6 up to {N} without a lower twin component: {lower_missing} (Statement 1.17 holds in range: {bad17 + lower_missing == 0})")
+print(f"E = 0, 4 mod 6 up to {N} without a lower twin component: {lower_missing} (the twin-member statement holds in range: {bad17 + lower_missing == 0})")
 ok &= bad17 == 0
 ok &= skip_fail == 0 and d1_fail == 0 and max(max_lt.values()) <= 2999
 if N == 10**7:

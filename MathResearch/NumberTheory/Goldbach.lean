@@ -248,9 +248,9 @@ theorem infinitely_many_twins_of_bounded {B : ℕ}
     omega
   exact ⟨c - 2 * k, by omega, ht⟩
 
-/-! ### Sections 1.4, 1.7 and 1.8 -/
+/-! ### Shifted pairs and twin members (sections 1.2 and 1.3), and G1 -/
 
-/-- Conjecture 1.13 (G1). Open: stated, not proved. -/
+/-- Conjecture G1 (not on the page). Open: stated, not proved. -/
 def TwoPairsConjecture : Prop :=
   ∀ E, Even E → 12 < E → ∃ p q r s, IsGoldbachPair E p q ∧ IsGoldbachPair E r s ∧ p ≠ r
 
@@ -261,7 +261,7 @@ def HasShiftedPairs (E : ℕ) : Prop :=
 example : HasShiftedPairs 10 :=
   ⟨3, 7, ⟨by norm_num, by norm_num, by norm_num, rfl⟩, ⟨by norm_num, by norm_num, by norm_num, rfl⟩⟩
 
-/-- Section 1.7: shifted pairs with `p > 3` occur only at multiples of 6. -/
+/-- Section 1.2: shifted pairs with `p > 3` occur only at multiples of 6. -/
 theorem shifted_pairs_mod_six {E p q : ℕ} (h : IsGoldbachPair E p q)
     (h' : IsGoldbachPair E (p + 2) (q - 2)) (hp : 3 < p) : 6 ∣ E := by
   obtain ⟨hp1, hq1, hle, hsum⟩ := h
@@ -270,14 +270,15 @@ theorem shifted_pairs_mod_six {E p q : ℕ} (h : IsGoldbachPair E p q)
   have h2 := lowerTwin_mod_six (t := q - 2) ⟨hq2, by rwa [show q - 2 + 2 = q by omega]⟩ (by omega)
   omega
 
-/-- Section 1.7: Statement 1.16 implies that there are infinitely many twin primes. -/
+/-- Not on the page: the shifted-pair statement of section 1.2 implies that there are
+infinitely many twin primes. -/
 theorem infinitely_many_twins_of_shifted
     (h : ∀ E, 6 ∣ E → 4206 < E → HasShiftedPairs E) (N : ℕ) : ∃ t, N ≤ t ∧ IsLowerTwin t := by
   obtain ⟨p, q, ⟨hp, hq, hle, hsum⟩, ⟨hp', hq', hle', hsum'⟩⟩ :=
     h (6 * (N + 1000)) ⟨_, rfl⟩ (by omega)
   exact ⟨q - 2, by omega, hq', by rwa [show q - 2 + 2 = q by omega]⟩
 
-/-- Statement 1.17. Open: stated, not proved. -/
+/-- The twin-member statement (sections 1.2 and 1.3). Open: stated, not proved. -/
 def TwinMemberConjecture : Prop :=
   ∀ E, Even E → 6 ≤ E → ∃ c c', c.Prime ∧ c'.Prime ∧ c + c' = E ∧
     if E % 6 = 2 then 2 ≤ c ∧ (c - 2).Prime else IsLowerTwin c

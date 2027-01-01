@@ -209,7 +209,7 @@ theorem sInf_twoMove_eq_backShift (E : ℕ) : sInf {k | TwoMove E k} = backShift
     exact le_antisymm (Nat.sInf_le (twoMove_of_reachesTwin (Nat.sInf_mem hne)))
       (backShift_le_of_twoMove (Nat.sInf_mem h))
 
-/-! ### Conjecture 1.13 (G1) and the sequence of largest even numbers -/
+/-! ### Conjecture G1 (not on the page) and the sequence of largest even numbers -/
 
 /-- `E` has exactly one Goldbach pair. -/
 def HasExactlyOnePair (E : ℕ) : Prop := ∃! x : ℕ × ℕ, IsGoldbachPair E x.1 x.2
@@ -222,8 +222,8 @@ theorem hasExactlyOnePair_twelve : HasExactlyOnePair 12 := by
   obtain rfl : q = 12 - p := by omega
   interval_cases p <;> first | rfl | (exfalso; revert hp hq; norm_num)
 
-/-- Section 1.4: G1 is equivalent to Goldbach's conjecture together with the statement that 12 is
-the largest even number with exactly one Goldbach pair. That 12 has exactly one pair is proved
+/-- Not on the page: G1 is equivalent to Goldbach's conjecture together with the statement that
+12 is the largest even number with exactly one Goldbach pair. That 12 has exactly one pair is proved
 (`hasExactlyOnePair_twelve`), so it is no extra assumption. -/
 theorem twoPairs_iff_goldbach_and_twelve :
     TwoPairsConjecture ↔
@@ -297,7 +297,7 @@ theorem nth_pred_le_primorialK {n : ℕ} (hn : 1 ≤ n) :
   Nat.le_of_dvd (primorialK_pos n)
     (dvd_prod_of_mem (Nat.nth Nat.Prime) (mem_range.2 (by omega)))
 
-/-- Section 2.3: `R_n = π(E_n) - n`, with `E_n = P_n + 1`, is the number of primes in
+/-- Not on the page: `R_n = π(E_n) - n`, with `E_n = P_n + 1`, is the number of primes in
 `(p_n, E_n]`. Here `p_n` is `Nat.nth Nat.Prime (n - 1)` and `n ≥ 1`. -/
 theorem primeCounting_euclid_sub {n : ℕ} (hn : 1 ≤ n) :
     Nat.primeCounting (primorialK n + 1) - n =
@@ -325,7 +325,7 @@ theorem two_pow_le_primorialK (n : ℕ) : 2 ^ n ≤ primorialK n := by
     (Nat.prime_nth_prime i).two_le
   rwa [card_range] at this
 
-/-- Section 2.3: assuming the prime number theorem, `R_n ∼ E_n / log E_n`. -/
+/-- Not on the page: assuming the prime number theorem, `R_n ∼ E_n / log E_n`. -/
 theorem tendsto_primes_after_euclid
     (pnt : Tendsto (fun x : ℕ => (Nat.primeCounting x : ℝ) * Real.log x / x) atTop (𝓝 1)) :
     Tendsto (fun n : ℕ => ((Nat.primeCounting (primorialK n + 1) - n : ℕ) : ℝ) /

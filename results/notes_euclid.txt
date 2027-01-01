@@ -6,6 +6,12 @@ Conjecture 2.1: 30,031 to 510,511: 4168 twin pairs (page 4168)
 Conjecture 2.1: 510,511 to 9,699,691: 52817 twin pairs (page 52817)
 Conjecture 2.1: 9,699,691 to 223,092,871: 838609 twin pairs (page 838609)
 interval 3 to 7 (p = 2): 0 twin pairs strictly inside
+Hardy-Littlewood: 31 to 211: estimate 11.3, count / estimate 0.886 (page 0.89)
+Hardy-Littlewood: 211 to 2,311: estimate 58.3, count / estimate 0.927 (page 0.93)
+Hardy-Littlewood: 2,311 to 30,031: estimate 409.5, count / estimate 0.972 (page 0.97)
+Hardy-Littlewood: 30,031 to 510,511: estimate 4221.4, count / estimate 0.987 (page 0.99)
+Hardy-Littlewood: 510,511 to 9,699,691: estimate 52516.2, count / estimate 1.006 (page 1.01)
+Hardy-Littlewood: 9,699,691 to 223,092,871: estimate 839528.0, count / estimate 0.999 (page 1.00)
 closure of {2} under a*b +- 1, n <= 1000000: unreachable = 1 and the twin averages: True; first unreachable: [1, 4, 6, 12, 18, 30, 42, 60, 72, 102]
 primes below 2000 with neither p - 1 nor p + 1 squarefree: [17, 19, 53, 89, 97, 127, 149, 151, 163, 197, 199, 233, 241, 251, 269, 271, 293, 307, 337, 349] ... (75 in all)
 superprime sequence: [2, 3, 7, 13, 29, 37, 53, 61, 79, 107, 113, 151]
@@ -54,5 +60,5 @@ n = 60: smallest prime factor of F_n: 17981 -> later term
 page: F_2 = 7, F_3 = 43 prime; F_p proved composite for every prime p from 5 to 23: True
 n <= 80 with no prime factor below 10^6 (open here): [12, 14, 17, 18, 28, 32, 39, 40, 43, 47, 57, 62, 71, 73, 75]
 n <= 80, cases with smallest prime factor a later term of the sequence (not a skipped prime): [(1, 3), (2, 7), (16, 541), (36, 1291), (42, 154727), (60, 17981)]
-time 47.6 s
+time 175.2 s
 PASS

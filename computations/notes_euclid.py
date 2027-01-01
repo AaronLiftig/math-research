@@ -3,6 +3,8 @@ the signed multiplicity-1 construction, and superprime Euclid numbers.
 
   - Conjecture 2.1 table: twin pairs (t, t + 2) with p# + 1 < t and t + 2 < q# + 1, for consecutive
     primes 3 <= p < q <= 23 (odd-only sieve to 23# + 1 = 223,092,871);
+  - each count divided by the Hardy-Littlewood estimate 2 C_2 * integral of dt / (log t)^2 over the
+    interval (section 2.1);
   - the closure of {2} under a*b + 1 and a*b - 1 (a, b in the set): unreachable numbers up to N1;
   - primes p up to N1 with neither p - 1 nor p + 1 squarefree (first should be 17);
   - superprime Euclid numbers: s = 2, 3, 7, 13, 29, ... (primes at prime positions in 1, 2, 3, 5, ...);
@@ -10,7 +12,7 @@ the signed multiplicity-1 construction, and superprime Euclid numbers.
     and whether that factor is a skipped prime or a later term of the sequence.
 """
 import sys, time
-from math import isqrt
+from math import exp, isqrt, log
 t0 = time.time()
 ok = True
 
@@ -62,6 +64,24 @@ for i, g in enumerate(got):
     print(f"Conjecture 2.1: {prim[i + 1]:,} to {prim[i + 2]:,}: {g} twin pairs (page {page[i]})")
 ok &= got == page
 print(f"interval 3 to 7 (p = 2): {twins_between(3, 7)} twin pairs strictly inside")
+
+# --- Hardy-Littlewood estimate ---
+C2 = 0.6601618158468696         # twin prime constant, OEIS A005597
+
+def estimate(lo, hi, steps=2000):
+    """2 C_2 times the integral of dt / (log t)^2 from lo to hi: Simpson's rule in u = log t."""
+    a, h = log(lo), (log(hi) - log(lo)) / steps
+    f = lambda u: exp(u) / u ** 2
+    inner = sum((4 if i % 2 else 2) * f(a + i * h) for i in range(1, steps))
+    return 2 * C2 * h / 3 * (f(a) + inner + f(log(hi)))
+
+page_ratios = [0.89, 0.93, 0.97, 0.99, 1.01, 1.00]
+for i, want in enumerate(page_ratios, 1):
+    lo, hi = prim[i + 1], prim[i + 2]
+    est = estimate(lo, hi)
+    ratio = got[i] / est
+    print(f"Hardy-Littlewood: {lo:,} to {hi:,}: estimate {est:.1f}, count / estimate {ratio:.3f} (page {want:.2f})")
+    ok &= round(ratio, 2) == want and abs(est - estimate(lo, hi, 4000)) < 1e-6 * est
 
 # --- a*b +- 1 closure ---
 N1 = 10**6

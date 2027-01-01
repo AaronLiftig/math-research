@@ -4,7 +4,7 @@ import MathResearch.NumberTheory.Euclid
 /-!
 # How the open conjectures of the notes are related
 
-The remarks after Theorem 1.9, in section 1.8 and after Conjecture 2.1. The conjectures themselves
+The remarks after Theorem 1.9, in section 1.3 and after Conjecture 2.1. The conjectures themselves
 stay open: only the relations between them are proved.
 -/
 
@@ -25,7 +25,7 @@ theorem a343974_iff :
     · exact fun hE => ⟨hE.2.1, h E hE, (exceptional_iff (h E hE) hE.2.1).1 hE⟩
     · exact fun ⟨h6, hmod, hc⟩ => (exceptional_iff hmod h6).2 hc
 
-/-! ### Section 1.8: Statement 1.17, Pandey's statement and A343974 -/
+/-! ### Sections 1.2 and 1.3: the twin-member statement, Pandey's statement and A343974 -/
 
 /-- Some Goldbach pair of `E`, in either order, has a lower twin as a component. -/
 def HasLowerTwinMember (E : ℕ) : Prop :=
@@ -49,8 +49,8 @@ theorem not_exceptional_iff {E : ℕ} (hE : Even E) (h6 : 6 ≤ E) :
     · exact (h c c' ⟨hc, hc', hle, hs⟩).1 ht
     · exact (h c' c ⟨hc', hc, hle, by omega⟩).2 ht
 
-/-- Section 1.8: the lower-member part of Statement 1.17, for `E ≡ 0` or `4 (mod 6)`, is exactly
-the open half of the conjecture in A343974. -/
+/-- Section 1.2: the lower-member part of the twin-member statement, for `E ≡ 0` or `4 (mod 6)`,
+is exactly the open half of the conjecture in A343974. -/
 theorem lower_part_iff_modSix :
     (∀ E, Even E → 6 ≤ E → E % 6 ≠ 2 → HasLowerTwinMember E) ↔ ExceptionalModSixConjecture := by
   constructor
@@ -77,8 +77,8 @@ theorem lower_of_twin_member {E c c' : ℕ} (hmod : E % 6 = 4) (hc : c.Prime) (h
       subst h5
       exact ⟨5, c', hc, hc', hs, by constructor <;> norm_num⟩
 
-/-- Section 1.8: if Pandey's statement holds, the case `E ≡ 0 (mod 6)` of Statement 1.17 alone is
-equivalent to the open half of the conjecture in A343974. -/
+/-- Section 1.2: if Pandey's statement holds, the case `E ≡ 0 (mod 6)` of the twin-member statement
+alone is equivalent to the open half of the conjecture in A343974. -/
 theorem zero_part_iff_modSix_of_pandey (hP : PandeyStatement) :
     (∀ E, 6 ≤ E → E % 6 = 0 → HasLowerTwinMember E) ↔ ExceptionalModSixConjecture := by
   rw [← lower_part_iff_modSix]

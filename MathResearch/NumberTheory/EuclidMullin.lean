@@ -1,7 +1,7 @@
 import MathResearch.NumberTheory.Euclid
 
 /-!
-# Euclid configurations and the Euclid–Mullin sequence (research notes, section 2.3)
+# Euclid configurations and the Euclid–Mullin sequence (research notes, section 2.2)
 
 Four constructions are kept apart, as the page does:
 * Euclid's argument: any finite set of primes, product plus 1 (`prime_factor_not_mem`);
@@ -18,7 +18,7 @@ namespace MathResearch
 
 /-! ### Euclid's argument -/
 
-/-- Section 2.3 (superprime Euclid numbers): a prime that divides `(∏ S) + 1` is not in `S`.
+/-- Section 2.2 (superprime Euclid numbers): a prime that divides `(∏ S) + 1` is not in `S`.
 This is all that "a prime dividing the product cannot divide the product plus 1" gives. -/
 theorem prime_factor_not_mem {S : Finset ℕ} {r : ℕ} (hr : r.Prime) (h : r ∣ (∏ q ∈ S, q) + 1) :
     r ∉ S := fun hm =>
@@ -26,12 +26,12 @@ theorem prime_factor_not_mem {S : Finset ℕ} {r : ℕ} (hr : r.Prime) (h : r �
 
 /-! ### Superprime Euclid numbers -/
 
-/-- Section 2.3: `q` is a term of the superprime sequence `2, 3, 7, 13, 29, ...`: a prime whose
+/-- Section 2.2: `q` is a term of the superprime sequence `2, 3, 7, 13, 29, ...`: a prime whose
 position in `1, 2, 3, 5, 7, ...` (1 at position 1) is prime. That position is the number of primes
 below `q`, plus 2. -/
 def IsSuperprime (q : ℕ) : Prop := q.Prime ∧ (Nat.count Nat.Prime q + 2).Prime
 
-/-- Section 2.3, the open follow-up "is the smallest new factor always a skipped prime?" has a
+/-- Section 2.2, the open follow-up "is the smallest new factor always a skipped prime?" has a
 negative answer at `p = 2`: `2 · 3 + 1 = 7`, and 7 is itself the next superprime, not a skipped
 prime. (`results/notes_euclid.txt` lists what computation finds for other `n ≤ 80`; it searches for
 factors below `10^6` only, so some values of `n` stay undecided there.) -/
@@ -56,12 +56,12 @@ theorem prod_primes_squarefree {S : Finset ℕ} (h : ∀ q ∈ S, q.Prime) : Squ
   · intro a ha
     exact (h a ha).prime.squarefree
 
-/-- Section 2.3: `p` is a product of distinct smaller primes plus 1 or minus 1 (the empty product
+/-- Section 2.2: `p` is a product of distinct smaller primes plus 1 or minus 1 (the empty product
 is 1). -/
 def SignedProduced (p : ℕ) : Prop :=
   ∃ S : Finset ℕ, (∀ q ∈ S, q.Prime ∧ q < p) ∧ ((∏ q ∈ S, q) + 1 = p ∨ (∏ q ∈ S, q) = p + 1)
 
-/-- Section 2.3: a prime is produced by the signed multiplicity-1 construction exactly when
+/-- Section 2.2: a prime is produced by the signed multiplicity-1 construction exactly when
 `p - 1` or `p + 1` is squarefree. With `infinitely_many_missed` and `first_missed` this proves
 the page's claim that the construction misses infinitely many primes, the first being 17. -/
 theorem signedProduced_iff {p : ℕ} (hp : p.Prime) : SignedProduced p ↔ NearSquarefree p := by
@@ -100,7 +100,7 @@ theorem signedProduced_iff {p : ℕ} (hp : p.Prime) : SignedProduced p ↔ NearS
 
 /-! ### The closure of `{2}` under `a·b ± 1` -/
 
-/-- Section 2.3: the numbers reachable from 2 by `(a, b) ↦ a·b + 1` and `(a, b) ↦ a·b - 1`, with
+/-- Section 2.2: the numbers reachable from 2 by `(a, b) ↦ a·b + 1` and `(a, b) ↦ a·b - 1`, with
 `a` and `b` reachable (`a = b` allowed). -/
 inductive Reach : ℕ → Prop
   | two : Reach 2
@@ -123,9 +123,9 @@ theorem not_isTwinAverage_of_odd {n : ℕ} (hn : n % 2 = 1) : ¬ IsTwinAverage n
     subst this; norm_num at h2
   · omega
 
-/-- Section 2.3: the numbers not reachable from `{2}` under `a·b ± 1` are exactly 0, 1 and the
-twin-prime averages `4, 6, 12, 18, ...` (OEIS A014574). The page cites this from a 2006 OEIS
-note; here it is proved. (0 is outside the page's range of positive integers.) -/
+/-- Section 2.2: the numbers not reachable from `{2}` under `a·b ± 1` are exactly 0, 1 and the
+twin-prime averages `4, 6, 12, 18, ...` (OEIS A014574). The page sketches the proof.
+(0 is outside the page's range of positive integers.) -/
 theorem reach_iff {n : ℕ} : Reach n ↔ 2 ≤ n ∧ ¬ IsTwinAverage n := by
   constructor
   · intro h

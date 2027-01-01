@@ -1,4 +1,4 @@
-"""Research notes, section 5.1: Proposition 5.1 and the minimal-distance heuristic.
+"""Research notes, section 5: Proposition 5.1 and the minimal-distance heuristic.
 
   - Proposition 5.1 on every m <= M1 and every d with m - d, m + d both prime: the three
     conditions hold except in the stated exceptional cases (r | m and r | d only for d = 0, m = r;

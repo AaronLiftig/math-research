@@ -1,14 +1,16 @@
-"""Research notes, sections 1.2 and 1.4 to 1.8: counts of Goldbach pairs and related statements.
+"""Research notes, sections 1.2 and 1.3: counts of Goldbach pairs and related statements.
+
+Items marked * are no longer on the page.
 
   - Example 1.6 (38) and the cousin rule remark of section 1.2 (first failure 28; failures only at
     E = 4 (mod 6) with E - 3 composite), checked for E <= N1 (direct search, except E = 4 (mod 6)
     above 20,000, where the elementary mod 6 argument decides it);
-  - Conjecture G1 (1.13): up to N2 = 2,000,000 only 4, 6, 8, 12 have one pair, 68 is the last with
+  - * Conjecture G1: up to N2 = 2,000,000 only 4, 6, 8, 12 have one pair, 68 is the last with
     two and 128 the last with three;
-  - Example 1.15 (210 and 212);
-  - section 1.5: ratio of mean pair counts, multiples of 6 against other even numbers, E <= N3;
-  - Statement 1.16: largest multiple of 6 up to N1 without two distinct shifted pairs (4,206);
-  - Statement 1.17 for every even E with 6 <= E <= N1.
+  - * coprime splits (210 and 212);
+  - * ratio of mean pair counts, multiples of 6 against other even numbers, E <= N3;
+  - shifted pairs (section 1.2): largest multiple of 6 up to N1 without two distinct shifted pairs (4,206);
+  - the twin-member statement (sections 1.2 and 1.3) for every even E with 6 <= E <= N1.
 """
 import sys, time
 from math import gcd
@@ -75,14 +77,14 @@ for E in range(4, N2 + 1, 2):
 print(f"G1, 4 <= E <= {N2}: no pair: {zero}; one pair: {by[1]}; last with two: {by[2][-1]}; last with three: {by[3][-1]}")
 ok &= not zero and by[1] == [4, 6, 8, 12] and by[2][-1] == 68 and by[3][-1] == 128
 
-# Example 1.15
+# coprime splits
 for n, (cs, gp) in [(210, (24, 19)), (212, (52, 6))]:
     flat = [a for a in range(1, n // 2 + 1) if gcd(a, n) == 1]
     g = [a for a in flat if s[a] and s[n - a]]
-    print(f"Example 1.15: {n} has {len(flat)} coprime splits, {len(g)} Goldbach ({100 * len(g) / len(flat):.1f}%); page {cs}, {gp}")
+    print(f"coprime splits: {n} has {len(flat)} coprime splits, {len(g)} Goldbach ({100 * len(g) / len(flat):.1f}%); page {cs}, {gp}")
     ok &= (len(flat), len(g)) == (cs, gp)
 
-# section 1.5: mean counts
+# mean counts
 cnt = [0] * (N3 + 1)
 pl = [p for p in primes if p <= N3]
 for i, p in enumerate(pl):
@@ -92,10 +94,10 @@ for i, p in enumerate(pl):
         cnt[p + q] += 1
 a = [cnt[E] for E in range(N3 // 2, N3 + 1, 2) if E % 6 == 0]
 b = [cnt[E] for E in range(N3 // 2, N3 + 1, 2) if E % 6 != 0]
-print(f"section 1.5: mean pairs, multiples of 6 / other even, {N3 // 2} <= E <= {N3}: "
+print(f"mean pairs, multiples of 6 / other even, {N3 // 2} <= E <= {N3}: "
       f"{(sum(a) / len(a)) / (sum(b) / len(b)):.4f}")
 
-# Statement 1.16
+# shifted pairs
 lower = [t for t in primes if t + 2 < M and s[t + 2]]
 def shifted(E):
     for p in lower:
@@ -107,21 +109,21 @@ def shifted(E):
     return False
 f16 = [E for E in range(6, N1 + 1, 6) if not shifted(E)]
 same_twin_only = not shifted(12) and s[5] and s[7]
-print(f"Statement 1.16: multiples of 6 up to {N1} without distinct shifted pairs: largest {f16[-1]} (page 4,206); count {len(f16)}")
+print(f"shifted pairs: multiples of 6 up to {N1} without distinct shifted pairs: largest {f16[-1]} (page 4,206); count {len(f16)}")
 print(f"12 = 6 + 6 is a repeated twin midpoint and has no distinct shifted pair: {same_twin_only}")
 ok &= f16[-1] == 4206 and same_twin_only
 ex10 = shifted(10)
 print(f"10 = 3 + 7 = 5 + 5 has shifted pairs: {ex10}; E = 4 mod 6 with shifted pairs up to 100: "
       f"{[E for E in range(10, 101, 6) if shifted(E)]}")
 
-# Statement 1.17
+# twin-member statement
 upper = [t + 2 for t in lower]
 bad17 = []
 for E in range(6, N1 + 1, 2):
     L = upper if E % 6 == 2 else lower
     if not any(s[E - c] for c in takewhile(lambda c: c <= E - 2, L)):
         bad17.append(E)
-print(f"Statement 1.17, 6 <= E <= {N1}: failures {bad17}")
+print(f"twin-member statement, 6 <= E <= {N1}: failures {bad17}")
 ok &= not bad17
 print(f"time {time.time() - t0:.1f} s")
 print("PASS" if ok else "FAIL")
